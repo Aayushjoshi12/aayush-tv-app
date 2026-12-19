@@ -1,0 +1,25 @@
+{
+  "appId": "live.aayushlife.tv",
+  "appName": "Aayush TV",
+  "webDir": "www",
+  "backgroundColor": "#050508",
+  "server": {
+    "url": "https://aayushlife.live/",
+    "cleartext": false,
+    "allowNavigation": ["*"]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#050508"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "launchAutoHide": true,
+      "backgroundColor": "#050508",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": true
+    }
+  }
+}

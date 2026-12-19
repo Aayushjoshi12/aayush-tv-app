@@ -1,0 +1,48 @@
+{
+  "name": "aayush-tv",
+  "version": "1.0.0",
+  "description": "Aayush TV — Live TV, Movies & Shows (Windows app)",
+  "author": "Aayush",
+  "license": "UNLICENSED",
+  "homepage": "https://aayushlife.live/",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "live.aayushlife.tv",
+    "productName": "Aayush TV",
+    "copyright": "Copyright © 2026 Aayush",
+    "asar": true,
+    "compression": "normal",
+    "files": [
+      "main.js",
+      "icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "AayushTV.exe",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "AayushTV.exe",
+      "unpackDirName": "AayushTV"
+    }
+  }
+}

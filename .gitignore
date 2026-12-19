@@ -1,0 +1,9 @@
+node_modules/
+desktop/dist/
+desktop/icon.png
+desktop/build/
+mobile/android/
+mobile/ios/
+*.keystore
+*.jks
+.DS_Store

@@ -1,0 +1,16 @@
+{
+  "name": "aayush-tv-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aayush TV Android app (Capacitor wrapper for https://aayushlife.live/)",
+  "author": "Aayush",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/splash-screen": "8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1"
+  }
+}
