@@ -1,130 +1,104 @@
-name: Build and release Aayush TV apps
+name: Build Aayush TV native apps
 
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    paths:
+      - "app/**"
+      - ".github/workflows/build.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency:
-  group: build-release
-  cancel-in-progress: false
-
 jobs:
-  windows:
-    name: Windows portable .exe
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: desktop/package-lock.json
-      - name: Generate icons from source
-        run: python scripts/make_icons.py desktop
-      - name: Install desktop dependencies
-        working-directory: desktop
-        run: npm ci --no-audit --no-fund
-      - name: Build single-file portable exe
-        working-directory: desktop
-        run: npx electron-builder --win portable --x64 --publish never
-      - name: Verify exe exists and is sane
-        shell: pwsh
-        run: |
-          $exe = "desktop/dist/AayushTV.exe"
-          if (-not (Test-Path $exe)) { throw "AayushTV.exe was not produced" }
-          $size = (Get-Item $exe).Length
-          Write-Host "AayushTV.exe size: $size bytes"
-          if ($size -lt 50MB) { throw "AayushTV.exe is suspiciously small: $size bytes" }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: windows
-          path: desktop/dist/AayushTV.exe
-          if-no-files-found: error
-
   android:
-    name: Android APK
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: mobile/package-lock.json
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
-      - name: Install Android SDK platform 36
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Scaffold Android platform (not committed)
+        working-directory: app
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
-      - name: Install mobile dependencies
-        working-directory: mobile
-        run: npm ci --no-audit --no-fund
-      - name: Generate Android project (Capacitor)
-        working-directory: mobile
+          flutter create --platforms=android --org live.aayushlife --project-name aayush_tv .
+          python3 ../scripts/prepare_flutter_android.py
+          flutter pub get
+      - name: Analyze + test
+        working-directory: app
         run: |
-          npx cap add android
-          npx cap sync android
-      - name: Apply Aayush TV customisations and icons
-        run: |
-          python3 scripts/prepare_android.py
-          python3 scripts/make_icons.py android
-      - name: Build release APK (debug-keystore signed for direct download)
-        working-directory: mobile/android
-        run: ./gradlew assembleRelease --no-daemon
-      - name: Verify APK exists and is sane
-        run: |
-          apk="mobile/android/app/build/outputs/apk/release/app-release.apk"
-          test -f "$apk" || { echo "APK was not produced"; exit 1; }
-          size=$(stat -c%s "$apk")
-          echo "APK size: $size bytes"
-          test "$size" -gt 1000000 || { echo "APK is suspiciously small"; exit 1; }
-          cp "$apk" AayushTV.apk
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose AayushTV.apk
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Build release APK (debug-signed, direct-download)
+        working-directory: app
+        run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: android
-          path: AayushTV.apk
-          if-no-files-found: error
+          path: app/build/app/outputs/flutter-apk/app-release.apk
 
-  release:
-    name: Publish GitHub Release
-    needs: [windows, android]
-    runs-on: ubuntu-latest
+  windows:
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Read version
-        id: version
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Scaffold Windows platform (not committed)
+        working-directory: app
+        shell: pwsh
         run: |
-          version=$(python3 -c "import json; print(json.load(open('desktop/package.json'))['version'])")
-          echo "tag=v$version" >> "$GITHUB_OUTPUT"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+          flutter create --platforms=windows --org live.aayushlife --project-name aayush_tv .
+          (Get-Content windows/runner/main.cpp) -replace 'L"aayush_tv"', 'L"Aayush TV"' | Set-Content windows/runner/main.cpp
+          python ../scripts/make_icons.py desktop
+          Copy-Item ../desktop/build/icon.ico windows/runner/resources/app_icon.ico -Force
+          flutter pub get
+      - name: Build Windows release
+        working-directory: app
+        run: flutter build windows --release
+      - name: Zip release folder
+        shell: pwsh
+        run: |
+          Compress-Archive -Path app/build/windows/x64/runner/Release/* -DestinationPath AayushTV-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: AayushTV-Windows.zip
+
+  release:
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
       - uses: actions/download-artifact@v4
         with:
-          path: release-assets
-          merge-multiple: true
-      - name: List release assets
-        run: ls -lh release-assets/
-      - uses: softprops/action-gh-release@v2
+          name: android
+          path: dist
+      - uses: actions/download-artifact@v4
         with:
-          tag_name: ${{ steps.version.outputs.tag }}
-          name: Aayush TV ${{ steps.version.outputs.version }}
-          fail_on_unmatched_files: true
-          files: |
-            release-assets/AayushTV.exe
-            release-assets/AayushTV.apk
+          name: windows
+          path: dist
+      - name: Rename APK
+        run: mv dist/app-release.apk dist/AayushTV.apk
+      - name: Publish release v2.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.0
+          name: Aayush TV 2.0.0 (native)
           body: |
-            Aayush TV apps - one file each, no zip, no installer.
+            Proper native Aayush TV app — no WebView. Native screens and
+            native video player (movies, live channels, live sports).
 
-            Windows: download AayushTV.exe and double-click it. Not code-signed yet, so SmartScreen may say unknown publisher - More info, Run anyway.
-
-            Android: download AayushTV.apk and open it. Allow your browser to install apps when asked. If an update refuses to install over an older copy, uninstall the old app first.
-
-            Both apps load https://aayushlife.live/ live.
+            - Android: AayushTV.apk (debug-signed for direct download;
+              uninstall the old app first if update install fails)
+            - Windows: AayushTV-Windows.zip — unzip, run aayush_tv.exe.
+              Unsigned, so SmartScreen may warn: More info -> Run anyway.
+          files: |
+            dist/AayushTV.apk
+            dist/AayushTV-Windows.zip
