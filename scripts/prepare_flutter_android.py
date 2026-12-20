@@ -97,8 +97,20 @@ def patch_media_kit_plugins():
                         "classpath 'com.android.tools.build:gradle:8.13.0'",
                         "classpath 'com.android.tools.build:gradle:9.3.1'",
                     )
-                    text = re.sub(r"compileSdkVersion\s+", "compileSdk = ", text)
-                    text = re.sub(r"minSdkVersion\s+", "minSdk = ", text)
+                    text = re.sub(
+                        r"(?m)^(\s*)compileSdkVersion[ \t]+(?=\d)",
+                        r"\1compileSdk = ",
+                        text,
+                    )
+                    text = re.sub(
+                        r"(?m)^(\s*)minSdkVersion[ \t]+(?=[\d])",
+                        r"\1minSdk = ",
+                        text,
+                    )
+                    text = text.replace(
+                        "minSdkVersion flutter.minSdkVersion",
+                        "minSdk = flutter.minSdkVersion",
+                    )
                     text = text.replace(
                         '"$buildDir/output"',
                         'new File(layout.buildDirectory.get().asFile, "output")',
