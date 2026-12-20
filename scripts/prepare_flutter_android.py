@@ -75,11 +75,14 @@ def patch_media_kit_plugins():
     import subprocess
 
     # Ensure packages are in the pub cache (CI runs this before pub get).
-    subprocess.run(
-        ["flutter", "pub", "get"],
-        cwd=os.path.join(ROOT, "app"),
-        check=False,
-    )
+    try:
+        subprocess.run(
+            ["flutter", "pub", "get"],
+            cwd=os.path.join(ROOT, "app"),
+            check=False,
+        )
+    except OSError:
+        pass
     roots = [os.environ.get("PUB_CACHE"), os.path.expanduser("~/.pub-cache")]
     patterns = [
         "hosted/pub.dev/*/android/build.gradle",
@@ -98,20 +101,15 @@ def patch_media_kit_plugins():
                     text = re.sub(r"minSdkVersion\s+", "minSdk = ", text)
                     text = text.replace(
                         '"$buildDir/output"',
-                        'layout.buildDirectory.dir("output").get().asFile',
+                        'new File(layout.buildDirectory.get().asFile, "output")',
                     )
                     text = text.replace(
                         'file("$buildDir/output")',
-                        'layout.buildDirectory.dir("output").get().asFile',
+                        'new File(layout.buildDirectory.get().asFile, "output")',
                     )
-                    text = text.replace(
-                        'file("$buildDir/v1.1.7/',
-                        'layout.buildDirectory.file("v1.1.7/',
-                    )
-                    # close the .file( call opened above: ...jar") -> ...jar").get().asFile
                     text = re.sub(
-                        r'(layout\.buildDirectory\.file\("v1\.1\.7/[^"]+\.jar")\)',
-                        r"\1).get().asFile",
+                        r'file\("\$buildDir/(v1\.1\.7/[^"]+\.jar)"\)',
+                        r'new File(layout.buildDirectory.get().asFile, "\1")',
                         text,
                     )
                     return text
