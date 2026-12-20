@@ -67,6 +67,60 @@ def gradle(text):
     return text
 
 
+def patch_media_kit_plugins():
+    """media_kit plugins ship AGP 8-style Groovy DSL (compileSdkVersion,
+    $buildDir, AGP 8.13 classpath) which AGP 9 / Gradle 9 reject.
+    Patch the pub-cache copies in CI before building."""
+    import glob
+    import subprocess
+
+    # Ensure packages are in the pub cache (CI runs this before pub get).
+    subprocess.run(
+        ["flutter", "pub", "get"],
+        cwd=os.path.join(ROOT, "app"),
+        check=False,
+    )
+    roots = [os.environ.get("PUB_CACHE"), os.path.expanduser("~/.pub-cache")]
+    patterns = [
+        "hosted/pub.dev/media_kit_video-*/android/build.gradle",
+        "hosted/pub.dev/media_kit_libs_android_video-*/android/build.gradle",
+    ]
+    for root in roots:
+        if not root:
+            continue
+        for pattern in patterns:
+            for path in glob.glob(os.path.join(root, pattern)):
+                def fix(text):
+                    text = text.replace(
+                        "classpath 'com.android.tools.build:gradle:8.13.0'",
+                        "classpath 'com.android.tools.build:gradle:9.3.1'",
+                    )
+                    text = re.sub(r"compileSdkVersion\s+", "compileSdk = ", text)
+                    text = re.sub(r"minSdkVersion\s+", "minSdk = ", text)
+                    text = text.replace(
+                        '"$buildDir/output"',
+                        'layout.buildDirectory.dir("output").get().asFile',
+                    )
+                    text = text.replace(
+                        'file("$buildDir/output")',
+                        'layout.buildDirectory.dir("output").get().asFile',
+                    )
+                    text = text.replace(
+                        'file("$buildDir/v1.1.7/',
+                        'layout.buildDirectory.file("v1.1.7/',
+                    )
+                    # close the .file( call opened above: ...jar") -> ...jar").get().asFile
+                    text = re.sub(
+                        r'(layout\.buildDirectory\.file\("v1\.1\.7/[^"]+\.jar")\)',
+                        r"\1).get().asFile",
+                        text,
+                    )
+                    return text
+
+                patch(path, fix)
+                print("patched media_kit plugin", path)
+
+
 def icons():
     res = os.path.join(APP, "src", "main", "res")
     densities = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
@@ -85,4 +139,5 @@ if __name__ == "__main__":
         if os.path.exists(path):
             patch(path, gradle)
     icons()
+    patch_media_kit_plugins()
     print("flutter android prepared")
