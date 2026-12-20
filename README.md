@@ -39,3 +39,11 @@ push to `main` and publishes them as a GitHub Release:
 
 iOS is not included (it needs a Mac build and an Apple developer account);
 on iPhone/iPad, open the site in Safari and use "Add to Home Screen".
+
+## v2 — proper native app (Android + Windows)
+
+`app/` is a real native Flutter app (no WebView): native screens and a
+native video player for Movies, Live Channels and Live Sports, using the
+same backend as the site. See `app/README.md`. CI builds
+`AayushTV.apk` + `AayushTV-Windows.zip` and publishes them as a Release;
+the v1 Electron/Capacitor wrappers above are kept for reference.
