@@ -82,8 +82,7 @@ def patch_media_kit_plugins():
     )
     roots = [os.environ.get("PUB_CACHE"), os.path.expanduser("~/.pub-cache")]
     patterns = [
-        "hosted/pub.dev/media_kit_video-*/android/build.gradle",
-        "hosted/pub.dev/media_kit_libs_android_video-*/android/build.gradle",
+        "hosted/pub.dev/*/android/build.gradle",
     ]
     for root in roots:
         if not root:
@@ -140,4 +139,21 @@ if __name__ == "__main__":
             patch(path, gradle)
     icons()
     patch_media_kit_plugins()
+    # Surface the real Gradle failure as a GitHub annotation (logs are
+    # not readable through the connector).
+    root_gradle = os.path.join(ANDROID, "build.gradle.kts")
+    if os.path.exists(root_gradle):
+        with open(root_gradle, "a") as f:
+            f.write(
+                "\ngradle.buildFinished {\n"
+                "    val failure = this.failure\n"
+                "    if (failure != null) {\n"
+                "        var cause: Throwable? = failure\n"
+                "        while (cause != null) {\n"
+                "            println(\"::error::GRADLE-FAIL \" + cause.toString().replace(\"\\n\", \" \"))\n"
+                "            cause = cause.cause\n"
+                "        }\n"
+                "    }\n"
+                "}\n"
+            )
     print("flutter android prepared")

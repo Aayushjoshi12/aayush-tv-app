@@ -1,7 +1,7 @@
 name: aayush_tv
 description: Aayush TV — Live TV, Movies & Shows. Proper native app (no WebView).
 publish_to: "none"
-version: 2.0.0+2
+version: 2.0.0+3
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
