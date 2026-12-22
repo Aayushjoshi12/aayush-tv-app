@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 
 /// All backend base URLs in one place — upstreams rotate, keep them here.
 class Api {
-  static const minter = 'https://aayush-tv-minter.aayushjoshi592.workers.dev';
+  static const minter = 'https://minter.balenshah.tech';
   static const cinemeta = 'https://v3-cinemeta.strem.io';
   static const vm = 'https://mret.balenshah.tech';
   static const holly = 'https://holly-resolver.aayushjoshi592.workers.dev';
