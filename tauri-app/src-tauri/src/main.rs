@@ -146,3 +146,20 @@ fn main() {
         .run(tauri::generate_context!())
         .expect("error while running Aayush TV");
 }
+
+#[cfg(test)]
+mod tests {
+    use super::safe_url;
+    #[test]
+    fn safe_url_accepts_http() {
+        assert!(safe_url("https://example.com/stream.m3u8").is_ok());
+        assert!(safe_url("http://example.com/a.mp4").is_ok());
+    }
+    #[test]
+    fn safe_url_rejects_other_schemes_and_injection() {
+        assert!(safe_url("file:///C:/Windows/win.ini").is_err());
+        assert!(safe_url("javascript:alert(1)").is_err());
+        assert!(safe_url("https://example.com/\" --evil").is_err());
+        assert!(safe_url("https://example.com/a b").is_err());
+    }
+}
