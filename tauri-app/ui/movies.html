@@ -2570,6 +2570,7 @@ async function watchTitle() {
   /* Instant stage (19 Dec): skeleton + status paint on the click
      itself, before any lookup — Play never looks frozen. */
   playerPlayStartedAt = Date.now();
+  currentWatchSource = "direct"; // pills must not show previous Server 8 active on Play
   wrap.innerHTML = "";
   buildPlayerShell(wrap);
   wrap.classList.add("show");
@@ -3083,20 +3084,21 @@ function atvFrameState(v) {
       sum += lum; n++;
       if (lum > 42) bright++;
     }
-    return (bright / n > 0.004 || sum / n > 7) ? "picture" : "black";
+    return (bright / n > 0.03 || sum / n > 14) ? "picture" : "black"; // 1 bright watermark pixel (0.7% of samples) used to pass as picture over black
   } catch { return "unknown"; } // tainted canvas: cannot verify pixels
 }
 function atvPictureReady(v) {
-  if (!v || !(v.videoWidth > 0 && v.readyState >= 3 && !v.paused)) return false;
+  if (!v || !(v.videoWidth > 0 && v.readyState >= 2 && !v.paused)) return false; // readyState 2 while playing must not wedge reveal/mute forever
   const now = Date.now();
   if (!v._atvPlaySince) { v._atvPlaySince = now; v._atvPlayT = v.currentTime; }
   const st = atvFrameState(v);
   v._atvFrameState = st;
   if (st === "picture") {
     v._atvPicHits = (v._atvPicHits || 0) + 1;
-    return v._atvPicHits >= 2 && v.currentTime >= v._atvPlayT + 0.1;
+    return v._atvPicHits >= 3 && v.currentTime >= v._atvPlayT + 0.1;
   }
   v._atvPicHits = 0;
+  if (now - v._atvPlaySince > 18000 && v.currentTime >= v._atvPlayT + 15) return true; // absolute fallback: never stay black+muted forever
   if (st === "unknown") {
     // No pixel access: hold skeleton+mute for 3s of advancing
     // playback after first frames, then reveal (delay fallback).
@@ -3109,8 +3111,10 @@ function atvRevealVideo(v) {
     v.style.opacity = "1";
     v.muted = false; // unmute ONLY after verified picture
     if (!v.volume) v.volume = 1;
-    const p = v.play && v.play();
-    if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
+    if (v.paused) { const p = v.play && v.play(); if (p && p.catch) p.catch(() => {}); } // never remute: a rejected play() used to leave manual Server 8 muted forever
+    let tries = 0;
+    const unmuteRetry = () => { if (v.isConnected && v.muted && tries++ < 20) { v.muted = false; setTimeout(unmuteRetry, 500); } };
+    setTimeout(unmuteRetry, 500);
   }
   playerPlaying();
 }
@@ -3217,9 +3221,9 @@ function buildPlayerShell(wrap) {
   // loaded — hidden race candidates never clear it early.
   const maybePlaying = () => requestAnimationFrame(() => {
     if (stage.dataset.state !== "loading") return;
-    const vis = (n) => n && n.getClientRects().length && getComputedStyle(n).display !== "none" && getComputedStyle(n).opacity !== "0";
+    const vis = (n) => { if (!n || !n.getClientRects().length) return false; for (let e = n; e && e !== stage; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === "none" || cs.opacity === "0") return false; } return true; };
     const v = media.querySelector("video");
-    const f = [...media.querySelectorAll("iframe")].find(vis);
+    const f = [...media.querySelectorAll("iframe")].find((x) => vis(x) || x.dataset.atvRevealEmbed);
     // Sound-first bug (23 Dec): 'playing' can fire while only the
     // audio clock runs, and presented frames can be pure black
     // (Server 8 retest). Skeleton (z9, above video) stays and the
@@ -3234,8 +3238,8 @@ function buildPlayerShell(wrap) {
       // player page, its video buffers black/spinner for seconds
       // after (Dark Knight Server 5: sound + black ~10s). Keep the
       // skeleton over it until picture is likely: load + 6s buffer.
-      if (!f._atvRevealAt) f._atvRevealAt = Date.now() + 6000;
-      if (Date.now() >= f._atvRevealAt) playerPlaying();
+      if (!f._atvRevealAt) f._atvRevealAt = Date.now() + 10000;
+      if (Date.now() >= f._atvRevealAt) { f.style.opacity = "1"; playerPlaying(); }
       else setTimeout(maybePlaying, 250);
     }
     else if (v && vis(v) && !v.paused) setTimeout(maybePlaying, 200);
@@ -3685,7 +3689,7 @@ async function raceNativePlayers(wrap, tmdb) {
       }
       // Verified-black stream gets 12s for picture to arrive
       // (Server 8 black intro), other stalls fail at 4s as before.
-      const stallMs = video._atvFrameState === "black" ? 12000 : 4000;
+      const stallMs = video._atvFrameState === "black" ? 25000 : 4000;
       if (playingAt && Date.now() - playingAt > stallMs) { done = true; if (alive() && !winner) onStall(); return; }
       setTimeout(check, 100);
     };
@@ -3782,7 +3786,7 @@ async function raceNativePlayers(wrap, tmdb) {
     // that the earliest loaded embed wins at once (FCFS). The old
     // 7s cap + preference list held early embeds back and then
     // handed the win to Server 7 regardless of load order.
-    const wait = Math.max(200, 5000 - (Date.now() - raceStart), (racer.embedLoadedAt || 0) + 6000 - Date.now());
+    const wait = Math.max(200, 5000 - (Date.now() - raceStart), (racer.embedLoadedAt || 0) + 10000 - Date.now());
     racer.embedWinTimer = setTimeout(() => {
       racer.embedWinTimer = null;
       if (alive() && !winner) {
@@ -3870,7 +3874,7 @@ async function raceNativePlayers(wrap, tmdb) {
           // the embed leg race too instead of Server 8 sitting
           // silent until the race clock kills it. Native can
           // still win if it starts playing first.
-          setTimeout(() => { if (alive() && !winner) embedFallback(s.id, hollyFallbackEmbedUrl() || got.embed); }, 10000);
+          setTimeout(() => { if (alive() && !winner) embedFallback(s.id, hollyFallbackEmbedUrl() || got.embed); }, 20000); // embed leg must not win black+unmuted while native black intro is still gated
           await waitForHls(4000);
       if (window.Hls && Hls.isSupported()) {
             const hls = new Hls({ ...HOLLY_HLS_CONFIG, maxBufferLength: 12, maxMaxBufferLength: 20, maxBufferSize: 20 * 1000 * 1000 });
@@ -4024,7 +4028,7 @@ async function raceNativePlayers(wrap, tmdb) {
       // (load + 7s, at least 1.2s from the win): revealing on
       // iframe load showed unmuted black spinner (23 Dec).
       setPlayerStatus(raceLabel(racer.id) + " buffering picture…");
-      const revealDelay = Math.min(7000, Math.max(1200, (racer.embedLoadedAt || Date.now()) + 7000 - Date.now()));
+      const revealDelay = Math.min(10000, Math.max(1200, (racer.embedLoadedAt || Date.now()) + 10000 - Date.now()));
       setTimeout(() => {
         if (!alive() || currentWatchSource !== racer.id || !racer.iframe.isConnected) return;
         showRacer(racer.iframe);
@@ -5752,7 +5756,7 @@ async function renderHollyPlayer(wrap, manualPick) {
     const video = document.createElement("video");
     video.controls = true; video.playsInline = true; video.preload = "metadata";
     video.muted = true; video.crossOrigin = "anonymous"; video.title = "Watch " + currentTitle; // CORS mode: canvas pixel check must not taint
-    video.style.opacity = "0"; // skeleton stays until picture, not sound
+    video.style.opacity = "0"; video.dataset.atvManual = "1"; // skeleton stays until picture, not sound
     wrap.appendChild(video);
     loadWatchSubtitles(video); attachSkipButtons(video);
     // Picture watchdog (23 Dec): 'playing' alone is the audio
@@ -5768,6 +5772,7 @@ async function renderHollyPlayer(wrap, manualPick) {
       if (atvPictureReady(video)) {
         if (watchWatchdog) { clearTimeout(watchWatchdog); watchWatchdog = null; }
         atvRevealVideo(video); // opacity 1 + unmute, only with picture
+        if (video.muted) setTimeout(picCheck, 500); // keep trying until actually unmuted
         return;
       }
       video.muted = true;
@@ -5775,6 +5780,7 @@ async function renderHollyPlayer(wrap, manualPick) {
     };
     video.addEventListener("playing", picCheck);
     video.addEventListener("canplay", picCheck);
+    setTimeout(picCheck, 500); // loop must not depend on playing/canplay firing
     watchWatchdog = setTimeout(() => { onErr(); }, 25000);
     let hollyFellBack = false;
     const onErr = () => {
@@ -5799,6 +5805,7 @@ async function renderHollyPlayer(wrap, manualPick) {
           const f = document.createElement("iframe");
           f.allow = "fullscreen *; autoplay; encrypted-media; picture-in-picture";
           f.allowFullscreen = true;
+          f.style.opacity = "0"; f.dataset.atvRevealEmbed = "1"; setPlayerStatus("Buffering picture…");
           f.src = fbEmbed;
           f.title = "Watch " + currentTitle;
           video.replaceWith(f);
@@ -5843,6 +5850,7 @@ async function renderHollyPlayer(wrap, manualPick) {
   const f = document.createElement("iframe");
   f.allow = "fullscreen *; autoplay; encrypted-media; picture-in-picture";
   f.allowFullscreen = true;
+  f.style.opacity = "0"; f.dataset.atvRevealEmbed = "1"; setPlayerStatus("Buffering picture…");
   f.src = embedUrl;
   f.title = "Watch " + currentTitle;
   wrap.appendChild(f);
