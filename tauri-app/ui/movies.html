@@ -2289,6 +2289,18 @@ function prefetchWatch() {
     if (gen !== watchPrefetchGen || title !== currentTitle) return; // a newer title owns the prefetches now
     startWatchProbes(tmdb);
     const type = isSeries ? "tv" : "movie";
+    // Server 8 pre-warm (23 Dec): its HLS playlist probe takes
+    // 13-20s cold, ~1.5s cached — longer than the whole race, so
+    // Server 8 looked dead. Warm it while the detail panel is open.
+    (async () => {
+      try {
+        const qs = "?holly=" + encodeURIComponent(baseTitle(title)) +
+          (isSeries ? "&season=" + (season || 1) + "&episode=" + (episode || 1)
+                    : "&year=" + encodeURIComponent(year || ""));
+        const d = await getJSON(HOLLY_WORKER + qs).catch(() => null);
+        if (d && d.ok && d.hls) await fetchT(d.hls, 30000).then((r) => r.text()).catch(() => "");
+      } catch { /* warm-up only */ }
+    })();
     watchNativePrefetch = {
       key: watchProbeKey(tmdb),
       at: Date.now(), // every native prefetch expires after 90s (see nativePrefetchFresh)
@@ -2975,7 +2987,7 @@ function loadPlayerLibs() {
 // Winning server cache per title+type: next Play for the same title
 // opens straight on the server that won last time (watchdog races
 // all servers if it does not start). 30-day TTL, 60 titles max.
-const WIN_CACHE_KEY = "atv-win-server-v1";
+const WIN_CACHE_KEY = "atv-win-server-v2"; // v2: old per-title winners (mostly Server 7) must not bypass the race
 function winCacheKey() {
   return (baseTitle(currentTitle) + "|" + (currentYear || "") + "|" +
     (currentIsSeries ? "tv" : "movie")).toLowerCase();
@@ -3204,27 +3216,10 @@ function renderWatchPlayer() {
   stage.dataset.state = "loading";
   if (!playerPlayStartedAt) playerPlayStartedAt = Date.now();
   startPlayerElapsed();
-  /* Cached winner (19 Dec): a fresh Play opens straight on the
-     server that won for this title last time. If it does not
-     start in 7s, the full parallel race takes over. */
-  if (!manualPick && currentWatchSource === "direct" && watchTriedSources.size === 0) {
-    const cached = cachedWinner();
-    if (cached && cached !== "direct" && exactServerAllowed(cached) &&
-        (tmdb || cached === "holly")) {
-      currentWatchSource = cached;
-      setPlayerStatus("Opening " + raceLabel(cached) + "…");
-      if (cachedWatchdog) clearTimeout(cachedWatchdog);
-      cachedWatchdog = setTimeout(() => {
-        cachedWatchdog = null;
-        const st = playerStageEl();
-        if (!st || st.dataset.state !== "loading") return;
-        if (currentWatchSource !== cached) return;
-        currentWatchSource = "direct";
-        watchTriedSources = new Set();
-        renderWatchPlayer();
-      }, 7000);
-    }
-  }
+  /* First-come-first-serve (23 Dec): EVERY fresh Play races all
+     servers. The old cached-winner shortcut reopened the last
+     winner (usually Server 7) without racing, so Server 7 kept
+     "winning" forever per title. No shortcut any more. */
   renderServerPills(shell.querySelector(".watch-srcs"));
   renderWatchEpisodePicker(wrap);
   const src = WATCH_SOURCES.find((x) => x.id === currentWatchSource) || WATCH_SOURCES[0];
@@ -3427,7 +3422,14 @@ async function raceResolve(id, tmdb, gen, signal) {
   const probes = watchProbes && watchProbes.key === watchProbeKey(tmdb) ? watchProbes : null;
   const stale = () => gen !== raceGen;
   if (id === "astra") {
-    const text = await fetchAstraManifest(tmdb, signal);
+    // Use the detail-panel prefetch like the other natives —
+    // Server 6 used to re-resolve from zero at race time while
+    // Servers 2/3/7 reused prefetched answers, so it started late.
+    let text = "";
+    if (nativePrefetchFresh(tmdb) && watchNativePrefetch.nova) {
+      text = (await watchNativePrefetch.nova) || "";
+    }
+    if (!text.startsWith("#EXTM3U")) text = await fetchAstraManifest(tmdb, signal);
     if (stale() || !text.startsWith("#EXTM3U")) return null;
     return { kind: "hls", text };
   }
@@ -3616,10 +3618,13 @@ async function raceNativePlayers(wrap, tmdb) {
   // and showed a broken-page icon blank for 60s in Chrome while
   // its host page is 200 with the right title (no frame block).
   // Iframe load is not playback proof.
-  const EMBED_PREF = exactOnlyNow() ? ["holly"] : ["filix", "holly", "cinesrc", "vidrift", "aura"];
+  // First-come-first-serve (23 Dec): the EARLIEST loaded embed
+  // wins. The old preference list always picked Server 7's embed
+  // over Servers 4/5 even when they loaded seconds earlier —
+  // that, not speed, is why Server 7 always won.
   const pickPendingEmbed = () =>
-    EMBED_PREF.map((id) => racers.find((x) => x.id === id && x.embedWinTimer)).find(Boolean) ||
-    racers.find((x) => x.embedWinTimer);
+    racers.filter((x) => x.embedWinTimer)
+      .sort((a, b) => (a.embedLoadedAt || 0) - (b.embedLoadedAt || 0))[0] || null;
   let embedSettleTimer = null;
   const maybeEmbedWinNow = () => {
     if (!alive() || winner || nativePending.size || embedSettleTimer) return;
@@ -3636,20 +3641,25 @@ async function raceNativePlayers(wrap, tmdb) {
         pending.embedWinTimer = null;
         win(pending);
       }
-    }, 1800);
+    }, 600);
   };
   const embedWin = (racer) => {
     if (!alive() || winner || racer.embedWinTimer) return;
+    if (!racer.embedLoadedAt) racer.embedLoadedAt = Date.now();
+    // Short native grace: a native that actually starts playing
+    // within 5s of race start beats a merely-loaded embed; after
+    // that the earliest loaded embed wins at once (FCFS). The old
+    // 7s cap + preference list held early embeds back and then
+    // handed the win to Server 7 regardless of load order.
+    const wait = Math.max(600, 5000 - (Date.now() - raceStart));
     racer.embedWinTimer = setTimeout(() => {
       racer.embedWinTimer = null;
-      // Cap expiry picks the PREFERRED pending embed, never
-      // simply the racer whose timer fired first.
       if (alive() && !winner) {
         const pending = pickPendingEmbed();
         if (pending) { clearTimeout(pending.embedWinTimer); pending.embedWinTimer = null; win(pending); }
         else win(racer);
       }
-    }, 7000);
+    }, wait);
     maybeEmbedWinNow();
   };
   // Embed fallback inside the race (18 Dec): a native whose
@@ -3725,6 +3735,11 @@ async function raceNativePlayers(wrap, tmdb) {
           racers.push(racer);
           video.addEventListener("playing", () => { if (alive() && !winner) win(racer); }, { once: true });
           video.addEventListener("error", () => { if (alive() && !winner) embedFallback(s.id, got.embed); }, { once: true });
+          // Cold playlist can take 13-20s (23 Dec): after 6s let
+          // the embed leg race too instead of Server 8 sitting
+          // silent until the race clock kills it. Native can
+          // still win if it starts playing first.
+          if (got.embed) setTimeout(() => { if (alive() && !winner) embedFallback(s.id, got.embed); }, 6000);
           await waitForHls(4000);
       if (window.Hls && Hls.isSupported()) {
             const hls = new Hls({ manifestLoadingMaxRetry: 1, manifestLoadingRetryDelay: 500, levelLoadingMaxRetry: 1, fragLoadingMaxRetry: 1, maxBufferLength: 12, maxMaxBufferLength: 20, maxBufferSize: 20 * 1000 * 1000 });
@@ -4008,6 +4023,15 @@ async function raceNativePlayers(wrap, tmdb) {
       wrap.appendChild(video);
       const racer = { id, video, hls: null, blobUrl: null, manifestText: null, mp4Url: null, mp4Label: null, nxLoader: null };
       racers.push(racer);
+      // Stall timeout (23 Dec): a native that resolved but never
+      // reaches 'playing' (dead segments, codec) used to hang in
+      // nativePending forever, so embeds waited for the cap and
+      // the preferred embed won. Settle it after 9s.
+      setTimeout(() => {
+        if (!alive() || winner || racer.settled) return;
+        const sd = WATCH_SOURCES.find((x) => x.id === id);
+        if (sd && sd.base && tmdb) embedFallback(id, watchSourceUrl(id, tmdb)); else fail(id);
+      }, 9000);
       (ans.tracks || []).forEach((t) => {
         if (!t || !t.url) return;
         const tr = document.createElement("track");
@@ -4017,7 +4041,7 @@ async function raceNativePlayers(wrap, tmdb) {
         tr.src = t.url;
         video.appendChild(tr);
       });
-      video.addEventListener("playing", () => { if (alive()) win(racer); }, { once: true });
+      video.addEventListener("playing", () => { racer.settled = true; if (alive()) win(racer); }, { once: true });
       video.addEventListener("error", () => { if (!alive() || winner) return; const sd=WATCH_SOURCES.find(x=>x.id===id); if (sd && sd.base && tmdb) embedFallback(id, watchSourceUrl(id, tmdb)); else fail(id); }, { once: true });
       if (ans.kind === "mp4") {
         racer.mp4Url = ans.url;
@@ -4289,13 +4313,24 @@ async function fetchCinesrcManifest(tmdb, signal) {
 }
 
 async function fetchAstraManifest(tmdb, signal) {
-  const best = pickAstraSource(await fetchAstraSources(tmdb, signal), tmdb);
-  if (!best) return "";
-  try {
-    const r = await fetchT(best.url, 9000, signal);
-    const text = await r.text();
-    return text.startsWith("#EXTM3U") ? text : "";
-  } catch { return ""; }
+  const sources = await fetchAstraSources(tmdb, signal);
+  if (!sources || !sources.length) return "";
+  // Try candidates in pick order until one manifest actually
+  // loads — the single best pick 403s on some titles while the
+  // next copy plays (23 Dec timing: Interstellar/Shawshank).
+  const tried = new Set();
+  for (let i = 0; i < Math.min(4, sources.length); i++) {
+    const rest = sources.filter((x) => x && x.url && !tried.has(x.url));
+    const best = pickAstraSource(rest, tmdb);
+    if (!best) break;
+    tried.add(best.url);
+    try {
+      const r = await fetchT(best.url, 6000, signal);
+      const text = await r.text();
+      if (text.startsWith("#EXTM3U")) return text;
+    } catch { /* next copy */ }
+  }
+  return "";
 }
 async function renderAstraPlayer(wrap, tmdb) {
   const myGen = watchRenderGen;
@@ -5530,7 +5565,7 @@ async function fetchHollyEmbed() { const g = await fetchHolly(); return g ? (g.h
 // load event cannot tell that from a player. CORS is *, so check.
 async function hollyEmbedOk(url) {
   try {
-    const r = await fetchT(url, 20000);
+    const r = await fetchT(url, 8000);
     const ct = (r.headers.get("content-type") || "").toLowerCase();
     try { if (r.body) r.body.cancel(); } catch {}
     return r.ok && ct.includes("text/html");
@@ -5556,10 +5591,11 @@ async function renderHollyPlayer(wrap, manualPick) {
     video.muted = true; video.title = "Watch " + currentTitle;
     wrap.appendChild(video);
     loadWatchSubtitles(video); attachSkipButtons(video);
-    watchWatchdog = setTimeout(() => { if (!manualPick) watchFallback(); }, 45000); // Server 8 playlist probe can take ~30s on a cold title
+    watchWatchdog = setTimeout(() => { onErr(); }, 12000); // 23 Dec: cold playlist 13-20s looked dead — swap to embed at 12s (pre-warm usually makes HLS fast)
     video.addEventListener("playing", () => { if (watchWatchdog) { clearTimeout(watchWatchdog); watchWatchdog = null; } }, { once: true });
     let hollyFellBack = false;
     const onErr = () => {
+      if (watchWatchdog) { clearTimeout(watchWatchdog); watchWatchdog = null; }
       // HLS host probe can miss some titles (Ultimate Avengers
       // 17 Dec: segments not on the usual CDN pattern, playlist
       // 502) — fall back to the Server 8 embed player once
