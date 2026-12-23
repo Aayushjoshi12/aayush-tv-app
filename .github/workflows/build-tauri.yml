@@ -151,8 +151,8 @@ jobs:
           ) | Set-Content mpv-dl/MPV-VERSION.txt
           Get-Content mpv-dl/MPV-VERSION.txt
 
-        - name: Verify bundled mpv runs
-      continue-on-error: true
+   - name: Verify bundled mpv runs
+        continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = "Continue"
