@@ -3165,10 +3165,14 @@ function buildPlayerShell(wrap) {
   // loaded — hidden race candidates never clear it early.
   const maybePlaying = () => requestAnimationFrame(() => {
     if (stage.dataset.state !== "loading") return;
-    const vis = (n) => n && n.getClientRects().length && getComputedStyle(n).display !== "none";
+    const vis = (n) => n && n.getClientRects().length && getComputedStyle(n).display !== "none" && getComputedStyle(n).opacity !== "0";
     const v = media.querySelector("video");
     const f = [...media.querySelectorAll("iframe")].find(vis);
-    if ((v && vis(v) && !v.paused) || f) playerPlaying();
+    // Sound-first bug (23 Dec): 'playing' can fire while only the
+    // audio clock runs and no video frame has been presented.
+    // Skeleton stays until picture exists: videoWidth + readyState>=3.
+    if ((v && vis(v) && !v.paused && v.videoWidth > 0 && v.readyState >= 3) || f) playerPlaying();
+    else if (v && vis(v) && !v.paused) setTimeout(maybePlaying, 200);
   });
   new MutationObserver(() => {
     if (stage.dataset.state !== "loading") return;
@@ -3176,6 +3180,8 @@ function buildPlayerShell(wrap) {
     if (note && /could not|has no copy|No verified|No server/.test(note.textContent)) playerError();
   }).observe(media, { childList: true });
   media.addEventListener("playing", maybePlaying, true);
+  media.addEventListener("canplay", maybePlaying, true);
+  media.addEventListener("timeupdate", maybePlaying, true);
   media.addEventListener("load", maybePlaying, true);
   stage.addEventListener("pointerdown", () => {
     stage.classList.add("show-top");
@@ -3572,10 +3578,58 @@ async function raceNativePlayers(wrap, tmdb) {
   const aborters = [];
   const abortLosers = () => aborters.forEach((c) => { try { c.abort(); } catch {} });
 
+  // Sound-first fix (23 Dec): racers used to be display:none.
+  // A display:none <video> still runs its audio clock and fires
+  // 'playing' before any frame is presented, and a hidden embed
+  // iframe autoplays with audible sound during the native grace
+  // — so sound arrived first, picture seconds later. Now:
+  //  * natives render (opacity 0 under the skeleton, muted) and
+  //    only win on presented frames + advancing currentTime;
+  //  * embed iframes are not even loaded (no src) until the
+  //    native grace ends or natives settle, so no hidden embed
+  //    can make sound before it is shown.
+  const hideRacer = (node) => { node.style.opacity = "0"; node.style.pointerEvents = "none"; };
+  const showRacer = (node) => { node.style.display = ""; node.style.opacity = "1"; node.style.pointerEvents = ""; };
+  let embedGateOpen = false;
+  const deferredEmbeds = [];
+  const openEmbedGate = () => {
+    if (embedGateOpen) return;
+    embedGateOpen = true;
+    deferredEmbeds.splice(0).forEach((fn) => { try { fn(); } catch {} });
+  };
+  const deferEmbed = (fn) => { if (embedGateOpen) fn(); else deferredEmbeds.push(fn); };
+  const embedGateTimer = setTimeout(() => { if (alive() && !winner) openEmbedGate(); }, 5000);
+  // Frame-verified native win. onStall: 'playing' fired (audio
+  // clock running) but no picture within 4s -> not a winner.
+  const armNativeWin = (racer, video, onStall) => {
+    let done = false, t0 = -1, frames = 0, playingAt = 0;
+    const finish = () => { if (done) return; done = true; racer.settled = true; if (alive() && !winner) win(racer); };
+    const check = () => {
+      if (done || racer.destroyed || !alive() || winner) return;
+      const picture = video.videoWidth > 0 && video.readyState >= 3 && !video.paused;
+      if (picture) {
+        if (t0 < 0) t0 = video.currentTime;
+        const advanced = video.currentTime >= t0 + 0.1;
+        // rVFC presented frames when available; if the browser
+        // never fires it for an opacity-0 element, advancing
+        // currentTime + readyState>=3 for 1.5s is the fallback.
+        if (advanced && (frames >= 2 || (playingAt && Date.now() - playingAt > 1500))) { finish(); return; }
+      }
+      if (playingAt && Date.now() - playingAt > 4000) { done = true; if (alive() && !winner) onStall(); return; }
+      setTimeout(check, 100);
+    };
+    if (typeof video.requestVideoFrameCallback === "function") {
+      const onFrame = () => { frames++; if (!done && alive() && !winner) video.requestVideoFrameCallback(onFrame); };
+      video.requestVideoFrameCallback(onFrame);
+    }
+    video.addEventListener("playing", () => { if (!playingAt) playingAt = Date.now(); check(); });
+    video.addEventListener("canplay", check);
+  };
   const racers = []; // {id, video, iframe, hls, blobUrl}
   const failed = new Set();
   let winner = null;
   const destroyRacer = (r) => {
+    r.destroyed = true;
     if (r.embedWinTimer) { clearTimeout(r.embedWinTimer); r.embedWinTimer = null; }
     try { if (r.nxLoader) r.nxLoader.destroy(); } catch { /* already gone */ }
     try { if (r.hls) r.hls.destroy(); } catch { /* already gone */ }
@@ -3627,6 +3681,7 @@ async function raceNativePlayers(wrap, tmdb) {
       .sort((a, b) => (a.embedLoadedAt || 0) - (b.embedLoadedAt || 0))[0] || null;
   let embedSettleTimer = null;
   const maybeEmbedWinNow = () => {
+    if (!nativePending.size) openEmbedGate(); // natives settled: embeds may load (and make sound) now
     if (!alive() || winner || nativePending.size || embedSettleTimer) return;
     // Natives settled: short grace so a preferred embed whose
     // iframe is still loading (Filix/Holly fallback) can join
@@ -3641,7 +3696,7 @@ async function raceNativePlayers(wrap, tmdb) {
         pending.embedWinTimer = null;
         win(pending);
       }
-    }, 600);
+    }, 200);
   };
   const embedWin = (racer) => {
     if (!alive() || winner || racer.embedWinTimer) return;
@@ -3651,7 +3706,7 @@ async function raceNativePlayers(wrap, tmdb) {
     // that the earliest loaded embed wins at once (FCFS). The old
     // 7s cap + preference list held early embeds back and then
     // handed the win to Server 7 regardless of load order.
-    const wait = Math.max(600, 5000 - (Date.now() - raceStart));
+    const wait = Math.max(200, 5000 - (Date.now() - raceStart));
     racer.embedWinTimer = setTimeout(() => {
       racer.embedWinTimer = null;
       if (alive() && !winner) {
@@ -3698,14 +3753,14 @@ async function raceNativePlayers(wrap, tmdb) {
     const f = document.createElement("iframe");
     f.allow = "fullscreen *; autoplay; encrypted-media; picture-in-picture";
     f.allowFullscreen = true;
-    f.src = url;
     f.title = "Watch " + currentTitle;
-    f.style.display = "none";
+    hideRacer(f);
     wrap.appendChild(f);
     const racer = { id, iframe: f, video: null, hls: null, blobUrl: null };
     racers.push(racer);
     f.addEventListener("load", () => { if (alive() && !winner) embedWin(racer); }, { once: true });
     f.addEventListener("error", () => { if (alive()) fail(id); }, { once: true });
+    deferEmbed(() => { if (alive() && !winner) f.src = url; }); // no src = no hidden autoplay sound
   };
   WATCH_SOURCES.forEach((s) => {
     // Server 3 (25 Nov 2026) races native-only: its embed iframe
@@ -3729,11 +3784,11 @@ async function raceNativePlayers(wrap, tmdb) {
           const video = document.createElement("video");
           video.controls = true; video.playsInline = true; video.preload = "metadata";
           video.muted = true; video.title = "Watch " + currentTitle;
-          video.style.display = "none";
+          hideRacer(video);
           wrap.appendChild(video);
           const racer = { id: s.id, iframe: null, video, hls: null, blobUrl: null };
           racers.push(racer);
-          video.addEventListener("playing", () => { if (alive() && !winner) win(racer); }, { once: true });
+          armNativeWin(racer, video, () => embedFallback(s.id, hollyFallbackEmbedUrl() || got.embed));
           video.addEventListener("error", () => { if (alive() && !winner) embedFallback(s.id, hollyFallbackEmbedUrl() || got.embed); }, { once: true });
           // Cold playlist can take 13-20s (23 Dec): after 6s let
           // the embed leg race too instead of Server 8 sitting
@@ -3759,14 +3814,14 @@ async function raceNativePlayers(wrap, tmdb) {
         const f = document.createElement("iframe");
         f.allow = "fullscreen *; autoplay; encrypted-media; picture-in-picture";
         f.allowFullscreen = true;
-        f.src = url;
         f.title = "Watch " + currentTitle;
-        f.style.display = "none";
+        hideRacer(f);
         wrap.appendChild(f);
         const racer = { id: s.id, iframe: f, video: null, hls: null, blobUrl: null };
         racers.push(racer);
         f.addEventListener("load", () => { if (alive() && !winner) embedWin(racer); }, { once: true });
         f.addEventListener("error", () => { if (alive()) fail(s.id); }, { once: true });
+        deferEmbed(() => { if (alive() && !winner) f.src = url; });
       })();
       return;
     }
@@ -3782,18 +3837,19 @@ async function raceNativePlayers(wrap, tmdb) {
     let auraWrap = null;
     if (s.id === "aura") {
       auraWrap = el("div", "clean-wrap");
-      auraWrap.style.display = "none";
+      hideRacer(auraWrap);
       auraWrap.appendChild(f);
       wrap.appendChild(auraWrap);
     }
     // Server 4 loads through the wrapper host (see vidriftFrameUrl).
     f.allow = "fullscreen *; autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; /* before src: allow after load does not grant fullscreen */
-    f.src = s.id === "vidrift" ? vidriftFrameUrl(directUrl) : directUrl;
+    const embedUrl = s.id === "vidrift" ? vidriftFrameUrl(directUrl) : directUrl;
     // Server 4 (VidRift) is NOT sandboxed — see the single-player
     // path: VidRift refuses sandboxed frames (6 Dec 2026); its
     // popup protection lives in the vr-wrap wrapper now.
     f.title = "Watch " + currentTitle;
-    if (!auraWrap) { f.style.display = "none"; wrap.appendChild(f); } // hidden until it wins
+    if (!auraWrap) { hideRacer(f); wrap.appendChild(f); } // hidden until it wins
+    deferEmbed(() => { if (alive() && !winner) f.src = embedUrl; }); // load only after native grace: no hidden sound
     const racer = { id: s.id, iframe: f, video: null, hls: null, blobUrl: null };
     racers.push(racer);
     f.addEventListener("load", () => {
@@ -3830,7 +3886,7 @@ async function raceNativePlayers(wrap, tmdb) {
   // A re-render (server tap, episode change) aborts the race
   // through abortRace(); this is the cleanup it runs, so no
   // hidden player keeps downloading after the race is gone.
-  raceCleanupFn = () => { if (embedSettleTimer) clearTimeout(embedSettleTimer); abortLosers(); racers.forEach(destroyRacer); };
+  raceCleanupFn = () => { clearTimeout(embedGateTimer); deferredEmbeds.length = 0; if (embedSettleTimer) clearTimeout(embedSettleTimer); abortLosers(); racers.forEach(destroyRacer); };
 
   const loseAll = () => {
     if (!alive() || winner) return;
@@ -3877,6 +3933,7 @@ async function raceNativePlayers(wrap, tmdb) {
     if (!exactServerAllowed(racer.id)) { destroyRacer(racer); fail(racer.id); return; }
     winner = racer;
     clearTimeout(timer);
+    clearTimeout(embedGateTimer); deferredEmbeds.length = 0;
     raceCleanupFn = null;
     abortLosers(); // cancel loser resolver fetches at once
     setRow(racer.id, "race-ok", "✓");
@@ -3887,10 +3944,10 @@ async function raceNativePlayers(wrap, tmdb) {
       // just show it. No subtitles / Skip Intro (cross-origin
       // iframe) and no "no ads" note — embeds carry their own ads.
       currentWatchSource = racer.id;
-      racer.iframe.style.display = "";
+      showRacer(racer.iframe);
       if (racer.id === "aura") {
         const cw = racer.iframe.parentNode;
-        if (cw && cw.classList && cw.classList.contains("clean-wrap")) cw.style.display = "";
+        if (cw && cw.classList && cw.classList.contains("clean-wrap")) showRacer(cw);
         cleanEmbed(racer.iframe);
       }
       playerPlaying();
@@ -3923,7 +3980,7 @@ async function raceNativePlayers(wrap, tmdb) {
     currentWatchSource = racer.id;
     // The winner takes the visible spot: the status list goes
     // away, the video shows, its button goes active.
-    racer.video.style.display = "";
+    showRacer(racer.video); // picture already verified; audio (muted) is in sync with it
     playerPlaying();
     // Winner stays in place (no DOM move); its race-sized buffer
     // cap is lifted back to the normal single-player size.
@@ -4019,7 +4076,7 @@ async function raceNativePlayers(wrap, tmdb) {
       video.preload = ans.kind === "mp4" ? "auto" : "metadata"; // mp4 first frame sooner
       video.muted = true; // muted autoplay is allowed; tap the speaker for sound
       video.title = "Watch " + currentTitle;
-      video.style.display = "none"; // hidden until it wins
+      hideRacer(video); // renders under skeleton; display:none ran audio clock with no frames
       wrap.appendChild(video);
       const racer = { id, video, hls: null, blobUrl: null, manifestText: null, mp4Url: null, mp4Label: null, nxLoader: null };
       racers.push(racer);
@@ -4041,7 +4098,7 @@ async function raceNativePlayers(wrap, tmdb) {
         tr.src = t.url;
         video.appendChild(tr);
       });
-      video.addEventListener("playing", () => { racer.settled = true; if (alive()) win(racer); }, { once: true });
+      armNativeWin(racer, video, () => { const sd=WATCH_SOURCES.find(x=>x.id===id); if (sd && sd.base && tmdb) embedFallback(id, watchSourceUrl(id, tmdb)); else fail(id); });
       video.addEventListener("error", () => { if (!alive() || winner) return; const sd=WATCH_SOURCES.find(x=>x.id===id); if (sd && sd.base && tmdb) embedFallback(id, watchSourceUrl(id, tmdb)); else fail(id); }, { once: true });
       if (ans.kind === "mp4") {
         racer.mp4Url = ans.url;
