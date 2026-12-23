@@ -86,11 +86,11 @@ jobs:
           path: dist
       - name: Rename APK
         run: mv dist/app-release.apk dist/AayushTV.apk
-      - name: Publish release v2.0.0
+      - name: Publish release v2.1.0
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.0
-          name: Aayush TV 2.0.0 (native)
+          tag_name: v2.1.0
+          name: Aayush TV 2.1.0 (native)
           body: |
             Proper native Aayush TV app — no WebView. Native screens and
             native video player (movies, live channels, live sports).
