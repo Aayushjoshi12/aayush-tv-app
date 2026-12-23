@@ -3171,7 +3171,16 @@ function buildPlayerShell(wrap) {
     // Sound-first bug (23 Dec): 'playing' can fire while only the
     // audio clock runs and no video frame has been presented.
     // Skeleton stays until picture exists: videoWidth + readyState>=3.
-    if ((v && vis(v) && !v.paused && v.videoWidth > 0 && v.readyState >= 3) || f) playerPlaying();
+    if (v && vis(v) && !v.paused && v.videoWidth > 0 && v.readyState >= 3) playerPlaying();
+    else if (f) {
+      // Embed black-winner fix (23 Dec): iframe 'load' is only the
+      // player page, its video buffers black/spinner for seconds
+      // after (Dark Knight Server 5: sound + black ~10s). Keep the
+      // skeleton over it until picture is likely: load + 6s buffer.
+      if (!f._atvRevealAt) f._atvRevealAt = Date.now() + 6000;
+      if (Date.now() >= f._atvRevealAt) playerPlaying();
+      else setTimeout(maybePlaying, 250);
+    }
     else if (v && vis(v) && !v.paused) setTimeout(maybePlaying, 200);
   });
   new MutationObserver(() => {
@@ -3687,6 +3696,11 @@ async function raceNativePlayers(wrap, tmdb) {
     // iframe is still loading (Filix/Holly fallback) can join
     // the pending set before the pick — otherwise whichever
     // embed loaded first (EmbedWave) wins by load order.
+    const first = pickPendingEmbed();
+    // Buffer delay: a merely-loaded embed is black inside; it may
+    // only win 6s after load, and a frame-verified native can
+    // still preempt it during that whole window.
+    const settleWait = first ? Math.max(200, (first.embedLoadedAt || 0) + 6000 - Date.now()) : 200;
     embedSettleTimer = setTimeout(() => {
       embedSettleTimer = null;
       if (!alive() || winner) return;
@@ -3696,7 +3710,7 @@ async function raceNativePlayers(wrap, tmdb) {
         pending.embedWinTimer = null;
         win(pending);
       }
-    }, 200);
+    }, settleWait);
   };
   const embedWin = (racer) => {
     if (!alive() || winner || racer.embedWinTimer) return;
@@ -3706,7 +3720,7 @@ async function raceNativePlayers(wrap, tmdb) {
     // that the earliest loaded embed wins at once (FCFS). The old
     // 7s cap + preference list held early embeds back and then
     // handed the win to Server 7 regardless of load order.
-    const wait = Math.max(200, 5000 - (Date.now() - raceStart));
+    const wait = Math.max(200, 5000 - (Date.now() - raceStart), (racer.embedLoadedAt || 0) + 6000 - Date.now());
     racer.embedWinTimer = setTimeout(() => {
       racer.embedWinTimer = null;
       if (alive() && !winner) {
@@ -3944,13 +3958,21 @@ async function raceNativePlayers(wrap, tmdb) {
       // just show it. No subtitles / Skip Intro (cross-origin
       // iframe) and no "no ads" note — embeds carry their own ads.
       currentWatchSource = racer.id;
-      showRacer(racer.iframe);
-      if (racer.id === "aura") {
-        const cw = racer.iframe.parentNode;
-        if (cw && cw.classList && cw.classList.contains("clean-wrap")) showRacer(cw);
-        cleanEmbed(racer.iframe);
-      }
-      playerPlaying();
+      // Keep skeleton + hidden embed until picture is likely
+      // (load + 7s, at least 1.2s from the win): revealing on
+      // iframe load showed unmuted black spinner (23 Dec).
+      setPlayerStatus(raceLabel(racer.id) + " buffering picture…");
+      const revealDelay = Math.min(7000, Math.max(1200, (racer.embedLoadedAt || Date.now()) + 7000 - Date.now()));
+      setTimeout(() => {
+        if (!alive() || currentWatchSource !== racer.id || !racer.iframe.isConnected) return;
+        showRacer(racer.iframe);
+        if (racer.id === "aura") {
+          const cw = racer.iframe.parentNode;
+          if (cw && cw.classList && cw.classList.contains("clean-wrap")) showRacer(cw);
+          cleanEmbed(racer.iframe);
+        }
+        playerPlaying();
+      }, revealDelay);
       // The winner stays exactly where it loaded: moving an iframe
       // in the DOM reloads it, so the embed that just won used to
       // restart from zero. Losers are already destroyed above.
@@ -3969,7 +3991,7 @@ async function raceNativePlayers(wrap, tmdb) {
         nextBtn.addEventListener("click", () => { if (alive()) watchFallback(); });
         note.appendChild(nextBtn);
         wrap.appendChild(note);
-      }, 20000);
+      }, 12000);
       return;
     }
     // Adopt the winner as the page's player, so a later
@@ -4034,12 +4056,18 @@ async function raceNativePlayers(wrap, tmdb) {
   // 15s race clock: if
   // nobody is playing by then, the natives have all stalled —
   // fall through to the embeds.
-  const timer = setTimeout(() => {
+  let timer = null;
+  const raceClock = () => {
     if (!alive() || winner) return;
     const pending = pickPendingEmbed();
-    if (pending) { clearTimeout(pending.embedWinTimer); pending.embedWinTimer = null; win(pending); return; }
+    if (pending) {
+      const bufferedFor = Date.now() - (pending.embedLoadedAt || 0);
+      if (bufferedFor < 6000 && Date.now() - raceStart < 25000) { timer = setTimeout(raceClock, 6000 - bufferedFor); return; }
+      clearTimeout(pending.embedWinTimer); pending.embedWinTimer = null; win(pending); return;
+    }
     loseAll();
-  }, 15000);
+  };
+  timer = setTimeout(raceClock, 15000);
 
   // Embed probe answers land as they settle: mark each embed
   // ✕ (no copy) or ✓ (has a copy) while the race is still
@@ -5662,10 +5690,32 @@ async function renderHollyPlayer(wrap, manualPick) {
     const video = document.createElement("video");
     video.controls = true; video.playsInline = true; video.preload = "metadata";
     video.muted = true; video.title = "Watch " + currentTitle;
+    video.style.opacity = "0"; // skeleton stays until picture, not sound
     wrap.appendChild(video);
     loadWatchSubtitles(video); attachSkipButtons(video);
-    watchWatchdog = setTimeout(() => { onErr(); }, 35000); // 23 Dec: segment 503 retries need time; 12s swapped to the white-loading embed before native could recover
-    video.addEventListener("playing", () => { if (watchWatchdog) { clearTimeout(watchWatchdog); watchWatchdog = null; } }, { once: true });
+    // Picture watchdog (23 Dec): 'playing' alone is the audio
+    // clock — it cleared the old watchdog while the frame was
+    // still black spinner at 0:00. Reveal only on presented
+    // picture (videoWidth + readyState>=3 + time advancing),
+    // muted until then; no picture in 25s -> fallback/next.
+    let picT0 = -1;
+    const picCheck = () => {
+      if (myGen !== watchRenderGen || !video.isConnected) return;
+      const picture = video.videoWidth > 0 && video.readyState >= 3 && !video.paused;
+      if (picture) {
+        if (picT0 < 0) picT0 = video.currentTime;
+        if (video.currentTime >= picT0 + 0.1) {
+          if (watchWatchdog) { clearTimeout(watchWatchdog); watchWatchdog = null; }
+          video.style.opacity = "1";
+          playerPlaying();
+          return;
+        }
+      }
+      setTimeout(picCheck, 200);
+    };
+    video.addEventListener("playing", picCheck);
+    video.addEventListener("canplay", picCheck);
+    watchWatchdog = setTimeout(() => { onErr(); }, 25000);
     let hollyFellBack = false;
     const onErr = () => {
       if (watchWatchdog) { clearTimeout(watchWatchdog); watchWatchdog = null; }
@@ -5701,7 +5751,7 @@ async function renderHollyPlayer(wrap, manualPick) {
     };
     await waitForHls(4000);
       if (window.Hls && Hls.isSupported()) {
-      watchHls = new Hls({ manifestLoadingMaxRetry: 1, manifestLoadingRetryDelay: 500, levelLoadingMaxRetry: 1, fragLoadingMaxRetry: 1, maxBufferLength: 60 });
+      watchHls = new Hls({ ...HOLLY_HLS_CONFIG }); // manual tap gets the same 503-retry config as the race (was retry:1 = black)
       watchHls.loadSource(got.hls); watchHls.attachMedia(video);
       watchHls.on(Hls.Events.MANIFEST_PARSED, () => { if (watchHls.levels && watchHls.levels.length > 1) watchHls.nextLevel = watchHls.levels.length - 1; video.play().catch(() => {}); });
       watchHls.on(Hls.Events.ERROR, (_, data) => {
