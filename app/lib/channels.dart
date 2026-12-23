@@ -401,7 +401,15 @@ class ChannelsApi {
         (v.source == 'premium' ? 1 : 0);
     final out = <ChannelGroup>[];
     for (final variants in groups.values) {
-      variants.sort((a, b) => score(a.$1) - score(b.$1));
+      // Dart sort is unstable; keep site order within equal scores.
+      final indexed = variants.asMap().entries.toList()
+        ..sort((a, b) {
+          final d = score(a.value.$1) - score(b.value.$1);
+          return d != 0 ? d : a.key - b.key;
+        });
+      variants
+        ..clear()
+        ..addAll(indexed.map((e) => e.value));
       final main = variants.first;
       final cats = <String>{};
       for (final v in variants) {

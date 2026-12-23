@@ -576,7 +576,9 @@ class _ChannelsPageState extends State<ChannelsPage> {
   }
 
   List<ChannelGroup> get _filtered {
-    final q = _query.trim().toLowerCase();
+    var q = _query.trim().toLowerCase();
+    const aliases = {'epl': 'premierleague', 'ucl': 'championsleague'};
+    q = aliases[q] ?? q;
     final qNorm = q.replaceAll(RegExp(r'[^a-z0-9]'), '');
     final list = (_all ?? []).where((g) {
       if (_cat != channelCats[0] && !g.cats.contains(_cat)) return false;
@@ -590,10 +592,11 @@ class _ChannelsPageState extends State<ChannelsPage> {
     }).toList();
     // Online first, checking middle, offline last — All, every
     // category and search (same as site).
+    final baseIndex = {for (var i = 0; i < list.length; i++) list[i]: i};
     list.sort((a, b) {
       final t = a.tier - b.tier;
       if (t != 0) return t;
-      if (q.isEmpty) return 0;
+      if (q.isEmpty) return baseIndex[a]! - baseIndex[b]!;
       int rank(ChannelGroup g) {
         final n = g.name.toLowerCase();
         return n == q
