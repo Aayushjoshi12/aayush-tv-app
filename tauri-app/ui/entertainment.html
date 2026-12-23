@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TV Serials — Aayush TV</title>
+<!-- AUDIT-FIX 2026-12-05 (BUG-14): canonical/OG/description. NOTE: after the domain fix (BUG-02), change balenshah.tech to aayushlife.live in these tags. -->
+<meta name="description" content="Daily Hindi TV serials and reality shows — latest episodes updated every day on Aayush TV.">
+<link rel="canonical" href="https://balenshah.tech/entertainment.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aayush TV">
+<meta property="og:title" content="TV Serials — Aayush TV">
+<meta property="og:description" content="Daily Hindi TV serials and reality shows — latest episodes updated every day on Aayush TV.">
+<meta property="og:url" content="https://balenshah.tech/entertainment.html">
+<meta property="og:image" content="https://balenshah.tech/aayush-photo.webp">
+<meta property="og:image:alt" content="Aayush TV">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TV Serials — Aayush TV">
+<meta name="twitter:description" content="Daily Hindi TV serials and reality shows — latest episodes updated every day on Aayush TV.">
+<meta name="twitter:image" content="https://balenshah.tech/aayush-photo.webp">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #090c12; color: #e8eaf0; font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; background-image: radial-gradient(900px 320px at 50% -80px, rgba(255,59,59,.13), transparent 70%), radial-gradient(700px 300px at 92% 0, rgba(80,120,255,.08), transparent 70%); background-attachment: fixed; }
+  a { color: #7cc4ff; text-decoration: none; }
+  header { position: sticky; top: 0; background: rgba(9,12,18,.82); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 8px 30px rgba(0,0,0,.35); border-bottom: 1px solid #232838; z-index: 10; }
+  .head-inner { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .brand { font-size: 24px; font-weight: 800; letter-spacing: .2px; text-decoration: none; color: #fff; }
+  .brand span { background: linear-gradient(135deg, #ff3b3b, #ff8a5c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  nav.main-nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+  nav.main-nav a { padding: 8px 14px; border-radius: 20px; font-size: 14px; font-weight: 600; color: #cfd3dd; text-decoration: none; transition: background .15s, color .15s, transform .15s, box-shadow .15s; }
+  nav.main-nav a:hover { background: #1c2338; color: #fff; transform: translateY(-1px); }
+  nav.main-nav a.active { background: linear-gradient(135deg, #ff3b3b, #ff5c5c); color: #fff; box-shadow: 0 4px 16px rgba(255,59,59,.45); }
+
+  /* ---- mobile side-panel nav (drawer reuses nav.main-nav) ---- */
+  .menu-btn { display: none; margin-left: auto; background: #1c2338; color: #fff; border: 1px solid #2a3040; border-radius: 10px; width: 42px; height: 42px; font-size: 20px; line-height: 1; cursor: pointer; flex-shrink: 0; }
+  .menu-btn:hover { background: #232c44; }
+  .nav-close { display: none; }
+  .nav-overlay { display: none; }
+  @media (max-width: 760px) {
+    .head-inner { flex-wrap: nowrap; }
+    .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+    nav.main-nav { position: fixed; top: 0; left: 0; height: 100vh; height: 100dvh; width: 280px; max-width: 85vw; flex-direction: column; flex-wrap: nowrap; gap: 6px; margin-left: 0; padding: 16px 14px 24px; background: #0d111c; border-right: 1px solid #232838; box-shadow: 0 0 40px rgba(0,0,0,.6); transform: translateX(-105%); transition: transform .25s ease; z-index: 60; overflow-y: auto; }
+    nav.main-nav.open { transform: translateX(0); }
+    nav.main-nav a { padding: 12px 14px; font-size: 16px; border-radius: 10px; }
+    .nav-close { display: block; align-self: flex-end; background: none; border: none; color: #cfd3dd; font-size: 22px; line-height: 1; cursor: pointer; padding: 6px 10px; margin-bottom: 6px; }
+    .nav-close:hover { color: #fff; }
+    .nav-overlay { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 5; /* below sticky header (z 10): drawer lives inside header, stays on top */ }
+    .nav-overlay.show { opacity: 1; pointer-events: auto; }
+    body.nav-open { overflow: hidden; }
+  }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 1.9rem; font-weight: 900; margin-bottom: 4px; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, #ff3b3b, #ff8a5c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .sub { color: #9aa7bd; margin-bottom: 18px; }
+  .search { width: 100%; max-width: 520px; padding: 11px 14px; font-size: 1rem; border-radius: 10px; border: 1px solid #2a3448; background: #131a28; color: #e8ecf3; margin-bottom: 22px; font-family: inherit; }
+  h2 { font-size: 1.25rem; margin: 26px 0 12px; font-weight: 800; }
+  h2::before { content: ""; display: inline-block; width: 4px; height: 18px; margin-right: 8px; vertical-align: -3px; border-radius: 2px; background: linear-gradient(180deg, #ff3b3b, #ff8a5c); }
+  .channels { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { background: #182134; border: 1px solid #2a3448; border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: .92rem; color: #dbe4f2; font-family: inherit; }
+  .chip:hover { border-color: #7cc4ff; }
+  .chip.on { background: #ff5a5a; border-color: #ff5a5a; color: #fff; font-weight: 700; }
+  .chip small { color: #9aa7bd; margin-left: 4px; }
+  .chip.on small { color: #ffe1e1; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+  /* BUGFIX 2026-12-11: 2 columns on phones instead of 1 huge card */
+  @media (max-width:640px){ .grid,.showgrid{grid-template-columns:repeat(2,1fr);gap:10px} .card .show,.showcard .sname{font-size:.85rem} .card .meta,.showcard .sch{font-size:.75rem} }
+  .card { background: #131a28; border: 1px solid #232d42; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; cursor: pointer; }
+  .card:hover { transform: translateY(-4px); border-color: rgba(255,59,59,.7); box-shadow: 0 18px 44px rgba(0,0,0,.5), 0 0 0 1px rgba(255,59,59,.25); }
+  .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #1c2536; display: block; }
+  .card .noimg { width: 100%; aspect-ratio: 16/9; background: linear-gradient(135deg, #1c2536, #2a1e33); display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+  .card .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .card .show { font-weight: 700; font-size: .98rem; }
+  .card .meta { color: #9aa7bd; font-size: .85rem; }
+  .card .meta.rating { color: #f5c518; font-weight: 700; }
+  .card .watch { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: .92rem; background: none; border: 0; color: #ff5252; cursor: pointer; text-align: left; font-family: inherit; padding-left: 0; padding-right: 0; }
+  .card .watch:hover { text-decoration: underline; }
+  .note { margin-top: 34px; padding: 14px 16px; background: #141a26; border: 1px solid #232d42; border-radius: 10px; color: #9aa7bd; font-size: .88rem; }
+  .updated { color: #7c8aa5; font-size: .85rem; margin-top: 18px; }
+  .empty { color: #9aa7bd; padding: 20px 0; }
+  /* ---- all-shows browse ---- */
+  .showgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .showcard { background: #131a28; border: 1px solid #232d42; border-radius: 12px; padding: 0; overflow: hidden; cursor: pointer; text-align: left; font-family: inherit; color: #e8eaf0; transition: transform .15s ease, border-color .15s ease; }
+  .showcard:hover { transform: translateY(-2px); border-color: rgba(255,59,59,.7); }
+  .showcard img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #1c2536; }
+  .showcard .noimg { width: 100%; aspect-ratio: 16/9; background: linear-gradient(135deg, #1c2536, #2a1e33); display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+  .showcard .noimg.ph { flex-direction: column; gap: 4px; background: linear-gradient(135deg,#232a4d,#3b1d4d 55%,#571f35); color:#fff; text-align:center; padding:10px; box-sizing:border-box; }
+  .showcard .noimg.ph b { font-size: 1.7rem; letter-spacing: .04em; }
+  .showcard .noimg.ph span { font-size: .78rem; font-weight: 700; line-height: 1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #showMore[hidden]{display:none!important} #showMore { display:block; margin:18px auto 4px; padding:11px 22px; border-radius:99px; background:#1a2236; border:1px solid rgba(255,255,255,.16); color:#fff; font-weight:700; cursor:pointer; font-family:inherit; }
+  #showMore:hover { border-color: rgba(255,59,59,.7); }
+  .showcard .sbody { padding: 10px 12px 12px; }
+  .showcard .sname { font-weight: 700; font-size: .95rem; }
+  .showcard .sch { color: #9aa7bd; font-size: .82rem; margin-top: 2px; }
+  .showcard .srating { color: #f5c518; font-size: .82rem; font-weight: 700; margin-top: 2px; }
+  #showView { display: none; }
+  #showView.open { display: block; }
+  #showBack { background: #182134; border: 1px solid #2a3448; border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: .9rem; font-weight: 700; color: #dbe4f2; font-family: inherit; margin-bottom: 12px; }
+  #showBack:hover { border-color: #7cc4ff; }
+  #loadMore { display: none; margin: 18px auto 0; background: #182134; border: 1px solid #2a3448; border-radius: 999px; padding: 10px 22px; cursor: pointer; font-size: .95rem; font-weight: 700; color: #e8eaf0; font-family: inherit; }
+  #loadMore:hover { border-color: #ff5a5a; }
+  #loadMore.show { display: block; }
+  /* ---- show page (opened serial): header + episode list ---- */
+  body.show-open #hero, body.show-open .search, body.show-open #channels, body.show-open #grid, body.show-open #empty, body.show-open #showChannels, body.show-open #showGrid, body.show-open #showMore, body.show-open #showEmpty, body.show-open #updated, body.show-open .note { display: none; }
+  body.show-open main > h2, body.show-open main > .sub { display: none; }
+  #showHeader { display: flex; gap: 22px; margin: 6px 0 22px; align-items: flex-start; }
+  #showPoster { width: 240px; flex: 0 0 240px; aspect-ratio: 16/9; object-fit: cover; border-radius: 14px; background: #1c2536; border: 1px solid #232d42; }
+  .show-info { flex: 1; min-width: 0; }
+  #showViewTitle { margin: 0 0 8px; font-size: 1.7rem; }
+  #showViewTitle::before { content: none; }
+  .show-meta { color: #d5dae6; font-size: .98rem; margin-bottom: 10px; }
+  .show-meta .rating { color: #f5c518; font-weight: 700; }
+  .show-desc { color: #9aa7bd; font-size: .95rem; max-width: 640px; margin-bottom: 14px; }
+  .show-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  #showPlayLatest:disabled { opacity: .45; cursor: default; }
+  .show-count { color: #9aa7bd; font-size: .92rem; }
+  .ep-heading { font-size: 1.15rem; margin: 6px 0 12px; font-weight: 800; }
+  .eplist { display: flex; flex-direction: column; gap: 10px; }
+  .ep-row { display: flex; gap: 14px; align-items: center; background: #131a28; border: 1px solid #232d42; border-radius: 12px; padding: 10px; transition: border-color .15s ease; }
+  .ep-row:hover { border-color: rgba(255,59,59,.6); }
+  .ep-row img { width: 150px; flex: 0 0 150px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; background: #1c2536; }
+  .ep-row .noimg { width: 150px; flex: 0 0 150px; aspect-ratio: 16/9; background: linear-gradient(135deg, #1c2536, #2a1e33); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; border-radius: 8px; }
+  .ep-info { flex: 1; min-width: 0; }
+  .ep-title { font-weight: 700; font-size: 1rem; }
+  .ep-date { color: #9aa7bd; font-size: .88rem; margin-top: 2px; }
+  .ep-watch { background: #ff5a5a; border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; font-size: .92rem; font-weight: 700; color: #fff; font-family: inherit; white-space: nowrap; }
+  .ep-watch:hover { background: #ff6b6b; }
+  .watch:disabled, .ep-watch:disabled { opacity: .55; cursor: wait; }
+  .hero-play:disabled { opacity: .55; cursor: wait; }
+  /* ---- in-site player ---- */
+  #playerWrap { display: none; margin: 0 0 26px; background: #0d1119; border: 1px solid #2a3448; border-radius: 16px; overflow: hidden; }
+  #playerWrap.open { display: block; }
+  #playerHead { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+  #playerTitle { font-weight: 800; font-size: 1.05rem; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #playerClose { background: #1c2338; border: 1px solid #2a3448; color: #e8eaf0; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-family: inherit; font-weight: 700; }
+  #playerClose:hover { border-color: #ff5a5a; }
+  #player { width: 100%; aspect-ratio: 16/9; max-height: 80vh; max-height: 80dvh; object-fit: contain; margin: 0 auto; background: #000; display: block; }
+  .card:focus-visible, .showcard:focus-visible, .chip:focus-visible, .watch:focus-visible, .ep-watch:focus-visible, #loadMore:focus-visible, .hero-btn:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 2px; }
+  #playerBar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 16px; }
+  .partBtn { background: #182134; border: 1px solid #2a3448; border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: .9rem; font-weight: 700; color: #dbe4f2; font-family: inherit; }
+  .partBtn:hover { border-color: #7cc4ff; }
+  .partBtn.on { background: #ff5a5a; border-color: #ff5a5a; color: #fff; }
+  #playerStatus { color: #9aa7bd; font-size: .9rem; }
+  #playerStatus.err { color: #ff8a8a; }
+  footer { border-top: 1px solid #232838; margin-top: 20px; }
+  .foot-inner { max-width: 1200px; margin: 0 auto; padding: 22px 20px 28px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; color: #9aa1b2; font-size: 13px; }
+  .foot-inner b { color: #f2f4fa; }
+  .foot-inner nav a { color: #cfd3dd; text-decoration: none; margin-right: 16px; }
+  .foot-inner nav a:hover { color: #fff; }
+  html, body { overflow-x: clip; }
+  /* ---- Netflix / JioHotstar-style hero ---- */
+  #hero { position: relative; width: 100%; margin: -24px 0 30px; min-height: 520px; display: flex; align-items: flex-end; overflow: hidden; border-bottom: 1px solid #232838; background: #131a28; }
+  .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center 22%; background-repeat: no-repeat; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,12,18,.97) 0%, rgba(9,12,18,.72) 42%, rgba(9,12,18,.18) 78%), linear-gradient(0deg, #090c12 2%, rgba(9,12,18,0) 42%), linear-gradient(180deg, rgba(9,12,18,.5) 0%, rgba(9,12,18,0) 22%); }
+  .hero-inner { position: relative; z-index: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px 56px; }
+  .hero-kicker { color: #ff5a5a; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; margin-bottom: 10px; }
+  .hero-title { font-size: clamp(2rem, 5.2vw, 3.4rem); font-weight: 900; line-height: 1.05; margin: 0 0 10px; text-shadow: 0 2px 18px rgba(0,0,0,.65); }
+  .hero-title::before { content: none; }
+  .hero-meta { color: #d5dae6; font-size: 1rem; margin-bottom: 18px; text-shadow: 0 1px 10px rgba(0,0,0,.7); }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-btn { border: 0; border-radius: 8px; padding: 11px 22px; font-size: 1rem; font-weight: 800; font-family: inherit; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .hero-btn:hover { transform: translateY(-1px); }
+  .hero-play { background: #fff; color: #111; }
+  .hero-play:hover { background: #e8e8e8; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+  .hero-info { background: rgba(109,109,110,.65); color: #fff; }
+  .hero-info:hover { background: rgba(109,109,110,.85); }
+  /* ---- Netflix-style horizontal rows ---- */
+  .row { display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 10px 8px 16px; scrollbar-width: none; -ms-overflow-style: none; }
+  .row::-webkit-scrollbar { display: none; }
+  .row .card { flex: 0 0 250px; scroll-snap-align: start; }
+  .row .card:hover { transform: scale(1.05); border-color: rgba(255,59,59,.85); box-shadow: 0 14px 34px rgba(0,0,0,.55), 0 0 22px rgba(255,59,59,.28); }
+  .row .showcard { flex: 0 0 220px; scroll-snap-align: start; }
+  .row .showcard:hover { transform: scale(1.04); border-color: rgba(255,59,59,.85); box-shadow: 0 10px 26px rgba(0,0,0,.5), 0 0 18px rgba(255,59,59,.25); }
+  @media (max-width: 640px) {
+    #hero { min-height: 380px; }
+    .hero-inner { padding-bottom: 40px; }
+    .hero-btn { padding: 10px 16px; font-size: .95rem; }
+    .row .card { flex-basis: 200px; }
+    .row .showcard { flex-basis: 180px; }
+    #showHeader { flex-direction: column; gap: 14px; }
+    #showPoster { width: 100%; flex-basis: auto; }
+    .ep-row img, .ep-row .noimg { width: 110px; flex-basis: 110px; }
+    .ep-watch { padding: 8px 14px; }
+  }
+
+/* ===== Serials redesign v3 (16 Dec 2026) ===== */
+body{background:#07090f;background-image:radial-gradient(1000px 420px at 15% -120px,rgba(255,45,85,.16),transparent 65%),radial-gradient(900px 400px at 95% -60px,rgba(124,58,237,.14),transparent 65%)}
+main{max-width:1240px;padding:20px 20px 70px}
+h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.03em}
+.sub{font-size:1.02rem}
+#hero{border-radius:26px!important;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07)}
+.search{max-width:640px;padding:15px 20px;border-radius:999px;background:rgba(19,26,40,.85);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 34px rgba(0,0,0,.35);outline:none}
+.search:focus{border-color:#ff2d55;box-shadow:0 0 0 4px rgba(255,45,85,.18)}
+h2{font-size:1.45rem;letter-spacing:-.02em;margin:34px 0 16px}
+.chip{padding:9px 17px;background:rgba(24,33,52,.8)}
+.chip.on{background:linear-gradient(135deg,#ff2d55,#ff7a45);border-color:transparent;box-shadow:0 8px 24px rgba(255,45,85,.35)}
+.grid{gap:18px}
+.card,.showcard{background:linear-gradient(180deg,#141c2e,#0e1422);border:1px solid rgba(255,255,255,.08);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.card:hover,.showcard:hover{transform:translateY(-6px) scale(1.01);border-color:rgba(255,45,85,.55)}
+.card img,.showcard img{transition:transform .35s ease}
+.card:hover img,.showcard:hover img{transform:scale(1.05)}
+.card .body,.showcard .sbody{padding:14px 16px 16px}
+.card .watch{color:#fff;background:linear-gradient(135deg,#ff2d55,#ff7a45);border-radius:999px;padding:9px 16px;text-align:center;box-shadow:0 8px 22px rgba(255,45,85,.32)}
+.card .watch:hover{text-decoration:none;filter:brightness(1.08)}
+.ep-row{background:linear-gradient(180deg,#131b2c,#0e1422);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px}
+.ep-watch{background:linear-gradient(135deg,#ff2d55,#ff7a45);padding:11px 22px;box-shadow:0 8px 22px rgba(255,45,85,.32)}
+#playerWrap{border-radius:24px;border:1px solid rgba(255,255,255,.1);box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 60px rgba(255,45,85,.12)}
+#showPoster{border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+@media(max-width:640px){main{padding:14px 12px 56px}.grid,.showgrid{gap:12px}.card,.showcard{border-radius:16px}.ep-row img,.ep-row .noimg{width:104px;flex-basis:104px}#showHeader{flex-direction:column}#showPoster{width:100%;flex:none}}
+</style>
+<link rel="stylesheet" href="upgrade.css?v=14">
+
+<style id="site-redesign-2026">
+/* ===== Whole-site redesign (30 Nov 2026): black page, left icon rail
+   that expands smoothly on hover and shows each section's name.
+   Purely visual/additive: no existing id, class or script is changed,
+   so every button keeps working exactly as before. */
+body { background:#000 !important; background-image:none !important; padding-left:76px; }
+header { background:rgba(0,0,0,.92) !important; border-bottom:1px solid #13131a !important; box-shadow:none !important; }
+.head-inner { display:none !important; }
+#search, #searchGames { background:#101017 !important; border:1px solid #23232e !important; border-radius:14px !important; }
+#search:focus, #searchGames:focus { border-color:#7c5cff !important; box-shadow:0 0 0 3px rgba(124,92,255,.22) !important; }
+.side-rail { position:fixed; left:0; top:0; bottom:0; width:76px; background:#000; border-right:1px solid #12121a; z-index:200; display:flex; flex-direction:column; align-items:stretch; padding:16px 0 20px; gap:8px; overflow:hidden; transition:width .28s cubic-bezier(.4,0,.2,1); }
+.side-rail:hover { width:228px; box-shadow:24px 0 48px rgba(0,0,0,.55); }
+.side-rail .rail-logo { margin:0 0 22px 15px; display:flex; align-items:center; gap:14px; text-decoration:none; flex-shrink:0; }
+.side-rail .rail-brand { width:42px; height:42px; flex:0 0 42px; border-radius:12px; background:linear-gradient(135deg,#ff3b3b,#ff8a5c); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; padding-left:3px; box-shadow:0 6px 18px rgba(255,59,59,.4); }
+.side-rail .rail-brand-text { color:#fff !important; font-size:17px !important; font-weight:800 !important; letter-spacing:.2px; }
+.side-rail .rail-item { position:relative; height:46px; border-radius:14px; display:flex; align-items:center; gap:14px; color:#8b8b96; text-decoration:none; margin:3px 8px 3px 15px; padding-left:11px; flex-shrink:0; transition:background .15s, color .15s; }
+.side-rail .rail-item svg { flex:0 0 23px; }
+.side-rail .rail-item:hover { color:#fff; background:#12121a; }
+.side-rail .rail-item.active { color:#fff; }
+.side-rail .rail-item.active::before { content:""; position:absolute; left:-15px; top:9px; width:3px; height:28px; border-radius:3px; background:#7c5cff; }
+.side-rail .rail-label { opacity:0; white-space:nowrap; font-size:14.5px; font-weight:700; color:inherit; transition:opacity .18s ease .05s; pointer-events:none; }
+.side-rail:hover .rail-label { opacity:1; }
+.side-rail .rail-spacer { flex:1; pointer-events:none; }
+button.chip.active, .tabs .tab.active, .chips button.active { background:rgba(124,92,255,.28) !important; border-color:#7c5cff !important; color:#fff !important; }
+@media (max-width:640px){
+  body { padding-left:64px; }
+  .side-rail { width:64px; }
+  .side-rail:hover { width:208px; }
+  .side-rail .rail-logo { margin-left:9px; }
+  .side-rail .rail-item { margin-left:9px; padding-left:10px; }
+  .side-rail .rail-item.active::before { left:-9px; }
+}
+</style>
+
+
+<style id="rail-fix-2">
+/* Rail robustness: stay above page overlays, and also expand when a
+   rail link has keyboard focus. */
+.side-rail { z-index:999 !important; }
+.side-rail:focus-within { width:228px; box-shadow:24px 0 48px rgba(0,0,0,.55); }
+.side-rail:focus-within .rail-label { opacity:1; }
+@media (max-width:640px){ .side-rail:focus-within { width:208px; } }
+/* Touch devices (30 Nov 2026): do NOT expand the rail on hover/focus.
+   On a phone the first tap was expanding the rail to 208px (sticky
+   touch hover/focus) instead of navigating, and the expanded rail then
+   covered the movie detail — "can't switch section from inside a movie".
+   Keep it collapsed on touch; the icons are the tap targets. */
+@media (hover: none) {
+  .side-rail:hover, .side-rail:focus-within { width:76px !important; box-shadow:none !important; }
+  .side-rail:hover .rail-label, .side-rail:focus-within .rail-label { opacity:0 !important; }
+}
+@media (hover: none) and (max-width:640px) {
+  .side-rail:hover, .side-rail:focus-within { width:64px !important; }
+}
+</style>
+
+
+<style id="premium-2026">
+/* ===== Premium polish (30 Nov 2026): smoother motion, glass rail,
+   soft glows, card lift. Visual only, no markup or script changes. */
+html { scroll-behavior:smooth; }
+body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+::selection { background:rgba(124,92,255,.45); color:#fff; }
+::-webkit-scrollbar { width:9px; height:9px; }
+::-webkit-scrollbar-track { background:#050507; }
+::-webkit-scrollbar-thumb { background:#26262f; border-radius:99px; border:2px solid #050507; }
+::-webkit-scrollbar-thumb:hover { background:#3a3a48; }
+@keyframes aatvPageIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+main { animation:aatvPageIn .55s cubic-bezier(.22,1,.36,1) both; }
+/* Glass rail, springier expand */
+.side-rail { background:rgba(5,5,9,.82) !important; backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); border-right:1px solid rgba(255,255,255,.07) !important; transition:width .38s cubic-bezier(.22,1,.36,1) !important; }
+.side-rail .rail-item { transition:background .25s, color .25s, transform .25s !important; }
+.side-rail .rail-item:hover { transform:translateX(2px); }
+.side-rail .rail-item.active { background:linear-gradient(90deg, rgba(124,92,255,.28), rgba(124,92,255,.05)); box-shadow:inset 0 0 0 1px rgba(124,92,255,.35), 0 4px 18px rgba(124,92,255,.18); }
+.side-rail .rail-label { transform:translateX(-4px); transition:opacity .25s ease .06s, transform .3s cubic-bezier(.22,1,.36,1) .06s !important; }
+.side-rail:hover .rail-label, .side-rail:focus-within .rail-label { transform:none; }
+.side-rail .rail-brand { transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s; }
+.side-rail .rail-logo:hover .rail-brand { transform:scale(1.07); box-shadow:0 8px 26px rgba(255,59,59,.55); }
+/* Pills and buttons: soft, springy */
+#browse-tabs .tab, #browse-genres .chip, button.chip, .tabs .tab { transition:all .25s cubic-bezier(.22,1,.36,1) !important; }
+#browse-tabs .tab:hover, #browse-genres .chip:hover, button.chip:hover, .tabs .tab:hover { transform:translateY(-1px); border-color:rgba(124,92,255,.65) !important; color:#fff !important; }
+#browse-tabs .tab.active, #browse-genres .chip.active { box-shadow:0 6px 22px rgba(124,92,255,.35); }
+/* Cards: lift, glow, image zoom */
+.card, .ep-card, .showcard { transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s !important; }
+.card:hover, .ep-card:hover, .showcard:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.07); }
+.card .poster img, .ep-card img, .showcard img { transition:transform .6s cubic-bezier(.22,1,.36,1) !important; }
+.card:hover .poster img, .ep-card:hover img, .showcard:hover img { transform:scale(1.06); }
+/* Search glow */
+#search, #searchGames, #streamSearch { transition:border-color .25s, box-shadow .25s !important; }
+#search:focus, #searchGames:focus, #streamSearch:focus { border-color:#7c5cff !important; box-shadow:0 0 0 4px rgba(124,92,255,.20), 0 8px 28px rgba(124,92,255,.12) !important; outline:none !important; }
+@media (prefers-reduced-motion: reduce){
+  html { scroll-behavior:auto; }
+  main { animation:none; }
+  .card, .ep-card, .showcard, .card .poster img, .ep-card img, .showcard img, .side-rail { transition:none !important; }
+}
+</style>
+
+<style id="rail-menu">
+/* Rail 3-dot menu (2 Dec 2026, revised): on mobile the side panel is
+   hidden completely so it takes no space; a floating 3-dot button at the
+   top-left opens it as a slide-in drawer. On desktop the rail stays as-is
+   (hover expands) and the button is hidden. */
+.rail-fab { display:none; }
+.side-rail.expanded, .side-rail.expanded:hover, .side-rail.expanded:focus-within { width:228px !important; box-shadow:24px 0 48px rgba(0,0,0,.55); }
+.side-rail.expanded .rail-label { opacity:1 !important; }
+@media (max-width:640px){
+  /* panel off-canvas, content uses the full width */
+  .side-rail { transform:translateX(-110%) !important; transition:transform .28s cubic-bezier(.4,0,.2,1), width .28s cubic-bezier(.4,0,.2,1) !important; }
+  .side-rail.expanded, .side-rail.expanded:hover, .side-rail.expanded:focus-within { width:208px !important; transform:none !important; }
+  body { padding-left:0 !important; }
+  /* search bars (Movies, Channels) start right of the 3-dot button so
+     nothing sits behind it */
+  .search-row { padding-left:64px !important; }
+  /* floating 3-dot at the top-left */
+  .rail-fab { display:flex !important; position:fixed; top:10px; left:10px; z-index:1000; width:44px; height:44px; border-radius:12px; background:rgba(10,10,16,.85); border:1px solid rgba(255,255,255,.14); color:#fff; font-size:22px; line-height:1; align-items:center; justify-content:center; cursor:pointer; font-family:inherit; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .rail-fab .rail-dots { flex:0 0 auto; text-align:center; font-size:22px; line-height:1; }
+}
+@media (hover:hover){ .rail-fab { display:none !important; } }
+</style>
+<link rel="preconnect" href="https://aayush-tv-minter.aayushjoshi592.workers.dev" crossorigin>
+<link rel="preconnect" href="https://mret.balenshah.tech" crossorigin>
+
+<meta name="theme-color" content="#090c12">
+<link rel="manifest" href="manifest.webmanifest">
+
+<style id="serials-modern-2026">
+/* ===== Serials modern redesign (16 Dec 2026) — CSS-only override.
+   No id/class/markup/script changes. Glass-lite: low blur (6-8px) and
+   transform/opacity motion only, for smooth scrolling on phones. */
+:root{
+  --sm-bg:#05060a; --sm-panel:rgba(255,255,255,.045); --sm-panel2:rgba(255,255,255,.07);
+  --sm-line:rgba(255,255,255,.09); --sm-text:#f4f6fb; --sm-muted:#9aa3b8;
+  --sm-red:#ff3b3b; --sm-orange:#ff8a5c; --sm-violet:#7c5cff;
+  --sm-grad:linear-gradient(120deg,var(--sm-red),var(--sm-orange));
+  --sm-ease:cubic-bezier(.22,1,.36,1); --sm-r:18px;
+}
+body{
+  background:var(--sm-bg) !important; color:var(--sm-text);
+  background-image:
+    radial-gradient(820px 380px at 18% -120px,rgba(255,59,59,.16),transparent 65%),
+    radial-gradient(760px 360px at 96% -60px,rgba(124,92,255,.14),transparent 65%),
+    radial-gradient(900px 520px at 50% 115%,rgba(255,138,92,.05),transparent 70%) !important;
+  background-attachment:fixed;
+}
+main{max-width:1240px;padding:20px 22px 72px}
+main>h2{font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin:34px 0 14px}
+main>h2::before{width:5px;height:22px;margin-right:10px;border-radius:99px;background:var(--sm-grad);box-shadow:0 0 14px rgba(255,59,59,.55)}
+.sub{color:var(--sm-muted)}
+::selection{background:rgba(124,92,255,.5)}
+
+/* ---- hero: cinematic rounded banner ---- */
+#hero{margin:0 0 8px;min-height:clamp(290px,40vh,370px);border:1px solid var(--sm-line);
+  border-radius:26px;background:linear-gradient(135deg,#171126,#0b0e18 55%,#1c0f14);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.hero-bg{transform:scale(1.04);animation:smHeroDrift 18s var(--sm-ease) infinite alternate;will-change:transform}
+@keyframes smHeroDrift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.1) translateY(-10px)}}
+.hero-shade{background:
+  linear-gradient(90deg,rgba(5,6,10,.96) 0%,rgba(5,6,10,.72) 44%,rgba(5,6,10,.12) 80%),
+  linear-gradient(0deg,rgba(5,6,10,.94) 0%,rgba(5,6,10,0) 46%),
+  linear-gradient(180deg,rgba(5,6,10,.45),rgba(5,6,10,0) 26%),
+  radial-gradient(560px 260px at 12% 88%,rgba(255,59,59,.22),transparent 70%)}
+.hero-inner{max-width:none;margin:0;padding:0 clamp(20px,4vw,52px) clamp(20px,3.5vh,34px)}
+.hero-kicker{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;
+  background:rgba(255,255,255,.08);border:1px solid var(--sm-line);backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);color:#ffb59d;font-size:.72rem;letter-spacing:.16em}
+.hero-title{font-size:clamp(1.8rem,4.4vw,2.9rem);letter-spacing:-.03em;max-width:16ch;text-wrap:balance}
+.hero-meta{color:#cdd5e6;font-size:1.02rem;max-width:60ch}
+.hero-btn{border-radius:99px;padding:13px 26px;transition:transform .25s var(--sm-ease),box-shadow .25s,background .25s}
+.hero-btn:active{transform:scale(.97)}
+.hero-play{background:var(--sm-grad);color:#fff;box-shadow:0 10px 30px rgba(255,59,59,.42)}
+.hero-play:hover{background:var(--sm-grad);transform:translateY(-2px);box-shadow:0 16px 38px rgba(255,59,59,.5)}
+.hero-info{background:rgba(255,255,255,.1);border:1px solid var(--sm-line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-info:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+
+/* ---- sticky search (glass-lite) ---- */
+#search{position:sticky;top:14px;z-index:40;width:min(560px,100%);max-width:none;margin:22px 0 6px;
+  padding:14px 18px 14px 44px;border-radius:99px !important;font-size:1rem;color:var(--sm-text);
+  background:rgba(16,18,28,.78) !important;border:1px solid var(--sm-line) !important;
+  backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3);
+  box-shadow:0 14px 34px rgba(0,0,0,.42);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239aa3b8' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important;background-position:16px 50% !important}
+#search::placeholder{color:#7d869c}
+#search:focus{border-color:rgba(124,92,255,.8) !important;box-shadow:0 0 0 4px rgba(124,92,255,.2),0 16px 38px rgba(0,0,0,.45) !important;outline:none}
+
+/* ---- channel chips: one swipeable row ---- */
+.ep-row.skel{min-height:76px;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.05) 40%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.05) 60%);background-size:200% 100%;animation:skel 1.2s infinite;margin-bottom:10px}
+@keyframes skel{to{background-position:-200% 0}}
+#playerBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (max-width:600px){.ep-row{gap:10px;padding:10px}.ep-row img,.ep-row .noimg{width:64px;height:64px;flex:0 0 64px}.showcard .sname{font-size:.9rem}#search{top:8px}}
+.channels{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:4px 2px 10px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.channels::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:var(--sm-panel);border:1px solid var(--sm-line);color:#dbe1ee;
+  padding:9px 16px;font-weight:600;transition:transform .22s var(--sm-ease),background .22s,border-color .22s,color .22s}
+.chip:hover{transform:translateY(-1px);border-color:rgba(124,92,255,.65);color:#fff}
+.chip:active{transform:scale(.96)}
+.chip.on{background:var(--sm-grad);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(255,59,59,.38)}
+.chip small{opacity:.75}
+
+/* ---- cards (latest rail + all shows) ---- */
+.card,.showcard{background:linear-gradient(180deg,var(--sm-panel2),var(--sm-panel));
+  border:1px solid var(--sm-line);border-radius:var(--sm-r);overflow:hidden;
+  box-shadow:0 10px 28px rgba(0,0,0,.35);
+  transition:transform .32s var(--sm-ease),border-color .32s,box-shadow .32s}
+.card img,.showcard img,.card .noimg,.showcard .noimg{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;
+  background:linear-gradient(120deg,#1a1f30,#241a33 55%,#1a1f30)}
+.card img,.showcard img{transition:transform .55s var(--sm-ease)}
+.card .body,.showcard .sbody{padding:13px 15px 15px}
+.card .show,.showcard .sname{font-weight:800;letter-spacing:-.01em;line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta,.showcard .sch{color:var(--sm-muted)}
+.card .meta.rating,.showcard .srating{color:#ffc53d}
+.card .watch{align-self:flex-start;margin-top:auto;padding:8px 16px;border-radius:99px;color:#fff;
+  background:var(--sm-grad);box-shadow:0 6px 18px rgba(255,59,59,.35);text-decoration:none;
+  transition:transform .22s var(--sm-ease),box-shadow .22s}
+.card .watch:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 10px 24px rgba(255,59,59,.45)}
+.card .watch:active,.ep-watch:active{transform:scale(.96)}
+@media (hover:hover){
+  .card:hover,.showcard:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2);
+    box-shadow:0 24px 48px rgba(0,0,0,.55),0 0 0 1px rgba(124,92,255,.22)}
+  .card:hover img,.showcard:hover img{transform:scale(1.06)}
+}
+
+/* ---- latest: horizontal rail ---- */
+#grid.row{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:8px 4px 20px;
+  scroll-snap-type:x proximity;scroll-padding-left:4px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#grid.row::-webkit-scrollbar{display:none}
+#grid.row .card{flex:0 0 276px;scroll-snap-align:start}
+@media (hover:hover){#grid.row .card:hover{transform:translateY(-6px) scale(1.015)}}
+
+/* ---- all shows grid ---- */
+.showgrid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:16px}
+.showcard{content-visibility:auto;contain-intrinsic-size:auto 210px;text-align:left}
+
+/* ---- player: framed 16:9 ---- */
+#playerWrap{margin:22px 0 8px;border-radius:22px;border:1px solid var(--sm-line);background:#07080e;
+  box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(124,92,255,.12),0 0 60px rgba(255,59,59,.08)}
+#playerWrap.open{animation:smIn .45s var(--sm-ease) both}
+@keyframes smIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#playerHead,#playerBar{padding:14px 18px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+#playerHead{border-bottom:1px solid var(--sm-line)}
+#playerBar{border-top:1px solid var(--sm-line)}
+#playerTitle{font-size:1.08rem;letter-spacing:-.01em}
+#player,#playerFrame{width:100%;aspect-ratio:16/9;max-height:80dvh;background:#000;display:block}
+#playerClose,#showBack,#loadMore{background:var(--sm-panel2);border:1px solid var(--sm-line);color:var(--sm-text);
+  border-radius:99px;font-weight:700;transition:transform .22s var(--sm-ease),border-color .22s,background .22s}
+#playerClose:hover,#showBack:hover,#loadMore:hover{border-color:rgba(255,59,59,.7);transform:translateY(-1px)}
+#playerStatus{color:var(--sm-muted)}
+#partBtns,#serverBtns{display:inline-flex;gap:8px;flex-wrap:wrap}
+.partBtn{background:var(--sm-panel2);border:1px solid var(--sm-line);color:#dbe1ee;padding:8px 16px;
+  transition:transform .22s var(--sm-ease),background .22s,border-color .22s}
+.partBtn:hover{border-color:rgba(124,92,255,.7);transform:translateY(-1px)}
+.partBtn.on{background:var(--sm-grad);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(255,59,59,.38)}
+
+/* ---- show page ---- */
+#showView.open{animation:smIn .45s var(--sm-ease) both}
+#showHeader{gap:26px;margin:8px 0 26px;padding:22px;border-radius:22px;
+  background:linear-gradient(135deg,rgba(124,92,255,.12),rgba(255,255,255,.035) 45%,rgba(255,59,59,.09));
+  border:1px solid var(--sm-line);box-shadow:0 22px 50px rgba(0,0,0,.42)}
+#showPoster{width:300px;flex-basis:300px;border-radius:16px;border:1px solid var(--sm-line);
+  box-shadow:0 18px 40px rgba(0,0,0,.5)}
+#showViewTitle{font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.025em;line-height:1.12}
+.show-meta{color:#cdd5e6}.show-meta .rating{color:#ffc53d}
+.show-desc{color:var(--sm-muted);line-height:1.65}
+.show-count{color:var(--sm-muted);font-weight:600}
+.ep-heading{font-size:1.25rem;letter-spacing:-.015em;margin:8px 0 14px}
+.eplist{gap:12px}
+.ep-row{gap:16px;padding:12px;border-radius:16px;background:var(--sm-panel);border:1px solid var(--sm-line);
+  content-visibility:auto;contain-intrinsic-size:auto 108px;
+  transition:transform .28s var(--sm-ease),border-color .28s,background .28s,box-shadow .28s}
+.ep-row img,.ep-row .noimg{width:168px;flex-basis:168px;border-radius:11px;aspect-ratio:16/9;object-fit:cover;
+  background:linear-gradient(120deg,#1a1f30,#241a33)}
+@media (hover:hover){.ep-row:hover{transform:translateX(4px);border-color:rgba(255,255,255,.2);
+  background:var(--sm-panel2);box-shadow:0 16px 36px rgba(0,0,0,.42)}}
+.ep-title{letter-spacing:-.01em;line-height:1.35}
+.ep-date{color:var(--sm-muted)}
+.ep-watch{background:var(--sm-grad);padding:11px 22px;box-shadow:0 8px 22px rgba(255,59,59,.36);
+  transition:transform .22s var(--sm-ease),box-shadow .22s}
+.ep-watch:hover{background:var(--sm-grad);transform:translateY(-1px);box-shadow:0 12px 28px rgba(255,59,59,.46)}
+#loadMore{padding:12px 28px;margin-top:22px}
+
+/* ---- empty / note / footer ---- */
+.empty{padding:26px 20px;border:1px dashed rgba(255,255,255,.16);border-radius:16px;
+  background:var(--sm-panel);color:var(--sm-muted);text-align:center}
+#showStatus.empty{border:0;background:none;padding:14px 0;text-align:left}
+#showStatus:empty{display:none}
+.updated{color:#7d869c;font-size:.84rem;margin-top:26px}
+.note{margin-top:20px;padding:16px 18px;border-radius:16px;background:var(--sm-panel);
+  border:1px solid var(--sm-line);color:var(--sm-muted);line-height:1.65;content-visibility:auto;contain-intrinsic-size:auto 90px}
+footer{border-top:1px solid var(--sm-line)}
+.card:focus-visible,.showcard:focus-visible,.chip:focus-visible,.watch:focus-visible,.ep-watch:focus-visible,
+#loadMore:focus-visible,.hero-btn:focus-visible,.partBtn:focus-visible,#playerClose:focus-visible,#showBack:focus-visible{
+  outline:3px solid rgba(124,92,255,.85);outline-offset:3px}
+
+/* ---- mobile: 2-col shows, peek rail, compact episodes ---- */
+@media (max-width:760px){
+  main{padding:14px 14px 56px}
+  #hero{min-height:300px;border-radius:20px}
+  .hero-inner{padding:0 20px 30px}
+  .hero-btn{padding:12px 20px;font-size:.96rem}
+  #search{top:64px;margin-top:16px} /* clears the floating menu button */
+  #grid.row .card{flex-basis:min(66vw,276px)}
+  .showgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card .body,.showcard .sbody{padding:11px 12px 13px}
+  .card .show,.showcard .sname{font-size:.9rem}
+  .card .meta,.showcard .sch{font-size:.78rem}
+  #showHeader{flex-direction:column;gap:16px;padding:16px}
+  #showPoster{width:100%;flex-basis:auto}
+  .ep-row{gap:12px;padding:10px}
+  .ep-row img,.ep-row .noimg{width:112px;flex-basis:112px}
+  .ep-title{font-size:.94rem}.ep-date{font-size:.82rem}
+  .ep-watch{padding:9px 16px;font-size:.88rem}
+  #playerHead,#playerBar{padding:12px 14px}
+}
+@media (max-width:380px){
+  .ep-row img,.ep-row .noimg{width:96px;flex-basis:96px}
+  .ep-watch{padding:8px 13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-bg{animation:none}
+  #playerWrap.open,#showView.open{animation:none}
+  .card,.showcard,.ep-row,.chip,.hero-btn,.card img,.showcard img{transition:none}
+}
+</style>
+<link rel="stylesheet" href="redesign.css?v=35">
+<script>/* v6 app shell: ?embed=1 hides duplicate chrome (redesign.css)
+   and routes section links to the shell. Standalone pages are
+   untouched. No playback/search logic here. */
+(function(){try{
+var MAP={"index.html":"home","channels.html":"channels","movies.html":"movies",
+"entertainment.html":"serials","india.html":"latent",
+"scoreboard.html":"live","streams.html":"streams"};
+var FILE={home:"index.html",channels:"channels.html",movies:"movies.html",
+serials:"entertainment.html",latent:"india.html",live:"scoreboard.html",streams:"streams.html"};
+window.addEventListener("message",function(e){
+ if(e.origin!==location.origin||!e.data||e.data.type!=="aatv-nav"||!FILE[e.data.view])return;
+ if(window.parent!==window){window.parent.postMessage(e.data,location.origin);return;}
+ location.href=FILE[e.data.view]+(e.data.query?"?"+e.data.query:(e.data.game?"?game="+encodeURIComponent(e.data.game):""));});
+if(new URLSearchParams(location.search).get("embed")!=="1")return;
+var page=(location.pathname.split("/").pop()||"").replace(/\.html$/,"");
+document.documentElement.classList.add("embed");
+if(page)document.documentElement.classList.add("embed-"+page);
+if(window.parent===window)return;
+document.addEventListener("click",function(e){
+ if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+ if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+ var u;try{u=new URL(a.getAttribute("href"),location.href);}catch(_){return;}
+ if(u.origin!==location.origin)return;
+ var f=u.pathname.split("/").pop(),v=MAP[f];
+ if(!v)return;
+ if(f===location.pathname.split("/").pop()&&u.hash)return;
+ e.preventDefault();
+ u.searchParams.delete("embed");window.parent.postMessage({type:"aatv-nav",view:v,game:u.searchParams.get("game")||"",query:u.searchParams.toString()},location.origin);});
+}catch(_){}})();</script>
+</head>
+<body>
+<h1 style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">TV Serials — Aayush TV</h1>
+<script>
+/* AUDIT-FIX 2026-12-05 (BUG-04/07): global 15s fetch timeout - no request may hang this page forever. Respects caller-provided AbortSignals. */
+(function () {
+  var origFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    init = init || {};
+    if (init.signal) return origFetch(input, init);
+    var ctl = new AbortController();
+    var t = setTimeout(function () { ctl.abort(); }, 15000);
+    init.signal = ctl.signal;
+    /* Timeout covers the BODY read too, not just headers: fetch()
+       resolves at headers, so clearing the timer there let a stalled
+       r.json() hang forever. Keep it armed until a body reader
+       settles (or it aborts at 15s if the body is never read). */
+    return origFetch(input, init).then(function (res) {
+      ["json", "text", "arrayBuffer", "blob", "formData"].forEach(function (m) {
+        if (typeof res[m] !== "function") return;
+        var orig = res[m].bind(res);
+        try { res[m] = function () { return orig().finally(function () { clearTimeout(t); }); }; } catch (e) { /* timer still aborts at 15s */ }
+      });
+      return res;
+    }, function (err) { clearTimeout(t); throw err; });
+  };
+})();
+</script>
+
+<button type="button" class="rail-fab" aria-label="Open menu" aria-expanded="false" title="Menu"><span class="rail-dots" aria-hidden="true">&#8942;</span></button>
+<aside class="side-rail" aria-label="Sections">
+  <a class="rail-logo" href="index.html" title="Aayush TV"><span class="rail-brand">&#9654;</span><span class="rail-label rail-brand-text">Aayush TV</span></a>
+  <a class="rail-item" href="index.html"  title="Home"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="rail-label">Home</span></a>
+  <a class="rail-item" href="channels.html"  title="Channels"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></svg><span class="rail-label">Channels</span></a>
+  <a class="rail-item" href="movies.html"  title="Movies"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v12H4z"/><path d="M4 8l1.5-4h13L20 8"/><path d="M9 4l-1.5 4M15 4l-1.5 4"/></svg><span class="rail-label">Movies</span></a>
+  <a class="rail-item active" href="entertainment.html"  title="TV Serials"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v14M16 5v14"/></svg><span class="rail-label">TV Serials</span></a>
+  <a class="rail-item" href="india.html"  title="India's Got Latent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="rail-label">India's Got Latent</span></a>
+  <div class="rail-spacer"></div>
+  <a class="rail-item" href="scoreboard.html"  title="Live Sports"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2zM12 3v4M20.5 9.5 17 9.2M17.5 19.5l-2.4-2.9M6.5 19.5 8.9 16.6M3.5 9.5 7 9.2"/></svg><span class="rail-label">Live Sports</span></a>
+</aside>
+
+<header>
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span>▶</span> Aayush TV</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    <nav class="main-nav" id="mobileNav">
+      <button class="nav-close" type="button" aria-label="Close menu">✕</button>
+
+      <a href="index.html">Home</a>
+      <a href="channels.html">Channels</a>
+      <a href="movies.html">Movies</a>
+      <a href="entertainment.html" class="active">TV Serials</a>
+      <a href="india.html">India's Got Latent</a>
+      <a href="scoreboard.html">Live Sports</a>
+    </nav>
+  </div>
+</header>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+<main>
+  <section id="hero" aria-label="Featured episode">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="hero-kicker">▶ Latest episode</div>
+      <h2 class="hero-title" id="heroTitle">TV Serials</h2>
+      <p class="hero-meta" id="heroMeta" role="status" aria-live="polite">Fresh episodes every day</p>
+      <div class="hero-actions">
+        <button id="heroPlay" type="button" class="hero-btn hero-play">▶ Play</button>
+        <button id="heroInfo" type="button" class="hero-btn hero-info">ⓘ More Info</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="playerWrap" aria-label="Episode player">
+    <div id="playerHead">
+      <div id="playerTitle">Episode</div>
+      <button id="playerClose" type="button">← Episodes</button>
+    </div>
+    <video id="player" hidden controls autoplay muted playsinline preload="auto" referrerpolicy="no-referrer"></video><iframe id="playerFrame" title="Episode player" allow="fullscreen *; autoplay; encrypted-media; picture-in-picture" allowfullscreen style="display:none;width:100%;aspect-ratio:16/9;max-height:80vh;border:0;background:#000"></iframe>
+    <div id="playerBar">
+      <span id="playerStatus" role="status" aria-live="polite">Loading…</span>
+      <span id="serverBtns"></span><span id="partBtns"></span><span id="retryBtns"></span>
+    </div>
+  </section>
+
+  <input id="search" class="search" type="search" placeholder="Search shows or episodes — Anupama, Episode 104…" aria-label="Search shows or episodes">
+
+  <h2>Latest episodes</h2>
+  <div id="channels" class="channels"></div>
+  <div id="grid" class="grid row"></div>
+  <p id="empty" class="empty" role="status" aria-live="polite" hidden>No episodes match that search.</p>
+
+  <h2>All shows</h2>
+  <p class="sub" style="margin-bottom:12px">Every channel and show — pick one to see its episodes.</p>
+  <div id="showChannels" class="channels" style="margin-bottom:14px"></div>
+  <div id="showGrid" class="showgrid"></div>
+  <button id="showMore" type="button" hidden>Show more shows</button>
+  <p id="showEmpty" class="empty" role="status" aria-live="polite" hidden>No shows match that search.</p>
+
+  <section id="showView" role="dialog" aria-modal="true" aria-labelledby="showViewTitle" tabindex="-1">
+   <div class="show-sheet" id="showSheet">
+    <button id="showBack" type="button">← All shows</button>
+    <button id="showClose" type="button" aria-label="Close details">✕</button>
+    <div id="showHeader">
+      <img id="showPoster" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+      <div class="show-info">
+        <h2 id="showViewTitle">Show</h2>
+        <div id="showMeta" class="show-meta"></div>
+        <p id="showDesc" class="show-desc" hidden></p>
+        <div class="show-actions">
+          <button id="showPlayLatest" type="button" class="hero-btn hero-play" disabled>▶ Play latest episode</button>
+          <span id="showCount" class="show-count"></span>
+        </div>
+      </div>
+    </div>
+    <h3 class="ep-heading">Episodes</h3>
+    <div id="showGrid2" class="eplist"></div>
+    <p id="showStatus" class="empty" role="status" aria-live="polite"></p>
+    <button id="loadMore" type="button">Load more episodes</button>
+   </div>
+  </section>
+
+  <p id="updated" class="updated" role="status" aria-live="polite"></p>
+
+  <div class="note">
+    <strong>About this section:</strong> daily episodes from every channel
+    (Star Plus, Colors, Zee TV, Sony, SAB, &amp;TV, Dangal, Star Bharat, MTV and more)
+    and every show. Tapping an episode plays it right here on Aayush TV —
+    the video is resolved fresh at tap time and never stored. Aayush TV does not host any video.
+    Episodes are third-party content; shows can be removed on request.
+  </div>
+</main>
+<footer>
+  <div class="foot-inner">
+    <div><b>▶ Aayush TV</b> — free live TV, sports &amp; movies.</div>
+    <nav><a href="channels.html">Channels</a><a href="movies.html">Movies</a><a href="entertainment.html">TV Serials</a><a href="india.html">India's Got Latent</a><a href="scoreboard.html">Live Sports</a></nav>
+  </div>
+</footer>
+<script src="upgrade.js?v=15" defer></script>
+<script>
+  // Snapshot embedded at build time from feed.xml; refreshed by refresh-episodes.py.
+  // The page also tries episodes.json next to it for a fresher copy, and falls back
+  // to this snapshot if that fetch fails. Never cache resolved stream URLs.
+  var RESOLVER = "https://aayush-tv-minter.aayushjoshi592.workers.dev/api/entertainment";
+  var SNAPSHOT = {"domain_fallbacks": ["https://www.desitashan.su/", "https://desitashan.com.in/", "https://desitashantv.net/"], "episodes": [{"channel": "Star Plus", "date": "24 November 2026", "episode": 249, "guid": "49ebde0264ee09fc", "link": "https://www.desitashan.su/kyunki-rishton-ke-bhi-roop-badalte-hai-24th-november-2026-full-episode-star-plus/49ebde0264ee09fc/", "poster": "https://www.desitashan.su/media-cache/c2/c209769d63b17ff99bb185b1bc41ee37.jpg", "pubDate": "Tue, 24 Nov 2026 04:31:01 +0300", "show": "Kyunki Rishton Ke Bhi Roop Badalte Hai"}, {"channel": "Colors TV", "date": "24 November 2026", "episode": null, "guid": "094943e783691489", "link": "https://www.desitashan.su/shayad-yahi-hai-pyaar-24th-november-2026-full-episode-colors-tv/094943e783691489/", "poster": "https://www.desitashan.su/media-cache/78/78644ba0d7925ff5862e1ffd8b3fa93a.jpg", "pubDate": "Tue, 24 Nov 2026 04:28:02 +0300", "show": "Shayad Yahi Hai Pyaar"}, {"channel": "Star Plus", "date": "24 November 2026", "episode": null, "guid": "136202b9a32912ab", "link": "https://www.desitashan.su/apsara-24th-november-2026-full-episode-star-plus/136202b9a32912ab/", "poster": "https://www.desitashan.su/media-cache/b7/b75abc16fcc0338828190013b6c2d9de.jpg", "pubDate": "Tue, 24 Nov 2026 04:22:02 +0300", "show": "Apsara"}, {"channel": "Colors TV", "date": "24 November 2026", "episode": 247, "guid": "6bf39e688f5862a0", "link": "https://www.desitashan.su/dr-aarambhi-24th-november-2026-full-episode-colors-tv/6bf39e688f5862a0/", "poster": "https://www.desitashan.su/media-cache/96/9691206df7c6502b7bf624cef1815f1e.jpg", "pubDate": "Tue, 24 Nov 2026 04:19:01 +0300", "show": "Dr.Aarambhi"}, {"channel": "Colors TV", "date": "24 November 2026", "episode": 142, "guid": "e829ca6aaa73ff28", "link": "https://www.desitashan.su/bareilly-ke-bachchan-24th-november-2026-full-episode-colors-tv/e829ca6aaa73ff28/", "poster": "https://www.desitashan.su/media-cache/6a/6aba2ab01c3004359259ff612619bc4f.jpg", "pubDate": "Tue, 24 Nov 2026 04:16:01 +0300", "show": "Bareilly Ke Bachchan"}, {"channel": "Colors TV", "date": "24 November 2026", "episode": 251, "guid": "0e7956cf4479a19c", "link": "https://www.desitashan.su/mahadev-and-sons-24th-november-2026-full-episode-colors-tv/0e7956cf4479a19c/", "poster": "https://www.desitashan.su/media-cache/0b/0bdc27660a86df219556d01d22b49ca4.jpg", "pubDate": "Tue, 24 Nov 2026 04:13:01 +0300", "show": "Mahadev And Sons"}, {"channel": "Colors TV", "date": "24 November 2026", "episode": null, "guid": "f0799f45d0ea9c91", "link": "https://www.desitashan.su/queen-24th-november-2026-full-episode-colors-tv/f0799f45d0ea9c91/", "poster": "https://www.desitashan.su/media-cache/15/15ca2453b8d8e6e93712d2ad97542e18.jpg", "pubDate": "Tue, 24 Nov 2026 04:07:02 +0300", "show": "Queen"}, {"channel": "Star Plus", "date": "24 November 2026", "episode": 2212, "guid": "b37e7fae3060138c", "link": "https://www.desitashan.su/anupama-24th-november-2026-full-episode-star-plus/b37e7fae3060138c/", "poster": "https://www.desitashan.su/media-cache/b9/b9a00e9444606040f9d464845d75fda1.jpg", "pubDate": "Tue, 24 Nov 2026 04:04:01 +0300", "show": "Anupama"}, {"channel": "Colors TV", "date": "24 November 2026", "episode": 373, "guid": "feed20cbb8c3a799", "link": "https://www.desitashan.su/tu-juliet-jatt-di-24th-november-2026-full-episode-colors-tv/feed20cbb8c3a799/", "poster": "https://www.desitashan.su/media-cache/35/355a19bbf6558c0e6a8bbbc739a75dd5.jpg", "pubDate": "Tue, 24 Nov 2026 04:01:01 +0300", "show": "Tu Juliet Jatt Di"}, {"channel": "Star Plus", "date": "24 November 2026", "episode": null, "guid": "1c676f5d2b737213", "link": "https://www.desitashan.su/sayonee-24th-november-2026-full-episode-star-plus/1c676f5d2b737213/", "poster": "https://www.desitashan.su/media-cache/cb/cb6a55565c905e91b5e58888dafb52f8.jpg", "pubDate": "Tue, 24 Nov 2026 03:58:01 +0300", "show": "Sayonee"}, {"channel": "Star Plus", "date": "24 November 2026", "episode": null, "guid": "de2d1a813f0b3b65", "link": "https://www.desitashan.su/yeh-rishta-kya-kehlata-hai-24th-november-2026-full-episode-star-plus/de2d1a813f0b3b65/", "poster": "https://www.desitashan.su/media-cache/05/05eac3f5e8430a7743bf6a67df2558d0.jpg", "pubDate": "Tue, 24 Nov 2026 03:55:02 +0300", "show": "Yeh Rishta Kya Kehlata Hai"}, {"channel": "Colors TV", "date": "24 November 2026", "episode": null, "guid": "b0d9c093a361bc4c", "link": "https://www.desitashan.su/mannat-2-24th-november-2026-full-episode-colors-tv/b0d9c093a361bc4c/", "poster": "https://www.desitashan.su/media-cache/ef/efff160ac38aa6bf752d1adcca847d34.jpg", "pubDate": "Tue, 24 Nov 2026 03:46:02 +0300", "show": "Mannat 2"}, {"channel": "Star Plus", "date": "24 November 2026", "episode": null, "guid": "d1def93e3ee39846", "link": "https://www.desitashan.su/udne-ki-aasha-24th-november-2026-full-episode-star-plus/d1def93e3ee39846/", "poster": "https://www.desitashan.su/media-cache/b1/b11c67a7a37e57bdc9410d8a42088144.jpg", "pubDate": "Tue, 24 Nov 2026 01:42:02 +0300", "show": "Udne Ki Aasha"}, {"channel": "Star Plus", "date": "24 November 2026", "episode": null, "guid": "4f469f53d62e96c8", "link": "https://www.desitashan.su/o-humnava-tum-dena-saath-mera-24th-november-2026-full-episode-star-plus/4f469f53d62e96c8/", "poster": "https://www.desitashan.su/media-cache/e4/e4f600ee5b190db44cdbd7bc11acf5f3.jpg", "pubDate": "Tue, 24 Nov 2026 01:35:02 +0300", "show": "O Humnava Tum Dena Saath Mera"}, {"channel": "Star Plus", "date": "24 November 2026", "episode": null, "guid": "a8fe3abed63ec35a", "link": "https://www.desitashan.su/yeh-fitoor-tera-24th-november-2026-full-episode-star-plus/a8fe3abed63ec35a/", "poster": "https://www.desitashan.su/media-cache/0c/0cf2611893caa0215a0aba9f6ba5a404.jpg", "pubDate": "Tue, 24 Nov 2026 01:32:02 +0300", "show": "Yeh Fitoor Tera"}, {"channel": "MTV", "date": "24 November 2026", "episode": null, "guid": "c070c645dff10503", "link": "https://www.desitashan.su/rizz-master-24th-november-2026-full-episode-mtv/c070c645dff10503/", "poster": "https://www.desitashan.su/media-cache/21/21c04f3aba94e2a98629b612b50077f5.jpg", "pubDate": "Tue, 24 Nov 2026 00:02:01 +0300", "show": "Rizz Master"}, {"channel": "Sony TV", "date": "23 November 2026", "episode": null, "guid": "1c5efa53d4e1ffff", "link": "https://www.desitashan.su/kaun-banega-crorepati-18-23rd-november-2026-full-episode-sony-tv/1c5efa53d4e1ffff/", "poster": "https://www.desitashan.su/media-cache/2e/2eab05b143c9b0916eda1d78fc5c54ab.jpg", "pubDate": "Mon, 23 Nov 2026 21:16:02 +0300", "show": "Kaun Banega Crorepati 18"}, {"channel": "JioHotstar", "date": "23 November 2026", "episode": null, "guid": "34c659f8a6cb3a97", "link": "https://www.desitashan.su/bigg-boss-malayalam-season-8-23rd-november-2026-full-episode-jiohotstar/34c659f8a6cb3a97/", "poster": "https://www.desitashan.su/media-cache/5b/5b42a48544fd80b2f1af6df9e74b807f.jpg", "pubDate": "Mon, 23 Nov 2026 21:09:01 +0300", "show": "Bigg Boss (Malayalam) Season 8"}, {"channel": "Vijay Television", "date": "23 November 2026", "episode": null, "guid": "d63b359b65e7b49f", "link": "https://www.desitashan.su/bigg-boss-tamil-season-10-23rd-november-2026-full-episode-vijay-television/d63b359b65e7b49f/", "poster": "https://www.desitashan.su/media-cache/c9/c987f042b2015cda4fdeadc7f1e8c1ef.jpg", "pubDate": "Mon, 23 Nov 2026 21:03:02 +0300", "show": "Bigg Boss (Tamil) Season 10"}, {"channel": "Star Jalsha", "date": "23 November 2026", "episode": null, "guid": "bf8f23a4a0532706", "link": "https://www.desitashan.su/bigg-boss-bangla-season-3-23rd-november-2026-full-episode-star-jalsha/bf8f23a4a0532706/", "poster": "https://www.desitashan.su/media-cache/55/551bc02e388202001d2f3c5fdc1dc19d.jpg", "pubDate": "Mon, 23 Nov 2026 20:57:02 +0300", "show": "Bigg Boss (Bangla) Season 3"}, {"channel": "JioHotstar", "date": "23 November 2026", "episode": null, "guid": "7411e9c88debeada", "link": "https://www.desitashan.su/bigg-boss-kannada-season-13-23rd-november-2026-full-episode-jiohotstar/7411e9c88debeada/", "poster": "https://www.desitashan.su/media-cache/a1/a1271bd61d026cdfa8085ecb417ca1d3.jpg", "pubDate": "Mon, 23 Nov 2026 20:51:02 +0300", "show": "Bigg Boss (Kannada) Season 13"}, {"channel": "Star Maa", "date": "23 November 2026", "episode": null, "guid": "670f402de4a68014", "link": "https://www.desitashan.su/bigg-boss-telugu-season-10-23rd-november-2026-full-episode-star-maa/670f402de4a68014/", "poster": "https://www.desitashan.su/media-cache/b4/b4bd73c9b7f73d92c6837c8e6e987fb5.jpg", "pubDate": "Mon, 23 Nov 2026 20:32:01 +0300", "show": "Bigg Boss (Telugu) Season 10"}, {"channel": "Dangal TV", "date": "23 November 2026", "episode": null, "guid": "6309f6cb52f451d2", "link": "https://www.desitashan.su/saanche-darbar-ki-jai-23rd-november-2026-full-episode-dangal-tv/6309f6cb52f451d2/", "poster": "https://www.desitashan.su/media-cache/7b/7b1312cfe1da59f0b9e4110a69a852d8.jpg", "pubDate": "Mon, 23 Nov 2026 20:13:02 +0300", "show": "Saanche Darbar Ki Jai"}, {"channel": "Zee TV", "date": "23 November 2026", "episode": null, "guid": "878e721973064661", "link": "https://www.desitashan.su/jagadhatri-23rd-november-2026-full-episode-zee-tv/878e721973064661/", "poster": "https://www.desitashan.su/media-cache/48/48f933e68f23efa5935c38ae020d9305.jpg", "pubDate": "Mon, 23 Nov 2026 20:06:01 +0300", "show": "Jagadhatri"}, {"channel": "Zee TV", "date": "23 November 2026", "episode": null, "guid": "974800e86ea08278", "link": "https://www.desitashan.su/dilon-ki-ram-leela-23rd-november-2026-full-episode-zee-tv/974800e86ea08278/", "poster": "https://www.desitashan.su/media-cache/52/52997e81b2d86f2c7370d8343177dd1b.jpg", "pubDate": "Mon, 23 Nov 2026 19:42:02 +0300", "show": "Dilon Ki Ram Leela"}, {"channel": "Dangal TV", "date": "23 November 2026", "episode": null, "guid": "97bd60cbdee3c7c4", "link": "https://www.desitashan.su/hamari-bhabhi-number-1-23rd-november-2026-full-episode-dangal-tv/97bd60cbdee3c7c4/", "poster": "https://www.desitashan.su/media-cache/e3/e39a735fe573b50633318e291f221685.jpg", "pubDate": "Mon, 23 Nov 2026 19:36:02 +0300", "show": "Hamari Bhabhi Number 1"}, {"channel": "Dangal TV", "date": "23 November 2026", "episode": null, "guid": "6cffcc568122021b", "link": "https://www.desitashan.su/rimjhim-23rd-november-2026-full-episode-dangal-tv/6cffcc568122021b/", "poster": "https://www.desitashan.su/media-cache/e9/e9f677d53a24f642826fea6e3c8bd0a0.jpg", "pubDate": "Mon, 23 Nov 2026 19:24:01 +0300", "show": "Rimjhim"}, {"channel": "Sab TV", "date": "23 November 2026", "episode": null, "guid": "3f57c40ffdfea167", "link": "https://www.desitashan.su/pushpa-impossible-23rd-november-2026-full-episode-sab-tv/3f57c40ffdfea167/", "poster": "https://www.desitashan.su/media-cache/95/95b368cb4e9ad9e6aa659d4834745970.jpg", "pubDate": "Mon, 23 Nov 2026 19:20:02 +0300", "show": "Pushpa Impossible"}, {"channel": "Zee TV", "date": "23 November 2026", "episode": null, "guid": "20a632dc8ccd9908", "link": "https://www.desitashan.su/vasudha-23rd-november-2026-full-episode-zee-tv/20a632dc8ccd9908/", "poster": "https://www.desitashan.su/media-cache/88/889f03b9b58450a2c2ca3a6cee30ce8f.jpg", "pubDate": "Mon, 23 Nov 2026 19:05:02 +0300", "show": "Vasudha"}, {"channel": "Sab TV", "date": "23 November 2026", "episode": null, "guid": "d34250b79c492adc", "link": "https://www.desitashan.su/hastinapur-ke-veer-23rd-november-2026-full-episode-sab-tv/d34250b79c492adc/", "poster": "https://www.desitashan.su/media-cache/25/251ccdf7e6f97165fbb78ea591e67768.jpg", "pubDate": "Mon, 23 Nov 2026 18:55:02 +0300", "show": "Hastinapur Ke Veer"}, {"channel": "Colors TV", "date": "23 November 2026", "episode": null, "guid": "a79769d00cae0e56", "link": "https://www.desitashan.su/bigg-boss-20-23rd-november-2026-full-episode-colors-tv/a79769d00cae0e56/", "poster": "https://www.desitashan.su/media-cache/21/21dcd1698254fd4f8600b1772c2c9767.jpg", "pubDate": "Mon, 23 Nov 2026 18:48:02 +0300", "show": "Bigg Boss 20"}, {"channel": "Zee TV", "date": "23 November 2026", "episode": null, "guid": "012f860a804715ac", "link": "https://www.desitashan.su/ganga-maiya-ki-betiyan-23rd-november-2026-full-episode-zee-tv/012f860a804715ac/", "poster": "https://www.desitashan.su/media-cache/e7/e79a02f8667421ca92e4f690e85f3e8b.jpg", "pubDate": "Mon, 23 Nov 2026 18:48:02 +0300", "show": "Ganga Maiya Ki Betiyan"}, {"channel": "Dangal TV", "date": "23 November 2026", "episode": null, "guid": "8738adc097310c64", "link": "https://www.desitashan.su/mann-sundar-23rd-november-2026-full-episode-dangal-tv/8738adc097310c64/", "poster": "https://www.desitashan.su/media-cache/55/55dd12798ede5838c9a4741da8969ba9.jpg", "pubDate": "Mon, 23 Nov 2026 18:20:01 +0300", "show": "Mann Sundar"}, {"channel": "Sab TV", "date": "23 November 2026", "episode": null, "guid": "37580e7577072d39", "link": "https://www.desitashan.su/taarak-mehta-ka-ooltah-chashmah-23rd-november-2026-full-episode-sab-tv/37580e7577072d39/", "poster": "https://www.desitashan.su/media-cache/1a/1aef3ac6f090f11232f0d440b2fdb68a.jpg", "pubDate": "Mon, 23 Nov 2026 18:17:03 +0300", "show": "Taarak Mehta Ka Ooltah Chashmah"}, {"channel": "Zee TV", "date": "23 November 2026", "episode": null, "guid": "7c41beb3d4bbe12d", "link": "https://www.desitashan.su/tumm-se-tumm-tak-23rd-november-2026-full-episode-zee-tv/7c41beb3d4bbe12d/", "poster": "https://www.desitashan.su/media-cache/1c/1cc3f98cac861b1e878f2a52ce2d8bc3.jpg", "pubDate": "Mon, 23 Nov 2026 18:14:02 +0300", "show": "Tumm Se Tumm Tak"}, {"channel": "Sun Neo", "date": "23 November 2026", "episode": null, "guid": "b998f2232e94e0a1", "link": "https://www.desitashan.su/divya-prem-23rd-november-2026-full-episode-sun-neo/b998f2232e94e0a1/", "poster": "https://www.desitashan.su/media-cache/ac/ac334f25b141657a373bd4c379db3309.jpg", "pubDate": "Mon, 23 Nov 2026 18:11:01 +0300", "show": "Divya Prem"}, {"channel": "Sun Neo", "date": "23 November 2026", "episode": null, "guid": "194aa96e5e654467", "link": "https://www.desitashan.su/thodi-si-umeed-thoda-sa-aasman-23rd-november-2026-full-episode-sun-neo/194aa96e5e654467/", "poster": "https://www.desitashan.su/media-cache/54/54aab37fdbd200f8780e9c42ded6faa9.jpg", "pubDate": "Mon, 23 Nov 2026 18:08:03 +0300", "show": "Thodi Si Umeed Thoda Sa Aasman"}, {"channel": "Sab TV", "date": "23 November 2026", "episode": null, "guid": "2503b75658b33936", "link": "https://www.desitashan.su/lo-chudail-chali-sasural-23rd-november-2026-full-episode-sab-tv/2503b75658b33936/", "poster": "https://www.desitashan.su/media-cache/eb/eb3ceb8a56c187791974132877422b6a.jpg", "pubDate": "Mon, 23 Nov 2026 18:02:02 +0300", "show": "Lo Chudail Chali Sasural"}, {"channel": "Sony TV", "date": "23 November 2026", "episode": null, "guid": "f1f4d44235a48675", "link": "https://www.desitashan.su/indian-game-show-season-2-23rd-november-2026-full-episode-sony-tv/f1f4d44235a48675/", "poster": "https://www.desitashan.su/media-cache/af/af4c3ee58c121e3741847dcac32a30d9.jpg", "pubDate": "Mon, 23 Nov 2026 17:59:02 +0300", "show": "Indian Game Show (Season 2)"}, {"channel": "Dangal TV", "date": "23 November 2026", "episode": null, "guid": "e280f09075bc443e", "link": "https://www.desitashan.su/mann-atisundar-23rd-november-2026-full-episode-dangal-tv/e280f09075bc443e/", "poster": "https://www.desitashan.su/media-cache/92/92fef708fa6a72c1a266a2eac4d256c1.jpg", "pubDate": "Mon, 23 Nov 2026 17:53:01 +0300", "show": "Mann Atisundar"}, {"channel": "Sab TV", "date": "23 November 2026", "episode": null, "guid": "0f7e64ee074af039", "link": "https://www.desitashan.su/kyunki-papa-kehte-hain-23rd-november-2026-full-episode-sab-tv/0f7e64ee074af039/", "poster": "https://www.desitashan.su/media-cache/70/703614ebf53590e7c55d2d96d5d54886.jpg", "pubDate": "Mon, 23 Nov 2026 17:32:01 +0300", "show": "Kyunki Papa Kehte Hain"}, {"channel": "Dangal TV", "date": "23 November 2026", "episode": null, "guid": "4b0ae9b1f1728496", "link": "https://www.desitashan.su/pati-brahmachari-23rd-november-2026-full-episode-dangal-tv/4b0ae9b1f1728496/", "poster": "https://www.desitashan.su/media-cache/0b/0b77bda7f106ddd43af62d59b3c4d298.jpg", "pubDate": "Mon, 23 Nov 2026 17:29:02 +0300", "show": "Pati Brahmachari"}, {"channel": "Zee TV", "date": "23 November 2026", "episode": null, "guid": "df29305c1134ea59", "link": "https://www.desitashan.su/lakshmi-niwas-23rd-november-2026-full-episode-zee-tv/df29305c1134ea59/", "poster": "https://www.desitashan.su/media-cache/1a/1a9d4c4474a070390df702e81af71077.jpg", "pubDate": "Mon, 23 Nov 2026 17:20:01 +0300", "show": "Lakshmi Niwas"}, {"channel": "Zee TV", "date": "23 November 2026", "episode": null, "guid": "de2c662c06951250", "link": "https://www.desitashan.su/tu-hi-re-dil-mein-23rd-november-2026-full-episode-zee-tv/de2c662c06951250/", "poster": "https://www.desitashan.su/media-cache/c9/c9c0c4f0fa527b8ad019b57857591644.jpg", "pubDate": "Mon, 23 Nov 2026 17:04:02 +0300", "show": "Tu Hi Re Dil Mein"}, {"channel": "Dangal TV", "date": "23 November 2026", "episode": null, "guid": "0f12b3f399f21e41", "link": "https://www.desitashan.su/kaisi-teri-dillagi-23rd-november-2026-full-episode-dangal-tv/0f12b3f399f21e41/", "poster": "https://www.desitashan.su/media-cache/a8/a84808bc9747241dad165c61efacb8fd.jpg", "pubDate": "Mon, 23 Nov 2026 16:46:02 +0300", "show": "Kaisi Teri Dillagi"}, {"channel": "Dangal TV", "date": "23 November 2026", "episode": null, "guid": "a6361a9bd9c92dfc", "link": "https://www.desitashan.su/sohni-aur-nahi-koi-honi-23rd-november-2026-full-episode-dangal-tv/a6361a9bd9c92dfc/", "poster": "https://www.desitashan.su/media-cache/3b/3bb9e2d9a444a874a8dabc4cab7c41a3.jpg", "pubDate": "Mon, 23 Nov 2026 16:43:01 +0300", "show": "Sohni – Aur Nahi Koi Honi"}, {"channel": "Dangal TV", "date": "23 November 2026", "episode": null, "guid": "0c6c7c6ccc2d82a2", "link": "https://www.desitashan.su/ishq-junooni-23rd-november-2026-full-episode-dangal-tv/0c6c7c6ccc2d82a2/", "poster": "https://www.desitashan.su/media-cache/97/976bd8ef5927042b0b8358686a872a37.jpg", "pubDate": "Mon, 23 Nov 2026 16:39:01 +0300", "show": "Ishq Junooni"}, {"channel": "Zee TV", "date": "23 November 2026", "episode": null, "guid": "2c42e811d8af5e6d", "link": "https://www.desitashan.su/hamari-radha-23rd-november-2026-full-episode-zee-tv/2c42e811d8af5e6d/", "poster": "https://www.desitashan.su/media-cache/ba/bab89be1216fc53f9c4583b2bf6a0542.jpg", "pubDate": "Mon, 23 Nov 2026 16:27:02 +0300", "show": "Hamari Radha"}, {"channel": "MTV", "date": "23 November 2026", "episode": null, "guid": "14fa5e4d3839bd90", "link": "https://www.desitashan.su/rizz-master-23rd-november-2026-full-episode-mtv/14fa5e4d3839bd90/", "poster": "https://www.desitashan.su/media-cache/21/21c04f3aba94e2a98629b612b50077f5.jpg", "pubDate": "Mon, 23 Nov 2026 05:56:01 +0300", "show": "Rizz Master"}, {"channel": "Colors TV", "date": "23 November 2026", "episode": null, "guid": "ec1f64b53f75d744", "link": "https://www.desitashan.su/queen-23rd-november-2026-full-episode-colors-tv/ec1f64b53f75d744/", "poster": "https://www.desitashan.su/media-cache/15/15ca2453b8d8e6e93712d2ad97542e18.jpg", "pubDate": "Mon, 23 Nov 2026 05:53:02 +0300", "show": "Queen"}], "generated_at": "2026-11-24T09:40:12Z", "source": "https://www.desitashan.su/feed.xml", "source_note": "Snapshot of the 50-item RSS feed, parsed from the live feed on 2026-11-24. Posters come straight from the feed's <media:thumbnail> (50/50 verified live 2026-11-24 09:37 UTC via the live browser; two shows reuse one poster across two days: Rizz Master, Queen). Episode numbers are included only where verified from the episode page; null means 'not fetched yet' — the refresh script fills them in. Never cache resolved stream URLs; episode links are outbound links to Desi Tashan episode pages."};
+  var FALLBACK_DOMAINS = SNAPSHOT.domain_fallbacks || ["https://www.desitashan.su/"];
+  var EPISODES = SNAPSHOT.episodes || [];
+  // Normalize listings on every ingest (6 Dec 2026): newest first, and
+  // drop exact duplicates (same show + date + episode number; same
+  // show on different dates is a different episode and stays).
+  function epTime(e){
+    var t = Date.parse((e && e.pubDate) || "");
+    if (!isNaN(t)) return t;
+    t = Date.parse((e && e.date) || "");
+    return isNaN(t) ? 0 : t;
+  }
+  function normalizeEpisodes(list){
+    var seen = {}, out = [];
+    (list || []).forEach(function(e){
+      if (!e || typeof e !== "object") return;
+      var guid = String(e.guid || "").trim();
+      var show = String(e.show || "").trim();
+      var link = String(e.link || e.url || "").trim();
+      if (!guid || !show || !/^https?:\/\//i.test(link)) return;
+      e.guid = guid; e.show = show; e.link = link;
+      e.channel = String(e.channel || "").replace(/^sab tv$/i, "SAB TV").replace(/^vijay television$/i, "Vijay TV");
+      if (!e.channel || e.channel === "Other") {
+        var chm = link.match(/-full-episode-([^\/]+)\/?$/i);
+        if (chm) e.channel = chm[1].replace(/-/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); }).replace(/\bTv\b/g, "TV");
+      }
+      if (!e.channel) e.channel = "Other";
+      if (e.episode == null) {
+        var epm = String(e.title || "").match(/\b(?:episode|ep)\.?\s*(\d{1,5})\b/i);
+        if (epm) e.episode = Number(epm[1]);
+      }
+      e.date = String(e.date || "");
+      e.episode = (e.episode == null || e.episode === "") ? null : (isFinite(Number(e.episode)) ? Number(e.episode) : String(e.episode).slice(0, 20));
+      e.poster = /^https?:\/\//i.test(String(e.poster || "")) ? String(e.poster) : "";
+      var slugKey = link.match(/\/([^\/]+?-\d+(?:st|nd|rd|th)-[a-z]+-\d{4})-full-episode-/i);
+      var key = slugKey ? "k:" + slugKey[1].toLowerCase()
+        : show.toLowerCase() + "|" + e.date.toLowerCase() + "|" + (e.episode == null ? "" : e.episode) + "|" + e.channel.toLowerCase();
+      if (seen[key] || seen["g:" + guid]) return;
+      seen[key] = true; seen["g:" + guid] = true;
+      out.push(e);
+    });
+    out.sort(function(a,b){ return epTime(b) - epTime(a); });
+    return out;
+  }
+  function isFutureEp(e){
+    var t = Date.parse((e && e.date) || "");
+    return !isNaN(t) && t > Date.now() + 36 * 3600 * 1000;
+  }
+  EPISODES = normalizeEpisodes(EPISODES);
+  // No stale-snapshot flash (6 Dec 2026): Latest grid + hero show a
+  // loading state until the fresh fetch chain settles (or an 8s
+  // safety timer), instead of painting old listings then swapping.
+  var FRESH_SETTLED = false;
+  function settleFresh(){
+    if (FRESH_SETTLED) return;
+    FRESH_SETTLED = true;
+    render(); // grid/hero only; never touches the player element
+  }
+
+  // IMDb ratings via Cinemeta (free, no key, CORS *) — same source
+  // as movies.html. Shows have no IMDb ids stored, so: search the
+  // series catalog by name, then fetch the full meta for
+  // imdbRating. Results (including misses) are cached per show
+  // name and in-flight lookups are shared, so re-renders, search
+  // keystrokes and Load-more never re-fetch. Many daily soaps
+  // have no IMDb entry — those simply show no rating.
+  var CINEMETA = "https://v3-cinemeta.strem.io";
+  var showMetaCache = {}; // lowercase name -> Promise<{rating, poster}>
+  // One Cinemeta catalog search per show name, shared by the rating
+  // and poster lookups (26 Nov 2026 clean-up). Returns {rating,
+  // poster} ("" when unknown). The poster comes from the search
+  // result; the rating needs the full meta fetch by imdb_id.
+  function fetchShowMetas(q){
+    return fetch(CINEMETA + "/catalog/series/top/search=" + encodeURIComponent(q) + ".json")
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ return (d && d.metas) || []; })
+      .catch(function(){ return []; });
+  }
+  // Title match, punctuation-insensitive ("Rob Lowe the
+  // Outsider" = "Rob Lowe: The Outsider"). Four passes:
+  // 1. exact title; 2. closest longer title ("Anupama" ->
+  // "Anupamaa", NOT the "Anupama: Namaste America" spin-off
+  // — shortest wins); 3. parent show for a season
+  // ("Show Name 20" -> "Show Name" — most specific wins);
+  // 4. strip a trailing season number and retry the prefix
+  // passes ("Laughter Chefs 2" -> "Laughter Chefs" ->
+  // "Laughter Chefs Unlimited Entertainment"; the "2" sits
+  // where the subtitle would be, so passes 1-3 all miss).
+  // Same strictness as pass 2: the meta must start with the
+  // base name, shortest wins.
+  function pickShowMeta(metas, name){
+    var norm = function(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); };
+    var nk = norm(name);
+    if (!nk) return null;
+    var m = null;
+    var i, j, k, q, w;
+    for (i = 0; i < metas.length; i++) {
+      if (norm(metas[i].name) === nk) { m = metas[i]; break; }
+    }
+    if (!m) {
+      var bestLen = Infinity;
+      for (j = 0; j < metas.length; j++) {
+        var n = norm(metas[j].name);
+        if (n && n.indexOf(nk) === 0 && n.length < bestLen) { m = metas[j]; bestLen = n.length; }
+      }
+    }
+    if (!m) {
+      var bestLen3 = -1;
+      for (k = 0; k < metas.length; k++) {
+        var n3 = norm(metas[k].name);
+        if (n3 && nk.indexOf(n3) === 0 && n3.length > bestLen3) { m = metas[k]; bestLen3 = n3.length; }
+      }
+    }
+    if (!m) {
+      var base = nk.replace(/\d+$/, "");
+      if (base && base !== nk) {
+        var bestLen4 = Infinity;
+        for (q = 0; q < metas.length; q++) {
+          var n4 = norm(metas[q].name);
+          if (n4 && n4.indexOf(base) === 0 && n4.length < bestLen4) { m = metas[q]; bestLen4 = n4.length; }
+        }
+        if (!m) {
+          var bestLen5 = -1;
+          for (w = 0; w < metas.length; w++) {
+            var n5 = norm(metas[w].name);
+            if (n5 && base.indexOf(n5) === 0 && n5.length > bestLen5) { m = metas[w]; bestLen5 = n5.length; }
+          }
+        }
+      }
+    }
+    return m;
+  }
+  function showMeta(name){
+    var key = String(name || "").trim().toLowerCase();
+    if (!key) return Promise.resolve({ rating: "", poster: "" });
+    if (showMetaCache[key]) return showMetaCache[key];
+    var p = fetchShowMetas(name).then(function(metas){
+      var m = pickShowMeta(metas, name);
+      if (m) return m;
+      // Retry with a shorter query (27 Nov 2026): the full display
+      // name carries a subtitle ("Wagle Ki Duniya Nayi Peedhi
+      // Naye Kissey", "Super Dancer Chapter 5") that Cinemeta's
+      // search returns nothing for. The match is still checked
+      // against the FULL name, so a shorter probe can only find
+      // the parent show, never a different one. Verified by
+      // simulation: rescues 10 of the 73 unmatched names, no
+      // misfires (Wagle, Super Dancer, Lock Upp, The Court...).
+      var words = String(name).trim().split(/\s+/);
+      if (words.length <= 2) return null;
+      return fetchShowMetas(words.slice(0, 3).join(" ")).then(function(metas3){
+        var m3 = pickShowMeta(metas3, name);
+        if (m3) return m3;
+        if (words.length <= 3) return null;
+        return fetchShowMetas(words.slice(0, 2).join(" ")).then(function(metas2){
+          return pickShowMeta(metas2, name);
+        });
+      });
+    }).then(function(m){
+        if (!m) return { rating: "", poster: "" };
+        var poster = m.poster || "";
+        if (!m.imdb_id) return { rating: "", poster: poster };
+        return fetch(CINEMETA + "/meta/series/" + m.imdb_id + ".json")
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(fd){
+            var mm = (fd && fd.meta) || {};
+            return { rating: mm.imdbRating ? String(mm.imdbRating) : "", poster: poster,
+                     description: mm.description || "", genres: mm.genres || [], year: mm.year || "" };
+          })
+          // The poster comes from the search result and must not
+          // depend on the rating fetch (27 Nov 2026: a slow or
+          // failed full-meta fetch — Ishani's took 6.5 s — used to
+          // drop the whole lookup, poster included, and the empty
+          // result was then cached for the session).
+          .catch(function(){ return { rating: "", poster: poster }; });
+      })
+      .catch(function(){ return { rating: "", poster: "" }; });
+    showMetaCache[key] = p;
+    return p;
+  }
+  function showRating(name){
+    return showMeta(name).then(function(m){ return m ? m.rating : ""; });
+  }
+
+  // Append a gold "★ rating" line under the show name on episode
+  // cards in gridEl (max 60 lookups per call, so the whole Latest
+  // grid is covered; already-rated cards are skipped). showName
+  // forces one lookup for the whole grid
+  // (show view — every episode is the same show); otherwise each
+  // card looks up its own show. Stale cards (re-rendered away)
+  // are never touched.
+  function addRatingsToCards(gridEl, showName){
+    var cards = gridEl.querySelectorAll(".card");
+    var cap = 0;
+    cards.forEach(function(card){
+      if (card.querySelector(".meta.rating")) return;
+      if (cap >= 60) return;
+      cap++;
+      var nm = showName;
+      if (!nm) {
+        var showEl = card.querySelector(".show");
+        if (!showEl) return;
+        nm = showEl.textContent;
+      }
+      showRating(nm).then(function(r){
+        if (!r || !card.isConnected) return;
+        if (card.querySelector(".meta.rating")) return;
+        var s2 = card.querySelector(".show");
+        if (!s2) return;
+        var d = document.createElement("div");
+        d.className = "meta rating";
+        d.textContent = "★ " + r;
+        s2.insertAdjacentElement("afterend", d);
+      });
+    });
+  }
+
+  // Full catalog: every channel + show on Desi Tashan (233 categories,
+  // from the site sitemap 24 Nov 2026). Show display names are derived
+  // from slugs; episodes load on demand via the resolver (?show=).
+  var CATALOG = {"channels":[{"slug":"and-tv","name":"&TV","shows":["bhabiji-ghar-par-hain","happu-ki-ultan-paltan","shubh-mangal-savdhan"]},{"slug":"amazon-mx-player","name":"Amazon MX Player","shows":[]},{"slug":"colors-tv","name":"Colors TV","shows":["laughter-chefs-2","mangal-lakshmi","mannat-har-khushi-paane-ki","meri-bhavya-life","noyontara","parineetii","ram-bhavan","shiv-shakti-tap-tyaag-taandav"]},{"slug":"dangal-tv","name":"Dangal TV","shows":[]},{"slug":"discovery-channel","name":"Discovery","shows":[]},{"slug":"hotstar","name":"Hotstar","shows":[]},{"slug":"jiohotstar","name":"JioHotstar","shows":[]},{"slug":"mtv","name":"MTV","shows":[]},{"slug":"netflix","name":"Netflix","shows":[]},{"slug":"prime-video","name":"Prime Video","shows":[]},{"slug":"sab-tv","name":"SAB TV","shows":["pushpa-impossible","taarak-mehta-ka-ooltah-chashmah","tenali-rama-2","ufffyeh-love-hai-mushkil","veer-hanuman-bolo-bajrang-bali-ki-jai","wagle-ki-duniya-nayi-peedhi-naye-kissey"]},{"slug":"sony-tv","name":"Sony TV","shows":["aami-daakini","bade-achhe-lagte-hain-4","chakravarti-samrat-prithviraj-chauhan","cid-returns","crime-patrol-26-jurm-26-cases","super-dancer-chapter-5","the-great-indian-kapil-show-3"]},{"slug":"sonyliv","name":"SonyLIV","shows":[]},{"slug":"star-bharat","name":"Star Bharat","shows":[]},{"slug":"star-jalsha","name":"Star Jalsha","shows":[]},{"slug":"star-maa","name":"Star Maa","shows":[]},{"slug":"star-plus","name":"Star Plus","shows":["advocate-anjali-awasthi","anupama","ghum-hai-kisikey-pyaar-meiin","ishani","jaadu-teri-nazar-daayan-ka-mausam","jhanak","kabhi-neem-neem-kabhi-shahad-shahad","kyunki-saas-bhi-kabhi-bahu-thi-tulsi-ka-safar","tu-dhadkan-main-dil","udne-ki-aasha","yeh-rishta-kya-kehlata-hai"]},{"slug":"sun-neo","name":"Sun Neo","shows":[]},{"slug":"vijay-television","name":"Vijay TV","shows":[]},{"slug":"zee-tv","name":"Zee TV","shows":["dil-kya-kare","jaane-anjaane-hum-mile","jagriti-ek-nayi-subah","jamai-no-1","kumkum-bhagya","padma-ki-betiya-maa-ka-gaurav","parul","parvati-umeed-zindagi-ki","phulki","prem-pratigya","sang-hoon-tere","saru","tumm-se-tumm-tak","uma-kaali-aag-aur-paani","vasudha"]}],"shows":["108-base-hospital-uri","25th-indian-television-academy-awards","ali-baba-aur-40-bhoot","alliance","apsara","arafta-season-2","bade-ghar-ki-chhoti-bahu","bahu-no-1","bareilly-ke-bachchan","beendani","bhojpuri-bawaal","bigg-boss-19","bigg-boss-20","bigg-boss-agnipareeksha-malayalam","bigg-boss-agnipariksha-telugu","bigg-boss-agniparikshe-kannada","bigg-boss-bangla-season-3","bigg-boss-kannada-season-13","bigg-boss-malayalam-season-8","bigg-boss-marathi-6","bigg-boss-tamil-season-10","bigg-boss-telugu-season-10","bigg-boss-the-common-man-tamil","binddii","chalo-bulawa-aaya-hai","chhoriyan-chali-gaon","crime-patrol-2026","deewangi","dhaakad-beera","dhamaal-with-pati-patni-aur-panga-season-2","dilon-ki-ram-leela","divya-prem","do-duniya-ek-dil","dr-aarambhi","family-full-house-with-rohit-sharma","fashion-ke-rang-rishton-ke-sang","ganesh-kartikeya","ganga-maiya-ki-betiyan","gharwali-pedwali","hamari-bhabhi-number-1","hamari-radha","hastinapur-ke-veer","hui-gumm-yaadein","i-popstar-vol-2","ideabaaz","india-ke-top-1","indian-game-show-season-1","indian-game-show-season-2","indian-idol-16","indian-idol-legends-return","indias-best-dancer-season-5","indias-got-latent-season-2","indias-got-talent-s11","inspector-avinash-season-2","ishq-junooni","itti-si-khushi","jab-zidd-pe-aa-gayi-parvati-devon-ke-dev-mahadev-katha","jagadhatri","jhallee","jinn-ki-raat","juhi-mui","jyotsna-ek-unsuni-paheli","kahani-har-ghar-ki","kahani-pehle-pyaar-ki","kaisi-teri-dillagi","karwachauth-7-janmon-ka-utsav","kaun-banega-crorepati-17","kaun-banega-crorepati-18","khatron-ke-khiladi-15","khatron-ke-khiladi-15-grand-premiere","koffee-with-karan-season-9","kulfi-bachpan-express","kyunki-papa-kehte-hain","kyunki-rishton-ke-bhi-roop-badalte-hai","kyunki-saas-bhi-kabhi-bahu-thi-2","lakshmi-niwas","laughter-chefs-3","lo-chudail-chali-sasural","lock-upp-sach-ya-sazaa-season-2","maana-ke-hum-yaar-nahi","mahabharat-ek-dharmayudh","mahadev-and-sons","main-teri-parchayi","mann-atisundar","mann-sundar","mannat-2","mannat-har-khushi-paane-ki","manpasand-ki-shaadi","masterchef-india-9","million-dollar-listing-india-2","mom-talks-maa-ki-baat-maa-ke-jazbaat","mr-and-mrs-parshuram","mtv-hustle-season-5","mtv-roadies-rebirth","naagin-7","nari-shakti-ka-utsav","navdurga","o-humnava-tum-dena-saath-mera","other-content","paro-sang-dev","part-timers","pati-anadi","pati-brahmachari","pati-patni-aur-panga","playground-season-5","prince-of-mollywood","queen","raja-shivchhatrapati","ramayana-dharma-gatha","rangbaazi-dilon-ki","reality-ranis-of-the-jungle-2","rimjhim","rise-and-fall","rise-and-fall-season-2","rizz-master","roopmati","sa-re-ga-ma-pa-2026","saanche-darbar-ki-jai","sach-subhash-chandra-show","sairaab","sajan-ghar","salaam-bharat","sampoorna","sanam-mere-humraz","satyaa-sachee","sayonee","second-love","seher-hone-ko-hai","shark-tank-india-5","shayad-yahi-hai-pyaar","shehzaadi-hai-tu-dil-ki","shivmay-shravan","shrimati-shukla","sohni-aur-nahi-koi-honi","special-5","splitsvilla-x6-pyaar-ya-paisa","star-parivaar-awards-2025","taara","tees-ke-paar-jab-mila-pyaar","the-50","the-court-season-1","the-great-indian-kapil-show-4","the-great-indian-kapil-show-season-5","the-legend-of-karna","thodi-si-umeed-thoda-sa-aasman","tod-kar-dil-mera","tose-nainaa-milaai-ke-2","tu-hi-re-dil-mein","tu-juliet-jatt-di","tum-ho-naa","tyohar-khana-aur-kahaniyaan","vashikaranam","vasudha","we-got-you-girl","wheel-of-fortune","yeh-diwali-sitaron-wali","yeh-fitoor-tera","zee-cine-awards-2026","zee-cine-awards-2026-nomination-special","zee-cine-awards-2026-viewers-choice-best-film-nomination","zee-rishton-ka-mela","zee-rishton-ka-mela-2025","zee-rishton-ka-mela-2026"]};
+
+  var activeChannel = "All";
+  var query = "";
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function renderChannels(){
+    var counts = {};
+    var listed = 0;
+    EPISODES.forEach(function(e){
+      if (typeof PLAYABLE === "object" && PLAYABLE && playableState(e.guid, e.link) === false) return; // verified unplayable (incl. kept hero)
+      counts[e.channel] = (counts[e.channel]||0)+1; listed++;
+    });
+    if (activeChannel !== "All" && !counts[activeChannel]) activeChannel = "All";
+    var wrap = document.getElementById("channels");
+    var html = '<button class="chip'+(activeChannel==="All"?" on":"")+'" data-ch="All" aria-pressed="'+(activeChannel==="All")+'">All channels ('+listed+')</button>';
+    var ordered = [];
+    try { CATALOG.channels.forEach(function(c){ if (counts[c.name]) ordered.push(c.name); }); } catch (e) {}
+    Object.keys(counts).sort().forEach(function(ch){ if (ordered.indexOf(ch) === -1) ordered.push(ch); });
+    ordered.forEach(function(ch){
+      html += '<button class="chip'+(activeChannel===ch?" on":"")+'" data-ch="'+esc(ch)+'" aria-pressed="'+(activeChannel===ch)+'">'+esc(ch)+' ('+(counts[ch]||0)+')</button>';
+    });
+    wrap.innerHTML = html;
+    wrap.querySelectorAll(".chip").forEach(function(b){
+      b.addEventListener("click", function(){ activeChannel = b.getAttribute("data-ch"); render(); });
+    });
+  }
+
+  function render(){
+    if (!FRESH_SETTLED) {
+      var g0 = document.getElementById("grid");
+      if (g0) g0.innerHTML = '<p class="empty">Loading latest episodes…</p>';
+      var hm0 = document.getElementById("heroMeta");
+      if (hm0) hm0.textContent = "Loading latest episode…";
+      var hb0 = document.getElementById("heroPlay");
+      if (hb0) { hb0.disabled = true; hb0.textContent = "▶ Loading…"; }
+      return;
+    }
+    renderChannels();
+    var list = EPISODES.filter(function(e){
+      if (playableState(e.guid, e.link) === false) return false; // verified unplayable — don't list it
+      if (activeChannel !== "All" && e.channel !== activeChannel) return false;
+      if (!matchesQuery(e.show + " " + e.channel + " " + e.date + (e.episode ? " episode " + e.episode + " ep " + e.episode : ""))) return false;
+      return true;
+    });
+    var grid = document.getElementById("grid");
+    document.getElementById("empty").hidden = list.length > 0;
+    grid.innerHTML = list.map(function(e){
+      var img = e.poster
+        ? '<img src="'+esc(e.poster)+'" alt="'+esc(e.show)+' poster" loading="lazy" decoding="async" onerror="this.outerHTML=\'<div class=&quot;noimg&quot;>\'+(this.alt.charAt(0)||\'S\')+\'</div>\'">'
+        : '<div class="noimg">'+esc((e.show||"S").trim().charAt(0).toUpperCase())+'</div>';
+      var ep = e.episode ? " · Episode " + esc(e.episode) : "";
+      var fut = isFutureEp(e);
+      return '<article class="card" tabindex="0" data-guid="'+esc(e.guid)+'" aria-label="Open '+esc(e.show)+' episodes">' + img +
+        '<div class="body"><div class="show">'+esc(e.show)+'</div>' +
+        '<div class="meta">'+esc(e.channel)+ep+'</div>' +
+        '<div class="meta">'+esc(e.date)+'</div>' +
+        (fut
+          ? '<button class="watch" type="button" disabled aria-disabled="true">Upcoming</button>'
+          : playableState(e.guid, e.link) === true
+          ? '<button class="watch" type="button" data-watch-label="▶ Play episode">▶ Play episode</button>'
+          : '<button class="watch" type="button" data-watch-label="▶ Play episode" disabled aria-disabled="true">Checking availability…</button>') +
+        '</div></article>';
+    }).join("");
+    addRatingsToCards(grid); // IMDb ★ per show (25 Nov 2026)
+    // Verify the visible episodes can actually play; hide the ones
+    // that definitively can't (see verifyEpisodes).
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".card[data-guid]"));
+    var items = cards.map(function (el) {
+      var g = el.getAttribute("data-guid");
+      var ep = EP_MAP[g];
+      return ep ? { guid: g, link: ep.link, el: el } : null;
+    }).filter(Boolean);
+    verifyEpisodes(items, function (removed) {
+      if (removed > 0) {
+        renderChannels();
+        renderHero();
+      }
+      document.getElementById("empty").hidden = grid.querySelectorAll(".card").length > 0;
+      updateUpdatedLabel();
+    });
+    var stamp = null;
+    window.__serialsStamp = null;
+    // AUDIT-FIX 2026-12-05 (BUG-13): label from newest episode actually shown, not snapshot build time
+    try { var _eps = (typeof EPISODES !== "undefined" && EPISODES && EPISODES.length) ? EPISODES : (SNAPSHOT.episodes || []); _eps.forEach(function (ep) { var d = ep && ep.date ? new Date(ep.date) : null; if (d && !isNaN(d) && (!stamp || d > stamp)) stamp = d; }); } catch (err) {}
+    if (!stamp && SNAPSHOT.generated_at) stamp = new Date(SNAPSHOT.generated_at);
+    // BUGFIX 2026-12-11: if live refresh has not applied, say the
+    // listings may be a saved copy and date it, instead of implying fresh.
+    window.__serialsStamp = stamp;
+    updateUpdatedLabel();
+    renderHero();
+  }
+
+  function updateUpdatedLabel(){
+    var el = document.getElementById("updated");
+    if (!el) return;
+    var cards = document.querySelectorAll("#grid .card").length;
+    var checking = document.querySelectorAll("#grid .card[data-check-since]").length;
+    var stamp = window.__serialsStamp;
+    var txt;
+    if (!stamp) txt = "Latest episodes, updated daily.";
+    else if (checking > 0) txt = "Listings updated " + stamp.toLocaleDateString() + " · checking availability…";
+    else if (window.__serialsLiveApplied) txt = "Listings updated " + stamp.toLocaleDateString() + " · " + cards + " playable latest episode" + (cards === 1 ? "" : "s") + " shown.";
+    else txt = "Saved listings from " + stamp.toLocaleDateString() + " · " + cards + " episode" + (cards === 1 ? "" : "s") + " shown — checking for fresh episodes…";
+    if (el.textContent !== txt) el.textContent = txt;
+  }
+  // ---- Netflix-style hero: features the newest Latest episode ----
+  // Populated from the already-loaded EPISODES list (snapshot first,
+  // then the live ?latest= swap-in). renderHero() is called from
+  // render(), so it refreshes whenever the list does; it only touches
+  // the DOM when the featured episode actually changes.
+  var heroEp = null;
+  function heroShowSlug(ep){
+    var m = ep.link.match(/\/([^\/]+?)-\d+(?:st|nd|rd|th)-[a-z]+-\d{4}-full-episode-/i);
+    if (m) return m[1];
+    return ep.show.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  // Channel display name ("Star Plus") -> catalog slug ("star-plus").
+  function channelSlugFor(chName){
+    var n = String(chName || "").trim().toLowerCase();
+    var found = null;
+    CATALOG.channels.forEach(function(c){ if (c.name.toLowerCase() === n) found = c.slug; });
+    if (found) return found;
+    return n.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "other";
+  }
+  // Open the show page for one Latest episode (by guid): prefer the
+  // catalog/browse row for the name, else build a channel-qualified
+  // slug from the episode link — so feed-only shows get a show page.
+  function openShowForEpisode(guid){
+    var ep = EP_MAP[guid];
+    if (!ep) { playEpisode(guid, 1); return; } // surfaces the unavailable note instead of a silent no-op
+    var match = null;
+    allShows().forEach(function(r){ if (normShowName(r.name) === normShowName(ep.show)) match = r; });
+    if (match) openShow(match.slug, match.name, match.channel);
+    else openShow(channelSlugFor(ep.channel) + "/" + heroShowSlug(ep), ep.show, ep.channel);
+  }
+  function markHeroUnavailable(){
+    var hm = document.getElementById("heroMeta");
+    if (hm && hm.textContent.indexOf("Not posted on any source yet") === -1) {
+      hm.textContent += " · Not posted on any source yet — use More Info for other episodes";
+    }
+    var hb = document.getElementById("heroPlay");
+    if (hb) { hb.disabled = true; hb.textContent = "▶ Not available yet"; hb.setAttribute("aria-disabled", "true"); }
+  }
+  function updateHeroButton(){
+    var hb = document.getElementById("heroPlay");
+    if (!hb || !heroEp) return;
+    if (playableState(heroEp.guid, heroEp.link) === true) {
+      hb.disabled = false; hb.textContent = "▶ Play"; hb.removeAttribute("aria-disabled");
+    } else if (playableState(heroEp.guid, heroEp.link) === false) {
+      markHeroUnavailable();
+    } else {
+      hb.disabled = true; hb.textContent = "▶ Checking availability…"; hb.setAttribute("aria-disabled", "true");
+      var hg = heroEp.guid;
+      setTimeout(function(){
+        if (!heroEp || heroEp.guid !== hg) return;
+        if (playableState(hg, heroEp.link) === undefined) {
+          hb.disabled = false; hb.removeAttribute("aria-disabled");
+          hb.textContent = "▶ Play · checking";
+        }
+      }, 1200);
+    }
+  }
+  function renderHero(){
+    // Featured = newest episode not verified unplayable (6 Dec 2026).
+    // Never feature a dead episode while a playable card exists.
+    var ep = null;
+    (EPISODES || []).forEach(function(e){
+      if (!ep && !isFutureEp(e) && !(typeof PLAYABLE === "object" && PLAYABLE && playableState(e.guid, e.link) === false)) ep = e;
+    });
+    if (!ep) { if (EPISODES && EPISODES.length) markHeroUnavailable(); return; }
+    if (heroEp && heroEp.guid === ep.guid) { updateHeroButton(); return; }
+    heroEp = ep;
+    updateHeroButton();
+    // Gate Play until this episode verifies playable (6 Dec 2026):
+    // a tap before verification opened dead episodes (BB Telugu).
+    if (playableState(ep.guid, ep.link) === undefined) {
+      verifyOne({ guid: ep.guid, link: ep.link }).then(function(){
+        if (heroEp && heroEp.guid === ep.guid) updateHeroButton();
+      });
+    }
+    // Only allow http(s) posters, and let the URL parser percent-encode
+    // quotes/backslashes/newlines so feed data cannot break out of url("...").
+    var posterHref = "";
+    try {
+      var pu = new URL(String(ep.poster || ""));
+      if (pu.protocol === "http:" || pu.protocol === "https:") posterHref = pu.href;
+    } catch (e) { posterHref = ""; }
+    document.getElementById("heroBg").style.backgroundImage = posterHref
+      ? 'url("' + posterHref.replace(/"/g, "%22") + '")'
+      : "";
+    document.getElementById("heroTitle").textContent = ep.show;
+    document.getElementById("heroMeta").textContent = ep.channel + (ep.episode ? " · Episode " + ep.episode : "") + " · " + ep.date;
+    // IMDb ★ for the featured show (25 Nov 2026); the guid guard
+    // keeps a slow lookup from labelling a newer hero episode.
+    var heroGuid = ep.guid;
+    showRating(ep.show).then(function(r){
+      if (!r || !heroEp || heroEp.guid !== heroGuid) return;
+      var hm = document.getElementById("heroMeta");
+      if (hm && hm.textContent.indexOf("★") === -1) hm.textContent += " · ★ " + r;
+    });
+  }
+  document.getElementById("heroPlay").addEventListener("click", function(){
+    if (!heroEp) return;
+    if (playableState(heroEp.guid, heroEp.link) === false) { updateHeroButton(); return; }
+    playEpisode(heroEp.guid, 1);
+  });
+  document.getElementById("heroInfo").addEventListener("click", function(){
+    if (!heroEp) return;
+    openShowForEpisode(heroEp.guid);
+  });
+  // Latest cards open their show page (tap the poster/title); the
+  // Watch button plays that episode directly and stops the click
+  // reaching the card. Keyboard: Enter/Space on a focused card.
+  document.getElementById("grid").addEventListener("click", function(ev){
+    var card = ev.target.closest(".card");
+    if (!card) return;
+    if (ev.target.closest(".watch")) { playEpisode(card.getAttribute("data-guid"), 1); return; }
+    openShowForEpisode(card.getAttribute("data-guid"));
+  });
+  document.getElementById("grid").addEventListener("keydown", function(ev){
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    if (ev.target.closest(".watch")) return;
+    var card = ev.target.closest(".card");
+    if (card) { ev.preventDefault(); openShowForEpisode(card.getAttribute("data-guid")); }
+  });
+
+  var searchTimer = null;
+  document.getElementById("search").addEventListener("input", function(ev){
+    query = ev.target.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){ SHOW_LIMIT = 60; render(); renderShowBrowse(); }, 120);
+  });
+  document.getElementById("search").addEventListener("keydown", function(ev){
+    if (ev.key !== "Escape") return;
+    ev.target.value = ""; query = "";
+    clearTimeout(searchTimer); render(); renderShowBrowse();
+  });
+
+  // ---- all-shows browse (full catalog) ----
+  // EP_MAP lets the player play any episode the page has loaded, whether
+  // from the Latest snapshot or from a show's episode list.
+  var EP_MAP = {};
+  // ---- Playability filter (30 Nov 2026) ----
+  // "If a serial can't play, it should not be there." The Latest list
+  // comes from Desi Tashan's RSS, but an episode only plays if a
+  // fallback source (SerialHub / YoDesi / Vkspeed) has posted it —
+  // and those post with a delay, so today's episode of some shows is
+  // listed but unplayable. After every render, each visible episode
+  // is checked against the resolver's ?check= endpoint; one that is
+  // definitively on no fallback is removed from the list (and from
+  // EPISODES, so the channel counts and hero update too). A check
+  // that errors or times out keeps the episode — only a clean
+  // "playable: false" hides it, so a slow source never hides a
+  // playable episode. Results are cached per guid for the session,
+  // so re-renders (channel/search filter) don't re-check.
+  var PLAYABLE = {}; // guid/canonical-key -> true | false (false = verified unplayable)
+  // Consistency (6 Dec 2026): the SAME episode can arrive with a
+  // different guid from Latest vs the show page (reposts, domain
+  // fallbacks), so playable state is keyed by the canonical
+  // show+date slug from the episode link, aliased to every guid.
+  // Known states persist for the session (true 30m / false 3m,
+  // matching the resolver cache) so returning to the grid never
+  // re-shows hidden episodes as "Checking…" or re-probes known ones.
+  function epKeyFromLink(link, guid) {
+    var m = String(link || "").match(/\/([^\/]+?-\d+(?:st|nd|rd|th)-[a-z]+-\d{4})-full-episode-/i);
+    return m ? "k:" + m[1].toLowerCase() : "g:" + guid;
+  }
+  function playableState(guid, link) {
+    if (PLAYABLE[guid] !== undefined) return PLAYABLE[guid];
+    var ep = (typeof EP_MAP === "object" && EP_MAP) ? EP_MAP[guid] : null;
+    var key = epKeyFromLink(link || (ep && ep.link), guid);
+    return PLAYABLE[key];
+  }
+  // 15 Dec 2026 poison fix: V1 persisted false AND refreshed every
+  // timestamp on each write, so a transient false never expired and
+  // newest episodes stayed hidden. V2 persists ONLY verified true
+  // (with its original timestamp); false/unknown recheck each visit.
+  var PLAYABLE_AT = {};
+  function persistPlayable() {
+    try {
+      var out = {};
+      Object.keys(PLAYABLE).forEach(function (k) { if (PLAYABLE[k] === true && PLAYABLE_AT[k]) out[k] = [true, PLAYABLE_AT[k]]; });
+      sessionStorage.setItem("serialPlayableV2", JSON.stringify(out));
+    } catch (e) {}
+  }
+  function setPlayable(guid, link, val, persist) {
+    PLAYABLE[guid] = val;
+    PLAYABLE[epKeyFromLink(link, guid)] = val;
+    if (val === true && persist !== false) {
+      PLAYABLE_AT[guid] = Date.now();
+      PLAYABLE_AT[epKeyFromLink(link, guid)] = PLAYABLE_AT[guid];
+    }
+    persistPlayable();
+  }
+  try {
+    sessionStorage.removeItem("serialPlayableV1");
+    var savedPlayable = JSON.parse(sessionStorage.getItem("serialPlayableV2") || "{}");
+    Object.keys(savedPlayable).forEach(function (k) {
+      var v = savedPlayable[k];
+      if (v && v[0] === true && Date.now() - v[1] < 30 * 60 * 1000) { PLAYABLE[k] = true; PLAYABLE_AT[k] = v[1]; }
+    });
+  } catch (e) {}
+  var VERIFY_INFLIGHT = {}; // guid -> Promise<true|false|null>: overlapping renders share ONE check per episode
+  function verifyOne(it) {
+    var known = playableState(it.guid, it.link);
+    if (known !== undefined) { PLAYABLE[it.guid] = known; return Promise.resolve(known); }
+    if (VERIFY_INFLIGHT[it.guid]) return VERIFY_INFLIGHT[it.guid];
+    function settleFalse() {
+      setPlayable(it.guid, it.link, false);
+      // Keep the episode in EPISODES/EP_MAP (6 Dec 2026): splicing
+      // it out lost its channel, so a hidden show's browse card
+      // fell back to "Other" (BB Telugu vs Star Maa) and counts
+      // could not be recomputed. Every list/hero/count already
+      // filters playableState===false, so keeping it hides it
+      // everywhere it should be hidden.
+      if (heroEp && heroEp.guid === it.guid) renderHero();
+      return false;
+    }
+    function attempt() {
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 12000) : null;
+      // No no-store: check answers carry CDN cache headers, so repeat
+      // visits settle from cache instead of re-probing every source.
+      var opts = {};
+      if (ctrl) opts.signal = ctrl.signal;
+      return fetch(RESOLVER + "?check=1&url=" + encodeURIComponent(it.link) + "", opts)
+        .then(function (r) {
+          if (r.status === 429) return "retry";
+          return r.ok ? r.json() : null;
+        })
+        .then(function (d) {
+          if (d === "retry") return "retry";
+          if (d && d.playable === false) return settleFalse();
+          if (d && d.playable === true) { setPlayable(it.guid, it.link, true); return true; }
+          return null; // playable:null (deadline) or bad body: retry
+        })
+        .catch(function () { return null; })
+        .finally(function(){ if (timer) clearTimeout(timer); });
+    }
+    // Settle fast, never stuck (6 Dec 2026): backend deep-check is
+    // deadline-capped and cached; here retry unknown/429 with
+    // backoff inside an 18s budget, then hide the card rather than
+    // leave it in "Checking…" (a hidden card returns next visit if
+    // it was only a transient failure).
+    var startedAt = Date.now();
+    function attemptLoop() {
+      return attempt().then(function (r) {
+        if (r === true || r === false) return r;
+        if (Date.now() - startedAt > 14000) { setPlayable(it.guid, it.link, true, false); return true; } // unknown != dead: keep, click resolves fresh
+        var wait = r === "retry" ? 3000 : 1000;
+        return new Promise(function (res) { setTimeout(res, wait); }).then(attemptLoop);
+      });
+    }
+    var p = attemptLoop();
+    VERIFY_INFLIGHT[it.guid] = p;
+    p.then(function () { if (VERIFY_INFLIGHT[it.guid] === p) delete VERIFY_INFLIGHT[it.guid]; });
+    return p;
+  }
+  var VERIFY_QUEUE = [], VERIFY_ACTIVE = 0, VERIFY_QUEUED = {}, VERIFY_WAITERS = {};
+  function pumpVerifyQueue() {
+    while (VERIFY_ACTIVE < 8 && VERIFY_QUEUE.length) {
+      var job = VERIFY_QUEUE.shift();
+      VERIFY_ACTIVE++;
+      // Promise.resolve().then: a synchronous throw in verifyOne
+      // must never leak a queue slot or halt pumping (that would
+      // strand every later card in "Checking…" forever).
+      Promise.resolve()
+        .then(function () { return verifyOne(job.it); })
+        .then(function (playable) {
+          job.finish(playable);
+          (VERIFY_WAITERS[job.it.guid] || []).forEach(function (f) { try { f(playable); } catch (e) {} });
+          delete VERIFY_WAITERS[job.it.guid];
+        })
+        .catch(function () {
+          try { job.finish(true); } catch (e) {}
+          (VERIFY_WAITERS[job.it.guid] || []).forEach(function (f) { try { f(true); } catch (e) {} });
+          delete VERIFY_WAITERS[job.it.guid];
+        })
+        .finally(function () {
+          delete VERIFY_QUEUED[job.it.guid];
+          VERIFY_ACTIVE--; pumpVerifyQueue();
+        });
+    }
+  }
+  // Settle EVERY card for a guid in the live DOM (6 Dec 2026 stuck
+  // "Checking…" root cause): re-renders replace card elements while
+  // checks are in flight, so updating only the element captured when
+  // the job was queued left the visible card disabled forever even
+  // though its check had returned playable:true in <1s (MRET capture:
+  // 50 checks, all 200, 42 true / 8 false, no retries, no console
+  // errors). A watchdog also guarantees no card can sit in
+  // "Checking…" past its deadline, whatever happens to the queue.
+  function settleCards(guid, playable) {
+    document.querySelectorAll('[data-guid="' + (window.CSS && CSS.escape ? CSS.escape(guid) : String(guid).replace(/["\\]/g, "\\$&")) + '"]').forEach(function (el) {
+      if (playable === false) {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      } else if (playable === true) {
+        el.removeAttribute("data-check-since");
+        var btn = el.querySelector(".watch, .ep-watch");
+        if (btn) {
+          btn.disabled = false;
+          btn.removeAttribute("aria-disabled");
+          btn.textContent = btn.getAttribute("data-watch-label") || "▶ Play";
+        }
+      }
+    });
+    if (heroEp && heroEp.guid === guid) updateHeroButton();
+    if (showState) updatePlayLatest(showState);
+    // Badge/channel counts must match visible cards at settle,
+    // not only when a whole verify batch finishes (6 Dec 2026:
+    // "All channels 42" stayed while 5 cards hid -> 37 visible).
+    if (playable === false && typeof renderChannels === "function") renderChannels();
+    if (typeof updateUpdatedLabel === "function") updateUpdatedLabel();
+  }
+  var CHECK_DEADLINE_MS = 18000;
+  setInterval(function () {
+    if (showState) updatePlayLatest(showState);
+    var now = Date.now();
+    document.querySelectorAll("[data-guid][data-check-since]").forEach(function (el) {
+      var g = el.getAttribute("data-guid");
+      var knownState = playableState(g, EP_MAP[g] && EP_MAP[g].link); if (knownState === true || knownState === false) { settleCards(g, knownState); return; }
+      if (now - Number(el.getAttribute("data-check-since") || now) > CHECK_DEADLINE_MS) {
+        // Unknown != dead (15 Dec 2026): keep the card, enable Watch
+        // optimistically (not persisted); the click resolves fresh.
+        // Only a definitive playable:false from the server hides.
+        setPlayable(g, EP_MAP[g] && EP_MAP[g].link, true, false);
+        settleCards(g, true);
+      }
+    });
+  }, 2000);
+  function verifyEpisodes(items, onDone, priority, onProgress) {
+    // Root cause of stuck "Checking…" (6 Dec 2026): an episode
+    // already verified unplayable in Latest (PLAYABLE=false) was
+    // rendered on its show page but excluded from todo here, so
+    // nothing ever removed it. Known states now settle at once.
+    var removed = 0, done = 0;
+    var seenEl = [];
+    items = items.filter(function (it) {
+      if (!it.el) return true;
+      if (seenEl.indexOf(it.el) !== -1) return false;
+      seenEl.push(it.el);
+      return true;
+    });
+    var todo = [];
+    items.forEach(function (it) {
+      if (playableState(it.guid, it.link) === false) {
+        removed++;
+        settleCards(it.guid, false);
+      } else if (playableState(it.guid, it.link) === true) {
+        settleCards(it.guid, true);
+      } else {
+        if (it.el && !it.el.getAttribute("data-check-since")) it.el.setAttribute("data-check-since", String(Date.now()));
+        todo.push(it);
+        // Speed (8 Dec 2026): deep checks take 3-8s upstream; do not
+        // keep Watch disabled that long. After 2s enable Watch while
+        // the check finishes in background (dead ones still hide when
+        // the check returns false; a click resolves fresh anyway).
+        (function (guid) {
+          setTimeout(function () {
+            if (playableState(guid, EP_MAP[guid] && EP_MAP[guid].link) === undefined) {
+              document.querySelectorAll('[data-guid="' + (window.CSS && CSS.escape ? CSS.escape(guid) : guid) + '"] .watch, [data-guid="' + (window.CSS && CSS.escape ? CSS.escape(guid) : guid) + '"] .ep-watch').forEach(function (btn) {
+                if (btn.textContent === "Upcoming") return;
+                btn.disabled = false; btn.removeAttribute("aria-disabled");
+                btn.textContent = (btn.getAttribute("data-watch-label") || "▶ Play") + " · checking";
+                btn.setAttribute("aria-label", "Play episode, availability still checking");
+              });
+            }
+          }, 700);
+        })(it.guid);
+      }
+    });
+    if (!todo.length) { if (onDone) onDone(removed); return; }
+    var jobs = todo.map(function (it) {
+      return { it: it, finish: function (playable) {
+        if (playable === false) removed++;
+        settleCards(it.guid, playable);
+        done++;
+        if (onProgress) onProgress(playable);
+        if (done === todo.length && onDone) onDone(removed);
+      } };
+    });
+    // Show-page checks jump ahead of queued Latest checks so an
+    // opened show never starves behind the 50-card Latest grid.
+    jobs = jobs.filter(function (job) {
+      if (VERIFY_QUEUED[job.it.guid] || VERIFY_INFLIGHT[job.it.guid]) {
+        // Shared check already running: settle this card from its
+        // result instead of queueing a duplicate job behind 50 others.
+        var shared = VERIFY_INFLIGHT[job.it.guid];
+        if (shared) shared.then(function (playable) { job.finish(playable); });
+        else (VERIFY_WAITERS[job.it.guid] = VERIFY_WAITERS[job.it.guid] || []).push(job.finish);
+        return false;
+      }
+      VERIFY_QUEUED[job.it.guid] = true;
+      return true;
+    });
+    if (priority) VERIFY_QUEUE = jobs.concat(VERIFY_QUEUE);
+    else VERIFY_QUEUE = VERIFY_QUEUE.concat(jobs);
+    pumpVerifyQueue();
+  }
+  function indexEpisodes(list){
+    list.forEach(function(e){ EP_MAP[e.guid] = e; });
+  }
+  function niceName(slug){
+    var s = slug.replace(/-/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+    return s.replace(/\bTv\b/g, "TV").replace(/\bMx\b/g, "MX").replace(/\bKbc\b/g, "KBC").replace(/\bBbc\b/g, "BBC");
+  }
+  // Show identity ignoring punctuation/case: the feed writes
+  // "Dr.Aarambhi" where the catalog slug gives "Dr Aarambhi"
+  // — exact-name matching listed those shows twice (6 Dec 2026).
+  function normShowName(n){
+    return String(n || "")
+      .replace(/[øØ]/g, "o").replace(/[æÆ]/g, "ae").replace(/[œŒ]/g, "oe")
+      .replace(/[ðÐđĐ]/g, "d").replace(/[þÞ]/g, "th").replace(/[łŁ]/g, "l")
+      .replace(/[ßẞ]/g, "ss").replace(/ı/g, "i").replace(/[ŋŊ]/g, "n")
+      .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+  }
+  function matchesQuery(hay){
+    var toks = normShowName(query).split(" ").filter(Boolean);
+    if (!toks.length) return !query.trim();
+    var h = " " + normShowName(hay) + " ";
+    return toks.every(function(t){ return h.indexOf(t) !== -1; });
+  }
+  function showSlugTail(slug){ return String(slug || "").split("/").pop(); }
+  // Flatten the catalog into { slug, name, channel } rows, ONE row
+  // per show: rows merge when normalized names match or the show
+  // slug (tail) matches — the resolver returns identical episodes
+  // for "show-name-season-10" and
+  // "channel/show-name-season-10", so merging loses no
+  // episodes. A real channel always wins over "Other", and a
+  // channel-qualified slug wins over a flat one.
+  function allShows(){
+    try {
+      var _known = JSON.parse(localStorage.getItem("serialsKnownShowsV1") || "[]");
+    } catch (e) { var _known = []; }
+    var rows = [];
+    var byKey = {};
+    function addRow(row){
+      var nKey = "n:" + normShowName(row.name);
+      var sKey = "s:" + showSlugTail(row.slug);
+      var ex = byKey[nKey] || byKey[sKey];
+      if (ex) {
+        if (ex.channel === "Other" && row.channel !== "Other") {
+          ex.channel = row.channel;
+          ex.slug = row.slug;
+        } else if (ex.slug.indexOf("/") < 0 && row.slug.indexOf("/") >= 0 && row.channel !== "Other") {
+          ex.slug = row.slug;
+        }
+        byKey[nKey] = ex;
+        byKey[sKey] = ex;
+        return ex;
+      }
+      rows.push(row);
+      byKey[nKey] = row;
+      byKey[sKey] = row;
+      return row;
+    }
+    // Shows only: a channel with no catalog shows (Netflix, Star
+    // Maa, …) is NOT itself a show card (6 Dec 2026). Its shows
+    // still arrive via the flat list / live feed below, carrying
+    // the channel name, so the channel filter keeps working.
+    CATALOG.channels.forEach(function(ch){
+      ch.shows.forEach(function(s){
+        addRow({ slug: ch.slug + "/" + s, name: niceName(s), channel: ch.name });
+      });
+    });
+    CATALOG.shows.forEach(function(s){
+      addRow({ slug: s, name: niceName(s), channel: "Other" });
+    });
+    // Shows that only appear in the live RSS feed (new shows not yet
+    // in the static catalog snapshot, e.g. Dil Ki Bewafaiyaan) —
+    // give them a browse card too, with a channel-qualified slug
+    // so ?show= works for them as well. A catalog show the feed
+    // knows (flat-list rows say "Other") gets its real channel and
+    // qualified slug instead of a second card — matched by
+    // normalized name AND by episode-link slug, so punctuation
+    // variants in feed titles cannot duplicate it.
+    EPISODES.forEach(function(e){
+      var nm = String(e.show || "").trim();
+      if (!nm) return;
+      addRow({ slug: channelSlugFor(e.channel) + "/" + heroShowSlug(e), name: nm, channel: (e.channel||"").replace(/^sab tv$/i,"SAB TV") });
+    });
+    (_known || []).forEach(function(r){ if (r && r.slug && r.name) addRow(r); });
+    var seen={}, out=[];
+    rows.forEach(function(r){ var k=normShowName(r.name).replace(/ /g,""); if(k && !seen[k]){seen[k]=1; out.push(r);} });
+    try { localStorage.setItem("serialsKnownShowsV1", JSON.stringify(out.slice(0, 400))); } catch (e) {}
+    return out;
+  }
+  var showChannel = "All";
+  var SHOW_LIMIT = 60; // DOM cap like Live Streams: 215 cards at once froze scroll
+  // Poster batch cache (18 Dec 2026 banner fix): own-source posters
+  // from the resolver ?posters= batch, kept 7 days so repeat visits
+  // paint banners instantly. Fallback chain per card: latest-episode
+  // poster -> cached batch poster -> batch fetch -> Cinemeta -> placeholder.
+  var POSTER_CACHE = {};
+  try {
+    var _pc = JSON.parse(localStorage.getItem("serialsPostersV1") || "{}");
+    var _now = Date.now();
+    Object.keys(_pc).forEach(function(k){ if (_pc[k] && _pc[k].p && _now - _pc[k].t < 7*24*3600*1000) POSTER_CACHE[k] = _pc[k].p; });
+  } catch (e) {}
+  function savePosterCache(){
+    try {
+      var out = {}, now = Date.now();
+      Object.keys(POSTER_CACHE).forEach(function(k){ out[k] = { p: POSTER_CACHE[k], t: now }; });
+      localStorage.setItem("serialsPostersV1", JSON.stringify(out));
+    } catch (e) {}
+  }
+  function placeholderHtml(name){
+    var words = String(name || "Show").trim().split(/\s+/).filter(Boolean);
+    var initials = words.slice(0,2).map(function(w){ return w.charAt(0).toUpperCase(); }).join("") || "S";
+    return '<div class="noimg ph"><b>'+esc(initials)+'</b><span>'+esc(name)+'</span></div>';
+  }
+  function fillShowPosters(cards){
+    var missing = [];
+    cards.forEach(function(b){
+      if (b.querySelector("img")) return;
+      var slug = b.getAttribute("data-slug");
+      if (POSTER_CACHE[slug]) {
+        var noimg0 = b.querySelector(".noimg");
+        if (noimg0) noimg0.outerHTML = '<img src="'+esc(POSTER_CACHE[slug])+'" alt="'+esc(b.getAttribute("data-name"))+' poster" loading="lazy" decoding="async">';
+      } else missing.push(b);
+    });
+    for (var i = 0; i < missing.length; i += 40) {
+      (function(batch){
+        var slugs = batch.map(function(b){ return b.getAttribute("data-slug"); });
+        fetch(RESOLVER + "?posters=" + encodeURIComponent(slugs.join(",")))
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(d){
+            if (!d || !d.posters) return;
+            var changed = false;
+            batch.forEach(function(b){
+              var p = d.posters[b.getAttribute("data-slug")];
+              if (!p) return;
+              POSTER_CACHE[b.getAttribute("data-slug")] = p; changed = true;
+              if (!b.isConnected || b.querySelector("img")) return;
+              var noimg = b.querySelector(".noimg");
+              if (noimg) noimg.outerHTML = '<img src="'+esc(p)+'" alt="'+esc(b.getAttribute("data-name"))+' poster" loading="lazy" decoding="async" onerror="this.outerHTML=\'<div class=&quot;noimg ph&quot;><b>S</b></div>\'">';
+            });
+            if (changed) savePosterCache();
+          }).catch(function(){});
+      })(missing.slice(i, i + 40));
+    }
+  }
+  var showMetaObserver = null; // disconnected when replaced (re-render/search) or when every card was seen
+  function renderShowBrowse(){
+    if (showMetaObserver) { showMetaObserver.disconnect(); showMetaObserver = null; }
+    var rows = allShows();
+    var q = query.trim().toLowerCase();
+    // Channel chips for the show browser: only channels that
+    // actually have shows listed (catalog order first, then any
+    // feed-only channel / "Other") — a chip with zero shows
+    // behind it is a dead end (6 Dec 2026).
+    var present = {};
+    rows.forEach(function(r){ present[r.channel] = true; });
+    var chs = ["All"].concat(CATALOG.channels.map(function(c){ return c.name; }).filter(function(n){ return present[n]; }));
+    rows.forEach(function(r){ if (chs.indexOf(r.channel) === -1) chs.push(r.channel); });
+    if (chs.indexOf(showChannel) === -1) showChannel = "All";
+    var wrap = document.getElementById("showChannels");
+    var chCounts = {}; rows.forEach(function(r){ chCounts[r.channel] = (chCounts[r.channel]||0)+1; });
+    wrap.innerHTML = chs.map(function(c){
+      var n = c === "All" ? rows.length : (chCounts[c]||0);
+      return '<button class="chip'+(showChannel===c?" on":"")+'" data-sc="'+esc(c)+'" aria-pressed="'+(showChannel===c)+'">'+esc(c)+' ('+n+')</button>';
+    }).join("");
+    wrap.querySelectorAll(".chip").forEach(function(b){
+      b.addEventListener("click", function(){ showChannel = b.getAttribute("data-sc"); SHOW_LIMIT = 60; renderShowBrowse(); });
+    });
+    // Show cards, filtered by channel + search.
+    var list = rows.filter(function(r){
+      if (showChannel !== "All" && r.channel !== showChannel) return false;
+      if (!matchesQuery(r.name + " " + r.channel)) return false;
+      return true;
+    });
+    list.sort(function(a,b){ return a.name.localeCompare(b.name) || a.channel.localeCompare(b.channel); });
+    document.getElementById("showEmpty").hidden = list.length > 0;
+    // Poster per show, from the latest episode of that show (26 Nov 2026
+    // clean-up: show cards are poster cards now, like Netflix rows).
+    var posterByShow = {};
+    EPISODES.forEach(function(e){
+      var k = normShowName(e.show);
+      if (k && e.poster && !posterByShow[k]) posterByShow[k] = e.poster;
+    });
+    var shown = list.slice(0, SHOW_LIMIT);
+    var moreBtn = document.getElementById("showMore");
+    if (moreBtn) {
+      moreBtn.hidden = list.length <= SHOW_LIMIT;
+      moreBtn.textContent = "Show more shows (" + (list.length - shown.length) + " more)";
+      moreBtn.onclick = function(){ SHOW_LIMIT += 60; renderShowBrowse(); };
+    }
+    document.getElementById("showGrid").innerHTML = shown.map(function(r, _i){
+      var poster = posterByShow[normShowName(r.name)] || POSTER_CACHE[r.slug] || "";
+      var img = poster
+        ? '<img src="'+esc(poster)+'" alt="'+esc(r.name)+' poster" loading="'+(_i<10?"eager":"lazy")+'" fetchpriority="'+(_i<5?"high":"auto")+'" decoding="async" onerror="this.outerHTML=\'<div class=&quot;noimg ph&quot;><b>S</b></div>\'">'
+        : placeholderHtml(r.name);
+      return '<button class="showcard" type="button" data-slug="'+esc(r.slug)+'" data-name="'+esc(r.name)+'" data-ch="'+esc(r.channel)+'">' + img +
+        '<div class="sbody"><div class="sname">'+esc(r.name)+'</div>' +
+        '<div class="sch">'+esc(r.channel)+'</div></div></button>';
+    }).join("");
+    document.getElementById("showGrid").querySelectorAll(".showcard").forEach(function(b){
+      b.addEventListener("click", function(){
+        openShow(b.getAttribute("data-slug"), b.getAttribute("data-name"), b.getAttribute("data-ch"));
+      });
+    });
+    fillShowPosters(Array.prototype.slice.call(document.getElementById("showGrid").querySelectorAll(".showcard")));
+    // IMDb ★ + poster on show cards (26 Nov 2026): every card gets
+    // its lookup when it scrolls into view — no upfront flood and
+    // no cap, so all 227 shows can show a rating where Cinemeta
+    // has one. The cache makes re-renders free. Cards that had no
+    // episode poster get their Cinemeta poster here.
+    function lookupShowCard(b){
+      showMeta(b.getAttribute("data-name")).then(function(m){
+        if (!m || !b.isConnected) return;
+        if (m.rating && !b.querySelector(".srating")) {
+          var d = document.createElement("div");
+          d.className = "srating";
+          d.textContent = "★ " + m.rating;
+          var sb = b.querySelector(".sbody");
+          if (sb) sb.appendChild(d); else b.appendChild(d);
+        }
+        if (m.poster) {
+          var noimg = b.querySelector(".noimg");
+          if (noimg) {
+            var img = document.createElement("img");
+            img.src = m.poster;
+            img.alt = b.getAttribute("data-name") + " poster";
+            img.loading = "lazy";
+            img.onerror = function(){ if (img.isConnected) img.outerHTML = placeholderHtml(b.getAttribute("data-name")); };
+            noimg.replaceWith(img);
+          }
+        }
+      });
+    }
+    var scards = document.getElementById("showGrid").querySelectorAll(".showcard");
+    if (("IntersectionObserver" in window) && scards.length) {
+      var remaining = scards.length;
+      var obs = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (!en.isIntersecting || en.target._metaSeen) return;
+          en.target._metaSeen = true;
+          obs.unobserve(en.target);
+          lookupShowCard(en.target);
+          if (--remaining <= 0) {
+            obs.disconnect();
+            if (showMetaObserver === obs) showMetaObserver = null;
+          }
+        });
+      }, { rootMargin: "200px" });
+      showMetaObserver = obs;
+      scards.forEach(function(b){ obs.observe(b); });
+    } else if (!("IntersectionObserver" in window)) {
+      // Very old browser: look up the first 40 only.
+      var scap = 0;
+      scards.forEach(function(b){
+        if (scap >= 40) return;
+        scap++;
+        lookupShowCard(b);
+      });
+    }
+  }
+
+  // Resolve failure in the player = verified unplayable: hide every
+  // card for it and re-point Play-latest (6 Dec 2026 — check had
+  // said playable, resolve 502'd, card stayed enabled).
+  function markUnplayable(guid) {
+    // 15 Dec 2026: a failed stream preflight/resolve is transient
+    // (IP-bound host, slow upstream), not proof the episode is dead.
+    // Keep the card so Watch can retry; only definitive check=false hides.
+    void guid;
+    // Keep in EPISODES/EP_MAP like settleFalse: channel/count
+    // info must survive hiding (6 Dec 2026).
+    if (typeof renderChannels === "function") renderChannels();
+    if (heroEp && heroEp.guid === guid) renderHero();
+    if (showState) updatePlayLatest(showState);
+  }
+  // Play-latest points at the newest VERIFIED playable episode, and
+  // only once every newer row has settled (enabled target must be
+  // the true latest playable, never an unverified guess). Called
+  // incrementally as each check settles, not only at the end.
+  // Header honesty (6 Dec 2026): counts must match SETTLED
+  // playable cards, never loaded/posted rows. BB Telugu showed
+  // "9 episodes • Latest 4 December" with 0 playable cards.
+  // While any row is still checking (or another page is loading)
+  // the header says so instead of a final-looking count.
+  function updateShowCount(st) {
+    if (!st || showState !== st) return;
+    var rows = document.getElementById("showGrid2").querySelectorAll(".ep-row[data-guid]");
+    var playable = 0, checking = 0, latestPlayableDate = "";
+    for (var i = 0; i < rows.length; i++) {
+      var g = rows[i].getAttribute("data-guid");
+      var state = playableState(g, EP_MAP[g] && EP_MAP[g].link);
+      if (state === true) { playable++; if (!latestPlayableDate && EP_MAP[g]) latestPlayableDate = EP_MAP[g].date || ""; }
+      else if (state === undefined) checking++;
+    }
+    var el = document.getElementById("showCount");
+    if (checking > 0 || st.loading) {
+      el.textContent = "Checking episodes…" + (playable ? " • " + playable + " playable so far" : "");
+    } else if (playable > 0) {
+      el.textContent = playable + " playable episode" + (playable === 1 ? "" : "s") + (latestPlayableDate ? " • Latest " + latestPlayableDate : "");
+    } else {
+      el.textContent = "No playable episodes yet" + (st.latestPostedDate ? " — latest posted " + st.latestPostedDate : ".");
+    }
+  }
+  function updatePlayLatest(st) {
+    if (!st || showState !== st) return;
+    updateShowCount(st);
+    var grid = document.getElementById("showGrid2");
+    var rows = grid.querySelectorAll(".ep-row[data-guid]");
+    var pl = document.getElementById("showPlayLatest");
+    for (var ri = 0; ri < rows.length; ri++) {
+      var g = rows[ri].getAttribute("data-guid");
+      if (playableState(g, EP_MAP[g] && EP_MAP[g].link) === true) {
+        st.latestGuid = g;
+        pl.disabled = false;
+        pl.textContent = "▶ Play latest episode";
+        return;
+      }
+      if (playableState(g, EP_MAP[g] && EP_MAP[g].link) === undefined) {
+        pl.disabled = true;
+        pl.textContent = "▶ Checking…";
+        return;
+      }
+    }
+    st.latestGuid = null;
+    pl.disabled = true;
+    // Every row settled (none playable, none undefined): terminal
+    // state, never an eternal "Checking…".
+    pl.textContent = "▶ Not available yet";
+  }
+
+  var showState = null; // { slug, name, channel, page, hasMore, latestGuid, loaded }
+  var showReturnFocus = null, showScrollY = 0;
+  function captureShowReturn(){
+    if (document.getElementById("showView").classList.contains("open")) return;
+    showScrollY = window.scrollY;
+    var a = document.activeElement;
+    showReturnFocus = (a && a !== document.body && !document.getElementById("showView").contains(a)) ? a : null;
+  }
+  function scrollSheetToPlayer(){
+    var sheet = document.getElementById("showSheet"), pw = document.getElementById("playerWrap");
+    if (sheet && pw) sheet.scrollTo({ top: Math.max(0, pw.offsetTop - 12), behavior: "smooth" });
+  }
+  function openShow(slug, name, channel){
+    captureShowReturn();
+    showState = { slug: slug, name: name, channel: channel, page: 1, hasMore: false, latestGuid: null, loaded: 0 };
+    document.getElementById("showViewTitle").textContent = name;
+    document.getElementById("showMeta").innerHTML = "";
+    var desc = document.getElementById("showDesc");
+    desc.textContent = ""; desc.hidden = true;
+    document.getElementById("showCount").textContent = "Checking episodes…";
+    var playBtn = document.getElementById("showPlayLatest");
+    playBtn.disabled = true;
+    playBtn.textContent = "▶ Checking…";
+    playBtn.onclick = function(){ if (showState && showState.latestGuid) playEpisode(showState.latestGuid, 1); };
+    // Poster: the latest episode poster we already have; the
+    // Cinemeta poster fills in below if we have none yet.
+    var posterEl = document.getElementById("showPoster");
+    var local = null;
+    for (var i = 0; i < EPISODES.length; i++) { if (normShowName(EPISODES[i].show) === normShowName(name)) { local = EPISODES[i]; break; } }
+    if (local && local.poster) { posterEl.src = local.poster; posterEl.style.display = ""; }
+    else { posterEl.removeAttribute("src"); posterEl.style.display = "none"; }
+    document.getElementById("showGrid2").innerHTML = '<div class="ep-row skel" aria-hidden="true"></div><div class="ep-row skel" aria-hidden="true"></div><div class="ep-row skel" aria-hidden="true"></div>';
+    document.getElementById("showStatus").textContent = "Loading episodes…";
+    var lmReset = document.getElementById("loadMore");
+    lmReset.classList.remove("show"); lmReset.disabled = false; lmReset.textContent = "Load more episodes";
+    document.body.classList.add("nfx-lock");
+    document.getElementById("showView").classList.add("open");
+    document.getElementById("showSheet").scrollTop = 0;
+    try { document.getElementById("showView").focus({ preventScroll: true }); } catch (e) {}
+    // Header details (★ rating, year, genres, description) from
+    // the same Cinemeta lookup the cards use (26 Nov 2026).
+    showMeta(name).then(function(m){
+      if (!showState || showState.name !== name) return;
+      var bits = [];
+      if (m && m.rating) bits.push('<span class="rating">★ ' + esc(m.rating) + '</span>');
+      bits.push(esc(channel));
+      if (m && m.year) bits.push(esc(String(m.year).slice(0, 4)));
+      if (m && m.genres && m.genres.length) bits.push(esc(m.genres.slice(0, 3).join(", ")));
+      document.getElementById("showMeta").innerHTML = bits.join(" • ");
+      if (m && m.description) { desc.textContent = m.description; desc.hidden = false; }
+      if (m && m.poster && posterEl.style.display === "none") { posterEl.src = m.poster; posterEl.style.display = ""; }
+    });
+    loadShowPage();
+  }
+  function loadShowPage(){
+    if (!showState || showState.loading) return; // in-flight guard: a double-tap must not skip a page
+    var st = showState;
+    var requestedPage = st.page;
+    st.loading = true;
+    var lmBtn = document.getElementById("loadMore");
+    lmBtn.disabled = true; lmBtn.textContent = "Loading…";
+    fetch(RESOLVER + "?show=" + encodeURIComponent(st.slug) + "&page=" + requestedPage)
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(res){
+        // BUGFIX 2026-12-11: bare slugs (no channel/) 502 on the API;
+        // retry once channel-qualified from the catalog when possible.
+        if ((res.ok && res.d && res.d.episodes) || st.slug.indexOf("/") > -1 || st.__bareRetried) return res;
+        var tail = st.slug.split("/").pop();
+        var match = null;
+        try { allShows().forEach(function(r){ if (r.slug && r.slug.split("/").pop() === tail && r.slug.indexOf("/") > -1) match = r; }); } catch (e) {}
+        if (!match) return res;
+        st.__bareRetried = true; st.slug = match.slug;
+        return fetch(RESOLVER + "?show=" + encodeURIComponent(st.slug) + "&page=" + requestedPage)
+          .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); });
+      })
+      .then(function(res){
+        if (showState !== st) return; // a newer show replaced this one while loading
+        if (!res.ok || !res.d.episodes) throw new Error((res.d && res.d.error) || "no episodes found");
+        var eps = res.d.episodes;
+        if (st.page === 1) {
+          // Consistency: merge Latest-feed episodes for this show
+          // (category API can lag/repost with a different guid).
+          // Dedupe by canonical show+date key, newest first — a
+          // playable Latest episode must appear here too.
+          var slugTail = st.slug.split("/").pop();
+          var normName = function (n) { return String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+          var seenKeys = {};
+          eps.forEach(function (e) { seenKeys[epKeyFromLink(e.url, e.guid)] = true; });
+          EPISODES.forEach(function (e) {
+            if (heroShowSlug(e) !== slugTail && normName(e.show) !== normName(st.name)) return;
+            var k = epKeyFromLink(e.link, e.guid);
+            if (seenKeys[k]) return;
+            seenKeys[k] = true;
+            eps.push({ url: e.link, guid: e.guid, episode: e.episode, poster: e.poster, date: e.date, title: e.show });
+          });
+          eps.sort(function (a, b) { return (Date.parse(b.date || "") || 0) - (Date.parse(a.date || "") || 0); });
+        }
+        eps.forEach(function(e){
+          if (e.episode == null) {
+            var m2 = String(e.title || "").match(/\b(?:episode|ep)\.?\s*(\d{1,5})\b/i);
+            if (m2) e.episode = Number(m2[1]);
+          }
+          if (!e.poster && st.poster) e.poster = st.poster;
+        });
+        indexEpisodes(eps.map(function(e){
+          return { guid: e.guid, show: st.name, channel: st.channel, date: e.date, episode: e.episode, link: e.url, poster: e.poster };
+        }));
+        var grid = document.getElementById("showGrid2");
+        if (st.page === 1) grid.innerHTML = "";
+        document.getElementById("showStatus").textContent = "";
+        if (st.page === 1 && eps.length) {
+          st.latestGuid = eps[0].guid;
+          eps.slice(0, 5).forEach(function (e, i) {
+            setTimeout(function () { prefetchEpisode(e.guid, 1); }, i * 400);
+          }); // warm first episodes before tap
+          // Play-latest stays disabled until verification resolves
+          // a playable episode (see verifyEpisodes callback below).
+          var pl0 = document.getElementById("showPlayLatest");
+          pl0.disabled = true;
+          pl0.textContent = playableState(st.latestGuid, EP_MAP[st.latestGuid] && EP_MAP[st.latestGuid].link) === true ? "▶ Play latest episode" : "▶ Checking…";
+          if (playableState(st.latestGuid, EP_MAP[st.latestGuid] && EP_MAP[st.latestGuid].link) === true) pl0.disabled = false;
+        }
+        // Dedupe every page against rows already shown + within page.
+        var existing = {};
+        document.querySelectorAll("#showGrid2 .ep-row[data-guid]").forEach(function(el){ existing[el.getAttribute("data-guid")] = true; });
+        var seenPage = {};
+        eps = eps.filter(function(e){
+          if (!e || !e.guid || existing[e.guid] || seenPage[e.guid]) return false;
+          seenPage[e.guid] = true; return true;
+        });
+        eps.sort(function(a,b){ return (Date.parse(b.date || "") || 0) - (Date.parse(a.date || "") || 0); });
+        st.hasMore = !!res.d.hasMore;
+        st.loaded += eps.length;
+        if (st.page === 1 && eps.length) st.latestPostedDate = eps[0].date;
+        updateShowCount(st);
+        grid.insertAdjacentHTML("beforeend", eps.filter(function(e){ return playableState(e.guid, e.url) !== false; }).map(function(e){
+          var img = e.poster
+            ? '<img src="'+esc(e.poster)+'" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'<div class=&quot;noimg&quot;>\'+(this.alt.charAt(0)||\'S\')+\'</div>\'">'
+            : '<div class="noimg">▶</div>';
+          var title = e.episode ? "Episode " + esc(e.episode) : "Full episode";
+          var fut2 = isFutureEp(e);
+          return '<article class="ep-row" data-guid="'+esc(e.guid)+'">' + img +
+            '<div class="ep-info"><div class="ep-title">'+esc(title)+'</div>' +
+            '<div class="ep-date">'+esc(e.date)+'</div></div>' +
+            (fut2
+              ? '<button class="ep-watch" type="button" disabled aria-disabled="true">Upcoming</button>'
+              : playableState(e.guid, e.url) === true
+              ? '<button class="ep-watch" type="button" data-watch-label="▶ Play">▶ Play</button>'
+              : '<button class="ep-watch" type="button" data-watch-label="▶ Play" disabled aria-disabled="true">Checking availability…</button>') +
+            '</article>';
+        }).join(""));
+        // Verify these episodes can actually play; hide the ones
+        // that definitively can't (see verifyEpisodes). If the
+        // latest episode is hidden, point "Play latest" at the
+        // first one that remains.
+        var rows = Array.prototype.slice.call(grid.querySelectorAll(".ep-row[data-guid]"));
+        var items = rows.map(function (el) {
+          var g = el.getAttribute("data-guid");
+          var ep = EP_MAP[g];
+          return ep ? { guid: g, link: ep.link, el: el } : null;
+        }).filter(Boolean);
+        verifyEpisodes(items, function (removed) {
+          if (showState !== st) return;
+          var remaining = grid.querySelectorAll(".ep-row[data-guid]");
+          if (!remaining.length && st.hasMore && (st.autoPages || 0) < 6) {
+            // Page 1 all unplayable but older pages may play:
+            // keep loading instead of a dead-end show page.
+            st.autoPages = (st.autoPages || 0) + 1;
+            st.page += 1;
+            var plAuto = document.getElementById("showPlayLatest");
+            plAuto.disabled = true; plAuto.textContent = "▶ Checking…";
+            loadShowPage();
+            return;
+          }
+          updatePlayLatest(st); // also refreshes the header count
+          updateShowCount(st);
+        }, true, function () { updatePlayLatest(st); });
+        document.getElementById("loadMore").classList.toggle("show", st.hasMore);
+        if (!eps.length && st.page === 1) {
+          document.getElementById("showStatus").textContent = "No episodes found for this show.";
+        }
+      })
+      .catch(function(err){
+        if (showState !== st) return;
+        if (requestedPage > 1 && st.page === requestedPage) st.page = requestedPage - 1; // retry must re-ask for the failed page, not skip it
+        document.getElementById("showCount").textContent = "";
+        var plErr = document.getElementById("showPlayLatest");
+        plErr.disabled = true; plErr.textContent = "▶ Not available yet";
+        var ss = document.getElementById("showStatus");
+        ss.textContent = "Could not load episodes (" + err.message + "). ";
+        var rb2 = document.createElement("button");
+        rb2.type = "button"; rb2.textContent = "↻ Retry";
+        rb2.addEventListener("click", function(){ ss.textContent = "Loading episodes…"; loadShowPage(); });
+        ss.appendChild(rb2);
+      })
+      .finally(function(){
+        st.loading = false;
+        if (showState === st) updateShowCount(st);
+        if (showState === st) {
+          lmBtn.disabled = false; lmBtn.textContent = "Load more episodes";
+          lmBtn.classList.toggle("show", !!st.hasMore);
+        }
+      });
+  }
+  document.getElementById("showGrid2").addEventListener("click", function(ev){
+    var btn = ev.target.closest(".ep-watch");
+    if (!btn || btn.disabled) return;
+    var row = ev.target.closest(".ep-row[data-guid]");
+    if (row) playEpisode(row.getAttribute("data-guid"), 1);
+  });
+  document.getElementById("loadMore").addEventListener("click", function(){
+    if (!showState || !showState.hasMore || showState.loading) return; // guard BEFORE page advances
+    showState.page += 1;
+    loadShowPage();
+  });
+  function closeShow(){
+    /* Mini persistence (19 Dec): floating mini moves to the
+       body host and keeps playing; dialog UI only closes. */
+    if (!(window.__atvMiniPersistOnClose && window.__atvMiniPersistOnClose())) closePlayer();
+    var lmBack = document.getElementById("loadMore");
+    lmBack.classList.remove("show"); lmBack.disabled = false; lmBack.textContent = "Load more episodes";
+    document.getElementById("showView").classList.remove("open");
+    document.body.classList.remove("show-open");
+    document.body.classList.remove("nfx-lock");
+    showState = null;
+    window.scrollTo({ top: showScrollY, behavior: "instant" });
+    if (showReturnFocus && showReturnFocus.isConnected) {
+      try { showReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    showReturnFocus = null;
+  }
+  document.getElementById("showBack").addEventListener("click", closeShow);
+  document.getElementById("showClose").addEventListener("click", closeShow);
+
+  // ---- in-site player ----
+  // The video host (Yandex Disk) 403s on ANY Referer and only serves the
+  // file when no Referer is sent, so the <video> carries
+  // referrerpolicy="no-referrer" (see api/entertainment.js). Subtitles are
+  // proxied through the resolver because the subtitle host sends no CORS
+  // header. Stream URLs are signed and expire (~1h), so resolve fresh at
+  // every tap and never store them.
+  var currentEp = null;
+  var playGen = 0; // generation token: bumped on every play/close, so a late resolve cannot hijack a newer selection or autoplay into a closed player
+  var currentPart = 1;
+  var currentParts = [1];
+  // Server buttons like Movies (18 Dec 2026): first play auto-plays
+  // the race winner as Server 1; other resolved sources appear as
+  // Server 2..N. No provider names, quality only.
+  var currentServers = [];
+  var activeServer = null; // code, or null = race winner (Server 1)
+  var deadServers = {};
+  var playPos = 0;
+  var serverStarted = false;
+  window.addEventListener("message", function(e){
+    if (!e.data || typeof e.data !== "object") return;
+    var fr = document.getElementById("playerFrame");
+    if (e.source !== fr.contentWindow) return;
+    if (e.data.type === "serials:time" || e.data.type === "serials:playing") {
+      if (e.data.t > 0) { playPos = e.data.t; serverStarted = true; }
+    } else if (e.data.type === "serials:ended" && currentEp) {
+      var idxE = currentParts.indexOf(currentPart);
+      if (idxE >= 0 && idxE + 1 < currentParts.length) playEpisode(currentEp.guid, currentParts[idxE + 1]);
+    } else if (e.data.type === "serials:unavailable" && currentEp) {
+      // Dead server (18 Dec late): player pages only post this when
+      // THIS server never started, so never gate on serverStarted —
+      // a late timeupdate from the previous server set it and Mann
+      // Sundar Server 2 stuck on unavailable. Remove button,
+      // auto-advance to next working; if none left but a server
+      // worked before, go back to it instead of stuck slate.
+      advanceFromDead(activeServer || (currentServers[0] && currentServers[0].code));
+    }
+  });
+  function renderServers(){
+    var wrap = document.getElementById("serverBtns");
+    var list = currentServers.filter(function(x){ return !deadServers[x.code]; });
+    if (!list.length) {
+      wrap.innerHTML = '<button type="button" class="partBtn on" aria-pressed="true">Server 1</button>';
+      return;
+    }
+    wrap.innerHTML = list.map(function(x, i){
+      var on = activeServer ? x.code === activeServer : i === 0;
+      return '<button type="button" class="partBtn'+(on?" on":"")+'" data-server="'+x.code+'" aria-pressed="'+on+'">Server '+(i+1)+(x.quality ? " · "+x.quality : "")+'</button>';
+    }).join("");
+    wrap.querySelectorAll("[data-server]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var code = b.getAttribute("data-server");
+        var isActive = activeServer ? code === activeServer
+          : currentServers.filter(function(x){return !deadServers[x.code];})[0] &&
+            code === currentServers.filter(function(x){return !deadServers[x.code];})[0].code;
+        if (isActive || !currentEp) return;
+        playEpisode(currentEp.guid, currentPart, code, playPos);
+      });
+    });
+  }
+  function advanceFromDead(deadCode){
+    if (!currentEp) return;
+    if (deadCode) deadServers[deadCode] = true;
+    var next = currentServers.filter(function(x){ return !deadServers[x.code] && x.code !== deadCode; })[0];
+    if (!next && currentServers.length && deadCode !== currentServers[0].code) {
+      // Back to Server 1 (it worked before the dead tap).
+      delete deadServers[currentServers[0].code];
+      next = currentServers[0];
+    }
+    renderServers();
+    if (next) { setStatus("That server did not start — switching…", false);
+      playEpisode(currentEp.guid, currentPart, next.code, playPos); }
+  }
+  var serverWatchdog = null;
+  function armServerWatchdog(gen, code){
+    if (serverWatchdog) clearTimeout(serverWatchdog);
+    serverWatchdog = setTimeout(function(){
+      if (gen !== playGen || !currentEp || serverStarted) return;
+      var cur = currentServers.filter(function(x){ return x.code === (code || activeServer); })[0];
+      if (cur && cur.embed) return; // embeds never post playing
+      if (currentServers.length > 1) advanceFromDead(code || activeServer || (currentServers[0] && currentServers[0].code));
+    }, 30000);
+  }
+  function loadServers(ep, part, gen){
+    fetch(RESOLVER + "?servers=1&url=" + encodeURIComponent(ep.link) + "&part=" + part)
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || gen !== playGen || !d.servers || !d.servers.length) return;
+        if (!currentServers.length) currentServers = d.servers;
+        else d.servers.forEach(function(x){
+          if (!currentServers.some(function(y){ return y.code === x.code; })) currentServers.push(x);
+        });
+        var unionParts = (d.parts && d.parts.length) ? d.parts
+          : d.servers.reduce(function(acc,x){ (x.parts||[]).forEach(function(pp){ if(acc.indexOf(pp)<0)acc.push(pp); }); return acc; },[]);
+        if (unionParts.length > currentParts.length) { currentParts = unionParts.slice().sort(function(a,b){return a-b;}); }
+        renderParts(currentParts, currentPart);
+        renderServers();
+      }).catch(function(){});
+  }
+  var errTimer = null;
+
+  // Auto-play the next part when one ends, so an episode plays straight
+  // through like a single video (Part 1 -> 2 -> 3).
+  document.getElementById("player").addEventListener("ended", function(){
+    var idx = currentParts.indexOf(currentPart);
+    if (currentEp && idx >= 0 && idx + 1 < currentParts.length) {
+      playEpisode(currentEp.guid, currentParts[idx + 1]);
+    }
+  });
+
+  // The video briefly flashes the browser's own "Unable to play media"
+  // while the proxy stream is still loading, then recovers and plays.
+  // Only treat it as a real failure if nothing is playing a few seconds
+  // after the error, and clear the message as soon as playback starts.
+  document.getElementById("player").addEventListener("error", function(){
+    if (errTimer) clearTimeout(errTimer);
+    var genAtError = playGen;
+    errTimer = setTimeout(function(){
+      if (genAtError !== playGen) return;
+      var v = document.getElementById("player");
+      if (v.paused && !v.ended && v.readyState < 2) {
+        if (!v._retried) { v._retried = true; var src = v.src; v.src = src; v.load(); v.play().catch(function(){}); return; }
+        setStatus("Could not play this part. Try tapping it again.", true);
+      }
+    }, 8000);
+  });
+  document.getElementById("player").addEventListener("playing", function(){
+    if (errTimer) { clearTimeout(errTimer); errTimer = null; }
+    var s = document.getElementById("playerStatus");
+    if (s.className === "err") setStatus(document.getElementById("playerTitle").textContent, false);
+  });
+
+  function setStatus(msg, isErr){
+    var s = document.getElementById("playerStatus");
+    s.textContent = msg;
+    s.className = isErr ? "err" : "";
+    s.id = "playerStatus";
+  }
+
+  function focusShowCloseSoon(){
+    var grab = function(){
+      var sv = document.getElementById("showView"), pw = document.getElementById("playerWrap");
+      if (!sv.classList.contains("open") || pw.classList.contains("open")) return;
+      var sheet = document.getElementById("showSheet");
+      if (sheet && sheet.contains(document.activeElement)) return;
+      var sc = document.getElementById("showClose");
+      try { (sc || sv).focus({ preventScroll: true }); } catch (e) {}
+    };
+    grab();
+    requestAnimationFrame(grab);
+    setTimeout(grab, 60);
+    setTimeout(grab, 300);
+  }
+  function closePlayer(backToList){
+    playGen++; // invalidate any in-flight resolve / pending autoplay
+    if (errTimer) { clearTimeout(errTimer); errTimer = null; }
+    if (serverWatchdog) { clearTimeout(serverWatchdog); serverWatchdog = null; }
+    var v = document.getElementById("player");
+    v.pause();
+    v.removeAttribute("src");
+    v.load(); v.hidden = true; v.hidden = true; v.style.display = "none";
+    var fr2 = document.getElementById("playerFrame");
+    try { fr2.contentWindow.location.replace("about:blank"); } catch (e) { fr2.removeAttribute("src"); }
+    fr2.style.display = "none";
+    document.getElementById("playerWrap").classList.remove("open");
+    currentEp = null; currentServers = []; activeServer = null; deadServers = {}; playPos = 0; serverStarted = false;
+    document.getElementById("serverBtns").innerHTML = "";
+    if (backToList && document.getElementById("showView").classList.contains("open")) {
+      /* Focus an always-enabled control in this document so the
+         next Escape closes the dialog. The playerFrame
+         about:blank navigation above completes async and Chrome
+         then moves focus back to that (hidden) frame / shell
+         body, so a single synchronous focus() was lost live:
+         first Esc -> list, second Esc did nothing until a click
+         inside the dialog. Blur the frame and re-assert focus
+         on showClose over the next ~300ms (and on frame load,
+         below) while the dialog is open and player closed. */
+      try { fr2.blur(); } catch (e) {}
+      focusShowCloseSoon();
+    }
+    if (window.__serialsRefreshPending) { window.__serialsRefreshPending = false; refreshLatest(); }
+  }
+
+  document.getElementById("playerClose").addEventListener("click", function(){ closePlayer(true); });
+
+  function renderParts(parts, active){
+    var wrap = document.getElementById("partBtns");
+    if (!parts || parts.length < 2) { wrap.innerHTML = ""; return; }
+    wrap.innerHTML = (parts || []).map(function(p){
+      p = Number(p); if (!isFinite(p)) return "";
+      return '<button type="button" class="partBtn'+(p===active?" on":"")+'" data-part="'+p+'" aria-pressed="'+(p===active)+'">Part '+p+'</button>';
+    }).join("");
+    wrap.querySelectorAll(".partBtn").forEach(function(b){
+      b.addEventListener("click", function(){
+        var p = Number(b.getAttribute("data-part"));
+        if (p === currentPart && currentEp) return; // active part: keep position
+        playEpisode(currentEp ? currentEp.guid : null, p);
+      });
+    });
+  }
+
+  // Prefetch (8 Dec 2026 speed): resolve + warm manifest before tap
+  // so Watch starts picture fast. Triggered on show open (latest),
+  // hover and touchstart on Watch buttons.
+  var PREFETCH = {};
+  function prefetchEpisode(guid, part) {
+    part = part || 1;
+    var key = guid + "|" + part;
+    if (PREFETCH[key]) return PREFETCH[key];
+    var ep = EP_MAP[guid]; if (!ep) return Promise.resolve(null);
+    PREFETCH[key] = fetch(RESOLVER + "?url=" + encodeURIComponent(ep.link) + "&part=" + part + "")
+      .then(function (r) { return r.json().catch(function(){ return null; }).then(function(d){
+        if (r.ok) return d;
+        // Transient (429/deadline/inconclusive) is NOT unavailable:
+        // only the server's definitive all-sources-absent verdict is.
+        return { __error: true, definitive: !!(d && d.definitive) };
+      }); })
+      .then(function (d) {
+        if (d && d.video && /megaplays|\.m3u8/.test(d.video)) {
+          // Warm the slow manifest proxy (2-4s) ahead of the tap.
+          fetch(d.video).then(function (r) { return r.text(); }).catch(function () {});
+        }
+        return d;
+      }).then(function(d){ if (!d || d.__error) delete PREFETCH[key]; return d; })
+      .catch(function () { delete PREFETCH[key]; return { __error: true, definitive: false }; });
+    return PREFETCH[key];
+  }
+  document.addEventListener("mouseover", function (e) {
+    var b = e.target.closest && e.target.closest("[data-guid] .watch, [data-guid] .ep-watch");
+    if (b) { var c = b.closest("[data-guid]"); if (c) prefetchEpisode(c.getAttribute("data-guid"), 1); }
+  });
+  document.addEventListener("touchstart", function (e) {
+    var b = e.target.closest && e.target.closest("[data-guid] .watch, [data-guid] .ep-watch");
+    if (b) { var c = b.closest("[data-guid]"); if (c) prefetchEpisode(c.getAttribute("data-guid"), 1); }
+  }, { passive: true });
+  function playEpisode(guid, part, serverCode, startAt){
+    if (!guid) return;
+    // Episode Play from catalogue/hero/deeplink opens the show panel
+    // first (catalogue state preserved behind it); inside the panel
+    // the player is already in the sheet.
+    var ep0 = EP_MAP[guid] || null;
+    var sv0 = document.getElementById("showView");
+    if (ep0 && !(sv0.classList.contains("open") && showState && normShowName(showState.name) === normShowName(ep0.show))) {
+      openShowForEpisode(guid);
+    } else if (!ep0 && !sv0.classList.contains("open")) {
+      captureShowReturn();
+      document.getElementById("showViewTitle").textContent = "Episode unavailable";
+      document.getElementById("showMeta").innerHTML = "";
+      var d0 = document.getElementById("showDesc"); d0.textContent = ""; d0.hidden = true;
+      document.getElementById("showGrid2").innerHTML = "";
+      document.getElementById("showStatus").textContent = "";
+      document.getElementById("showCount").textContent = "";
+      var pl0 = document.getElementById("showPlayLatest"); pl0.disabled = true; pl0.textContent = "▶ Not available yet";
+      document.body.classList.add("nfx-lock");
+      sv0.classList.add("open");
+      document.getElementById("showSheet").scrollTop = 0;
+    }
+    // Defence in depth: never resolve an episode that has not
+    // verified playable (buttons are disabled until then too).
+    // Part autoplay reuses the same verified guid.
+    var ep = EP_MAP[guid] || null;
+    if (ep && playableState(guid, ep.link) === false) {
+      playGen++;
+      currentEp = ep;
+      document.getElementById("partBtns").innerHTML = "";
+      document.getElementById("serverBtns").innerHTML = "";
+      document.getElementById("retryBtns").innerHTML = "";
+      var frD = document.getElementById("playerFrame");
+      try { frD.contentWindow.location.replace("about:blank"); } catch (e) { frD.removeAttribute("src"); }
+      frD.style.display = "none";
+      document.getElementById("player").hidden = true; document.getElementById("player").style.display = "none";
+      document.getElementById("playerTitle").textContent = ep.show + " — " + ep.date;
+      var dw = document.getElementById("playerWrap");
+      dw.classList.add("open");
+      setStatus("Video unavailable — this episode is not on any source right now. Try another episode.", true);
+      var rpb = document.getElementById("retryBtns"); rpb.innerHTML = "";
+      var rrb = document.createElement("button"); rrb.className = "partBtn retryBtn"; rrb.textContent = "↻ Retry";
+      rrb.onclick = function(){ delete PLAYABLE[guid]; delete PLAYABLE[epKeyFromLink(ep.link,guid)]; delete PREFETCH[guid+"|"+(part||1)]; playEpisode(guid, part||1); };
+      rpb.appendChild(rrb);
+      scrollSheetToPlayer();
+      settleCards(guid, false);
+      return;
+    }
+    if (!ep) {
+      playGen++; // invalidate any in-flight resolve
+      currentEp = null; currentParts = [1];
+      document.getElementById("partBtns").innerHTML = "";
+      document.getElementById("serverBtns").innerHTML = "";
+      document.getElementById("retryBtns").innerHTML = "";
+      var frU = document.getElementById("playerFrame");
+      try { frU.contentWindow.location.replace("about:blank"); } catch (e) { frU.removeAttribute("src"); }
+      frU.style.display = "none";
+      document.getElementById("playerTitle").textContent = "Episode unavailable";
+      var uw = document.getElementById("playerWrap");
+      uw.classList.add("open");
+      setStatus("This episode is not posted on any source yet. Try another episode.", true);
+      var upb = document.getElementById("retryBtns"); upb.innerHTML = "";
+      var urb = document.createElement("button"); urb.className = "partBtn retryBtn"; urb.textContent = "↻ Retry";
+      urb.onclick = function(){ delete PREFETCH[guid+"|"+(part||1)]; playEpisode(guid, part||1); };
+      upb.appendChild(urb);
+      scrollSheetToPlayer();
+      return;
+    }
+    var sameEp = currentEp && currentEp.guid === guid;
+    currentEp = ep;
+    var gen = ++playGen;
+    if (!serverCode) { currentServers = []; deadServers = {}; playPos = 0; }
+    activeServer = serverCode || null;
+    serverStarted = false;
+    if (startAt) playPos = startAt;
+    currentPart = part || 1;
+    if (!sameEp) currentParts = [1];
+    document.getElementById("retryBtns").innerHTML = "";
+    var wrap = document.getElementById("playerWrap");
+    var v = document.getElementById("player");
+    document.getElementById("playerTitle").textContent = ep.show + (ep.episode ? " · Episode " + ep.episode : "") + " — " + ep.date;
+    wrap.classList.add("open");
+    scrollSheetToPlayer();
+    // Do NOT clear the src / call load() here (27 Nov 2026):
+    // load() with no src makes Chrome show its own "Unable to
+    // play media" overlay for the ~10 s the resolver takes, on
+    // every play. Just pause and keep the old frame until the
+    // new stream is ready.
+    v.pause();
+    renderParts(currentParts, currentPart);
+    renderServers();
+    setStatus("Loading Server " + (serverCode ? "" : "1") + "…", false);
+    // Native iframe stream immediately (15 Dec): resolve-first path failed in Chrome for IP-bound sources.
+    v.pause(); v.removeAttribute("src"); v.hidden = true; v.style.display = "none";
+    var fr0 = document.getElementById("playerFrame"); fr0.style.display="none"; fr0.removeAttribute("src");
+    var streamUrl = RESOLVER + "?stream=" + encodeURIComponent(ep.link) + "&part=" + currentPart
+      + (serverCode ? "&server=" + serverCode : "")
+      + (playPos > 1 ? "&t=" + Math.floor(playPos) : "");
+    loadServers(ep, currentPart, gen); // buttons appear as sources resolve; first play never waits
+    setStatus("Loading…", false);
+    // Single load (16 Dec): no preflight double-resolve. Iframe src
+    // immediately; server pipes first bytes. Slow/fail -> retry button.
+    // Blank the frame first so switching episodes never keeps the
+    // previous picture under the new title while loading (15 Dec).
+    /* location.replace, not fr0.src: setting src twice (blank,
+    then stream) added two joint-history entries, so the first
+    Back only navigated this player frame and a second Back was
+    needed to leave the section. Same URLs, same order/timing. */
+    try{ fr0.contentWindow.location.replace("about:blank"); }catch(e){ fr0.src="about:blank"; }
+    fr0.style.display="none";
+    var loadTimer=null;
+    function startStream(){
+      if(gen!==playGen)return;
+      armServerWatchdog(gen, serverCode);
+      fr0.style.display="block";
+      requestAnimationFrame(function(){ if(gen!==playGen)return;
+        try{ fr0.contentWindow.location.replace(streamUrl); }catch(e){ fr0.src=streamUrl; } });
+      loadTimer=setTimeout(function(){ if(gen!==playGen)return; setStatus("Still loading — tap Retry if it does not start.", true); var pb=document.getElementById("retryBtns"); if(pb.querySelector(".retryBtn"))return; var rb=document.createElement("button"); rb.className="partBtn retryBtn"; rb.textContent="↻ Retry"; rb.onclick=function(){ delete PREFETCH[guid+"|"+currentPart]; deadServers={}; playEpisode(guid,currentPart); }; pb.appendChild(rb); },20000);
+    }
+    fr0.onload=function(){ if(gen!==playGen)return;
+      try{ if(fr0.contentWindow.location.href==="about:blank")return; }catch(e){} if(loadTimer)clearTimeout(loadTimer); setStatus(currentParts.length>1 ? "Part "+currentPart : "",false); };
+    // Preflight gate (18 Dec 2026): never iframe ?stream= blind.
+    // Older episodes resolve to an error and the iframe showed raw
+    // JSON + pretty-print. Resolve first (check/prefetch cache makes
+    // playable episodes fast); definitive no-video -> clean message
+    // + hide card. Slow/unknown -> proceed, server now returns a
+    // clean HTML unavailable page, never JSON.
+    var gateDone=false;
+    var gateTimer=setTimeout(function(){ if(gateDone||gen!==playGen)return; gateDone=true; startStream(); },12000);
+    prefetchEpisode(guid, currentPart).then(function(d){
+      if(gen!==playGen)return;
+      if(d && d.parts && d.parts.length > currentParts.length){ currentParts=d.parts; }
+      renderParts(currentParts,currentPart);
+      if(gateDone)return;
+      gateDone=true; clearTimeout(gateTimer);
+      if(d && d.video){ setPlayable(guid, ep.link, true); startStream(); return; }
+      if(serverCode || !d || !d.definitive){ startStream(); return; } // server tap: stream page posts unavailable -> auto-advance, never stuck gate slate
+      fr0.style.display="none";
+      setPlayable(guid, ep.link, false);
+      setStatus("Video unavailable — this episode is not on any source right now. Try another episode.", true);
+      var pb2=document.getElementById("retryBtns"); pb2.innerHTML="";
+      var rb2=document.createElement("button"); rb2.className="partBtn retryBtn"; rb2.textContent="↻ Retry";
+      rb2.onclick=function(){ delete PLAYABLE[guid]; delete PLAYABLE[epKeyFromLink(ep.link,guid)]; delete PREFETCH[guid+"|"+currentPart]; playEpisode(guid,currentPart); };
+      pb2.appendChild(rb2);
+      settleCards(guid, false);
+    });
+    return;
+    prefetchEpisode(guid, currentPart)
+      .then(function(d){ if (gen !== playGen) return null; return { ok: !!(d && d.video), status: d && d.video ? 200 : 502, d: d || {} }; })
+      .then(function(res){
+        if (gen !== playGen || !res) return; // closed or superseded while resolving: do not set src / autoplay
+        if (!res.ok || !res.d.video) {
+          var err = new Error((res.d && res.d.error) || "no stream found");
+          err.status = res.status;
+          throw err;
+        }
+        var d = res.d;
+        if (d.source !== "vkspeed" && !/vkcdn5\.com/.test(d.video || "")) { document.getElementById("playerFrame").style.display = "none"; document.getElementById("playerFrame").removeAttribute("src"); v.hidden = false; v.style.display = "block"; }
+        currentParts = d.parts || [1];
+        renderParts(currentParts, d.part || currentPart);
+        // Remove old subtitle tracks, then add the fresh one (proxied for CORS).
+        Array.prototype.slice.call(v.querySelectorAll("track")).forEach(function(t){ t.remove(); });
+        if (d.subtitles && d.subtitles.length) {
+          var tr = document.createElement("track");
+          tr.kind = "captions";
+          tr.label = d.subtitles[0].label || "English";
+          tr.srclang = d.subtitles[0].lang || "en";
+          tr.src = RESOLVER + "?sub=" + encodeURIComponent(d.subtitles[0].url);
+          tr.default = true;
+          v.appendChild(tr);
+        }
+        setStatus("Part " + currentPart, false);
+        // Yandex URLs go through the resolver's ?video= Range proxy, NOT
+        // the raw URL: that host marks the file Content-Disposition:
+        // attachment (and 403s on any Referer), which makes a <video>
+        // fail outright. The proxy re-serves the same bytes with clean
+        // headers (video/mp4, no Content-Disposition, Range support).
+        // Any other source (e.g. the YoDesi/MegaPlays fallback, a direct
+        // MP4 with CORS * and Range support) plays directly — the proxy
+        // only accepts Yandex URLs and 400s on anything else, which is
+        // exactly why playback broke when the fallback went live
+        // (30 Nov 2026: "Unable to play media" on every part).
+        if (d.source === "vkspeed" || /vkcdn5\.com/.test(d.video || "") || (!d.source && /\.mp4/.test(d.video || ""))) {
+          // Native-player iframe: direct stream plays in Chrome, site <video> fails on these.
+          v.pause(); v.removeAttribute("src"); v.hidden = true; v.style.display = "none";
+          var fr = document.getElementById("playerFrame");
+          fr.src = RESOLVER + "?stream=" + encodeURIComponent(ep.link) + "&part=" + currentPart;
+          fr.style.display = "block"; setStatus("Part " + currentPart + " · native", false); return;
+        } else if (/^https:\/\/mds\.storage\.yandex\.net\//.test(d.video)) {
+          v.src = RESOLVER + "?video=" + encodeURIComponent(d.video);
+        } else {
+          v.src = d.video;
+        }
+        v._retried = false; v.load();
+        // Wait until the video has buffered enough to play before
+        // starting it, so it does not flash an error while the first
+        // chunk is still loading. Fall back to playing after 10s.
+        var started = false;
+        var doPlay = function(){
+          if (started || gen !== playGen) return; // canplay/10s fallback must not autoplay after close/switch
+          started = true;
+          var p = v.play();
+          if (p && p.catch) p.catch(function(){ /* autoplay blocked; user taps play */ });
+        };
+        v.addEventListener("canplay", doPlay, { once: true });
+        v.addEventListener("loadeddata", doPlay, { once: true });
+        setTimeout(doPlay, 10000);
+      })
+      .catch(function(err){
+        if (gen !== playGen) return; // stale failure must not overwrite a newer selection / closed player
+        renderParts([], 0);
+        setStatus("Could not play this episode yet. Please try again later.", true);
+        // Part-1 resolve 502 = episode cannot play despite the
+        // check: hide it everywhere and re-point Play-latest.
+        if (currentPart === 1 && err && err.status === 502) markUnplayable(guid);
+      });
+  }
+
+  // Render the embedded snapshot/catalog immediately — first paint must
+  // not wait on episodes.json. Then swap in the fresher copy if it
+  // arrives (4s timeout, covering the body read) and actually differs.
+  window.addEventListener("message", function(e){
+    if (e.origin !== location.origin) return;
+    var type = typeof e.data === "string" ? e.data : (e.data && e.data.type);
+    if (type === "aayush:pause") { closePlayer(); }
+    /* Shell forwards Escape when focus was lost to the shell
+       document/body (keyboard events then never reach this
+       frame): same player->list->close sequence. */
+    if (type === "aayush:escape") { serialsEscape({ key: "Escape", preventDefault: function(){}, stopPropagation: function(){} }); }
+    if (type === "aayush:reset-plain") {
+      closePlayer();
+      document.getElementById("showView").classList.remove("open");
+      document.body.classList.remove("show-open");
+      document.body.classList.remove("nfx-lock");
+      showState = null; showReturnFocus = null;
+      var inp = document.getElementById("search");
+      if (inp) inp.value = "";
+      query = ""; activeChannel = "All"; showChannel = "All";
+      render(); renderShowBrowse();
+      window.scrollTo(0, 0);
+      refreshLatest();
+    }
+  });
+  function serialsEscape(e){
+    if (e.key !== "Escape") return;
+    var pw = document.getElementById("playerWrap"), sv = document.getElementById("showView");
+    if (!pw.classList.contains("open") && !sv.classList.contains("open")) return;
+    e.preventDefault(); e.stopPropagation();
+    /* Player open -> back to episode list; list open -> close
+       dialog + restore focus/scroll (closeShow). Capture phase
+       so no other Esc handler (search/nav/rail) can eat the
+       second press. */
+    if (pw.classList.contains("open") && sv.classList.contains("open")) {
+      /* Mini floating: one Esc persists it + closes the dialog
+         instead of killing playback back to the episode list. */
+      if (window.__atvMiniPersistOnClose && window.__atvMiniPersistOnClose()) closeShow();
+      else closePlayer(true);
+    }
+    else if (sv.classList.contains("open")) closeShow();
+    else closePlayer();
+  }
+  document.addEventListener("keydown", serialsEscape, true);
+  /* Same-origin player frame: forward its Esc to the same handler
+     (cross-origin frames cannot be hooked; focus return below
+     keeps the next Esc in this document). */
+  document.getElementById("playerFrame").addEventListener("load", function(){
+    try {
+      this.contentWindow.addEventListener("keydown", serialsEscape, true);
+    } catch (e) {}
+    /* about:blank load after closePlayer can steal focus to the
+       hidden frame: pull it back to the dialog close button. */
+    focusShowCloseSoon();
+  });
+  /* While the dialog is open with no player, focus must stay in
+     the sheet; anything landing outside (body/frame) is pulled
+     back so the next Escape reaches serialsEscape. */
+  document.addEventListener("focusin", function(e){
+    var sv = document.getElementById("showView"), pw = document.getElementById("playerWrap");
+    if (!sv.classList.contains("open") || pw.classList.contains("open")) return;
+    var sheet = document.getElementById("showSheet");
+    if (sheet && !sheet.contains(e.target)) focusShowCloseSoon();
+  });
+  try {
+    var _lastLatest = JSON.parse(localStorage.getItem("serialsLatestV1") || "null");
+    if (_lastLatest && _lastLatest.episodes && _lastLatest.episodes.length &&
+        Date.now() - (_lastLatest.at || 0) < 6 * 3600 * 1000) {
+      EPISODES = normalizeEpisodes(_lastLatest.episodes);
+    }
+  } catch (e) {}
+  indexEpisodes(EPISODES); render(); renderShowBrowse();
+  var epsCtl = ("AbortController" in window) ? new AbortController() : null;
+  var epsTimer = epsCtl ? setTimeout(function(){ epsCtl.abort(); }, 4000) : null;
+  fetch("episodes.json?v=1", { cache: "no-store", signal: epsCtl ? epsCtl.signal : undefined })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(data){
+      if (!data || !data.episodes || !data.episodes.length) return;
+      if (document.getElementById("playerWrap").classList.contains("open")) return; // never swap under playback
+      var sig = function(list){ return list.length + ":" + (list[0] && list[0].guid) + ":" + (list[list.length - 1] && list[list.length - 1].guid); };
+      if (sig(data.episodes) === sig(EPISODES)) return; // same listings already on screen
+      SNAPSHOT = data; EPISODES = normalizeEpisodes(data.episodes);
+      indexEpisodes(EPISODES); render(); renderShowBrowse();
+    })
+    .catch(function(){ /* snapshot already rendered */ })
+    .finally(function(){ if (epsTimer) clearTimeout(epsTimer); refreshLatest(); });
+
+  // Auto-update: after the first (fast, cached) render, ask the resolver
+  // for the live RSS feed (?latest=). If it has episodes the cached list
+  // does not, swap them in and re-render, so new episodes appear on
+  // their own without any file update or scheduled job. Skipped while
+  // the player is open, so it never interrupts playback.
+  function refreshLatest(){
+    fetch(RESOLVER + "?latest=1")
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if (!data || !data.episodes || !data.episodes.length) return;
+        var sig2 = function(list){ return list.map(function(e){ return e.guid; }).join(","); };
+        var changed = sig2(normalizeEpisodes(data.episodes.slice())) !== sig2(EPISODES);
+        var applied = false;
+        if (changed && document.getElementById("playerWrap").classList.contains("open")) window.__serialsRefreshPending = true;
+        if (changed && !document.getElementById("playerWrap").classList.contains("open")) {
+          EPISODES = normalizeEpisodes(data.episodes);
+          indexEpisodes(EPISODES);
+          render();
+          renderShowBrowse();
+          applied = true;
+        }
+        // Stamp "updated now" ONLY when the fresh data was applied.
+        // If it was discarded (player open) or had nothing new, the
+        // on-screen listings are not from now, so keep render()'s
+        // episode-date stamp instead of claiming otherwise. Set it
+        // AFTER render(), which resets the stamp (27 Nov 2026).
+        try { localStorage.setItem("serialsLatestV1", JSON.stringify({ at: Date.now(), episodes: data.episodes })); } catch (e) {}
+        if (applied) {
+          window.__serialsLiveApplied = true;
+          var u = document.getElementById("updated");
+          window.__serialsStamp = new Date();
+          updateUpdatedLabel();
+        }
+      })
+      .catch(function(){ /* keep the cached list */ })
+      .finally(function(){
+        settleFresh();
+        // BUGFIX 2026-12-11: live check finished without fresh data
+        // -> date-label the saved fallback honestly.
+        if (!window.__serialsLiveApplied) {
+          var u2 = document.getElementById("updated");
+          var newest = null;
+          EPISODES.forEach(function(e){ var d = e && e.date ? new Date(e.date) : null; if (d && !isNaN(d) && (!newest || d > newest)) newest = d; });
+          if (u2 && newest) u2.textContent = "Saved listings from " + newest.toLocaleDateString() + " — live update unavailable right now.";
+        }
+      });
+  }
+  setTimeout(settleFresh, 8000); // never leave the loading state stuck
+</script>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'), nav=document.querySelector('nav.main-nav'), overlay=document.getElementById('navOverlay'), closeBtn=document.querySelector('.nav-close');
+  if(!btn||!nav) return;
+  function setOpen(open){
+    nav.classList.toggle('open',open);
+    if(overlay) overlay.classList.toggle('show',open);
+    document.body.classList.toggle('nav-open',open);
+    btn.setAttribute('aria-expanded', open?'true':'false');
+  }
+  btn.addEventListener('click',function(){ setOpen(!nav.classList.contains('open')); });
+  if(closeBtn) closeBtn.addEventListener('click',function(){ setOpen(false); });
+  if(overlay) overlay.addEventListener('click',function(){ setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setOpen(false); });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setOpen(false); }); });
+})();
+</script>
+
+<!-- BUGFIX 2026-12-11: dead rail-search handler removed (no such element) -->
+
+<script>
+/* Rail 3-dot menu (2 Dec 2026): tap to expand the side panel with labels. */
+(function(){var rail=document.querySelector('.side-rail'),btn=document.querySelector('.rail-fab');if(!rail||!btn)return;var dots=btn.querySelector('.rail-dots');function set(open){rail.classList.toggle('expanded',open);btn.setAttribute('aria-expanded',open?'true':'false');btn.setAttribute('aria-label',open?'Close menu':'Expand menu');if(dots)dots.textContent=open?'\u2715':'\u22EE';}btn.addEventListener('click',function(e){e.stopPropagation();set(!rail.classList.contains('expanded'));});rail.querySelectorAll('a.rail-item').forEach(function(a){a.addEventListener('click',function(){set(false);});});document.addEventListener('click',function(e){if(rail.classList.contains('expanded')&&!rail.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+</script>
+<script src="deeplink.js?v=34" defer></script>
+<style id="nfx-panel">
+/* Netflix-style show overlay (18 Dec 2026): catalogue stays intact
+   behind the backdrop (body.show-open hiding no longer applied),
+   sheet scrolls, background locked. Player lives in the sheet. */
+body.nfx-lock{overflow:hidden!important}
+html:has(>body.nfx-lock){overflow:hidden!important}
+#showView:focus{outline:none}
+#showView.open{position:fixed;inset:0;z-index:400;display:flex!important;align-items:center;justify-content:center;
+ padding:22px;background:rgba(3,3,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.show-sheet{position:relative;width:min(980px,100%);max-height:calc(100dvh - 44px);overflow-y:auto;overscroll-behavior:contain;
+ scrollbar-width:thin;padding:26px;border-radius:24px;border:1px solid rgba(255,255,255,.1);
+ background:linear-gradient(160deg,#17172a,#0d0d17);box-shadow:0 30px 80px rgba(0,0,0,.65);
+ animation:nfxIn .28s cubic-bezier(.2,.9,.3,1) both}
+@keyframes nfxIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+#showClose{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.22);background:rgba(5,5,10,.62);color:#fff;font-size:17px;cursor:pointer}
+#showClose:hover{background:rgba(255,59,59,.85)}
+.show-sheet #playerWrap{margin:14px 0 20px}
+.show-sheet #showHeader{margin-top:10px}
+@media(max-width:640px){
+ #showView.open{padding:0;align-items:stretch}
+ .show-sheet{width:100%;max-height:none;height:100dvh;border-radius:0;border:0;padding:18px 14px 36px}
+}
+@media(prefers-reduced-motion:reduce){.show-sheet{animation:none}}
+</style>
+<script>
+(function(){
+ var sv=document.getElementById('showView'),sheet=document.getElementById('showSheet'),
+     pw=document.getElementById('playerWrap'),head=document.getElementById('showHeader');
+ if(!sv||!sheet||!pw) return;
+ if(pw.parentNode!==sheet) sheet.insertBefore(pw,head);
+ document.body.appendChild(sv); /* escape transformed main: fixed must mean viewport */
+ sv.addEventListener('click',function(e){
+   if(e.target===sv){ var b=document.getElementById('showBack'); if(b) b.click(); }
+ });
+ document.addEventListener('keydown',function(e){
+   if(e.key!=='Tab'||!sv.classList.contains('open')) return;
+   var f=[].slice.call(sheet.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),[tabindex="0"],video[controls]'))
+     .filter(function(x){return x.offsetParent!==null||x===document.activeElement});
+   if(!f.length) return;
+   var first=f[0],last=f[f.length-1],inside=f.indexOf(document.activeElement)>-1;
+   if(e.shiftKey&&(!inside||document.activeElement===first)){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&(!inside||document.activeElement===last)){e.preventDefault();first.focus()}
+ });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d7a0b4226e745fab89606bb180bae6d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,255 @@
+# Aayush TV (Rust) — Windows build + release.
+#
+# Builds the app with cargo on windows-latest, downloads a Windows mpv
+# build, and bundles:  AayushTV.exe + mpv\mpv.exe (+ its DLLs) + README
+# into AayushTV-Windows.zip. Tagging v3.0.0 (or running manually)
+# also publishes that zip as the v3.0.0 GitHub release.
+#
+# mpv source (researched 2026-12-23): mpv.io/installation lists
+# "Windows builds by shinchiro (git)" ->
+# https://github.com/shinchiro/mpv-winbuild-cmake/releases
+# The player asset is mpv-x86_64-<yyyymmdd>-git-<hash>.7z
+# (NOT mpv-dev-*, which is libmpv for developers, and NOT *-v3, which
+# needs AVX2). Asset names carry a date+hash, so there is no stable
+# direct URL: CI resolves the latest release via the GitHub API.
+# zhongfly/mpv-winbuild (also listed on mpv.io) is the fallback.
+# Old shinchiro releases are deleted upstream, so the exact asset name
+# + SHA-256 used are recorded in MPV-VERSION.txt inside the zip.
+
+name: Build Tauri (Windows)
+
+on:
+  push:
+    tags:
+      - "v*"
+    branches:
+      - main
+      - master
+    paths:
+      - "src/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "tauri-app/**"
+      - ".github/workflows/build-tauri.yml"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to publish (blank = artifact only)"
+        required: false
+        default: "v4.0.0"
+      mpv_tag:
+        description: "Pin an mpv release tag (blank = latest shinchiro)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write # only used to publish the release on tag/dispatch
+
+concurrency:
+  group: build-tauri-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  ZIP_NAME: AayushTV-Windows.zip
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust (stable, MSVC)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      # Crate may sit at repo root or in rust-app/ (parts 1/2 layout);
+      # detect once and reuse via $env:CRATE_DIR.
+      - name: Locate crate
+        shell: pwsh
+        run: |
+          if (Test-Path tauri-app/src-tauri/Cargo.toml) { $dir = "tauri-app/src-tauri" } else { throw "tauri crate not found" }
+          Write-Host "crate dir: $dir"
+          "CRATE_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Test (unit tests, incl. player.rs)
+        shell: pwsh
+        run: |
+          Set-Location $env:CRATE_DIR
+          cargo test --release
+          if ($LASTEXITCODE -ne 0) { throw "cargo test failed" }
+
+      - name: Build release
+        shell: pwsh
+        run: |
+          Set-Location $env:CRATE_DIR
+          cargo build --release
+          if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
+
+      - name: Download mpv (shinchiro, zhongfly fallback)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MPV_TAG: ${{ inputs.mpv_tag }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $headers = @{
+            Authorization = "Bearer $env:GH_TOKEN"
+            Accept        = "application/vnd.github+json"
+            "User-Agent"  = "aayush-tv-ci"
+          }
+          # Player build only: plain x86_64, dated git build.
+          # Excludes mpv-dev-* (libmpv), *-v3 (AVX2), i686, aarch64.
+          $pattern = '^mpv-x86_64-\d{8}-git-[0-9a-f]+\.7z$'
+          $repos = @("shinchiro/mpv-winbuild-cmake", "zhongfly/mpv-winbuild")
+          $asset = $null; $usedRepo = $null; $usedTag = $null
+          foreach ($repo in $repos) {
+            try {
+              if ($env:MPV_TAG) {
+                $rel = Invoke-RestMethod -Headers $headers `
+                  -Uri "https://api.github.com/repos/$repo/releases/tags/$env:MPV_TAG"
+              } else {
+                $rel = Invoke-RestMethod -Headers $headers `
+                  -Uri "https://api.github.com/repos/$repo/releases/latest"
+              }
+              $asset = $rel.assets | Where-Object { $_.name -match $pattern } |
+                Select-Object -First 1
+              if ($asset) { $usedRepo = $repo; $usedTag = $rel.tag_name; break }
+              Write-Host "No matching mpv asset in $repo $($rel.tag_name); trying next"
+            } catch {
+              Write-Host "mpv lookup failed for $repo : $_"
+            }
+          }
+          if (-not $asset) { throw "Could not find an mpv Windows build asset" }
+          Write-Host "mpv: $usedRepo $usedTag $($asset.name)"
+          New-Item -ItemType Directory -Force mpv-dl | Out-Null
+          Invoke-WebRequest -Headers $headers -Uri $asset.browser_download_url `
+            -OutFile "mpv-dl/$($asset.name)"
+          $hash = (Get-FileHash "mpv-dl/$($asset.name)" -Algorithm SHA256).Hash.ToLower()
+          # 7-Zip is preinstalled on windows-latest runners.
+          if (-not (Get-Command 7z -ErrorAction SilentlyContinue)) {
+            choco install 7zip -y --no-progress | Out-Null
+          }
+          7z x -y "mpv-dl/$($asset.name)" -ompv-extract | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "7z extraction failed" }
+          if (-not (Test-Path "mpv-extract/mpv.exe")) {
+            Get-ChildItem -Recurse mpv-extract | Select-Object -First 30 FullName
+            throw "mpv.exe not at archive root; bundle layout changed upstream"
+          }
+          @(
+            "mpv source repo : https://github.com/$usedRepo"
+            "mpv release tag : $usedTag"
+            "mpv asset       : $($asset.name)"
+            "mpv asset URL   : $($asset.browser_download_url)"
+            "mpv asset SHA256: $hash"
+            "listed at       : https://mpv.io/installation/ (Windows builds by shinchiro)"
+          ) | Set-Content mpv-dl/MPV-VERSION.txt
+          Get-Content mpv-dl/MPV-VERSION.txt
+
+      - name: Verify bundled mpv runs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          # mpv.com is the console wrapper when present; mpv.exe works too.
+          $exe = if (Test-Path mpv-extract/mpv.com) { "mpv-extract/mpv.com" }
+                 else { "mpv-extract/mpv.exe" }
+          & $exe --version | Select-Object -First 3
+          if ($LASTEXITCODE -ne 0) { throw "bundled mpv --version failed" }
+
+      - name: Stage bundle and zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $stage = "dist/AayushTV"
+          New-Item -ItemType Directory -Force "$stage/mpv" | Out-Null
+
+          # App exe: prefer the expected names, else the single/largest
+          # exe cargo produced; always ship it as AayushTV.exe.
+          $exes = Get-ChildItem "$env:CRATE_DIR/target/release" -Filter *.exe -File
+          if (-not $exes) { throw "no exe in $env:CRATE_DIR/target/release" }
+          $app = $exes | Where-Object {
+            $_.Name -in @("AayushTV.exe","aayush-tv-tauri.exe","aayush-tv.exe","aayush_tv.exe","aayushtv.exe")
+          } | Select-Object -First 1
+          if (-not $app) {
+            $app = $exes | Sort-Object Length -Descending | Select-Object -First 1
+            Write-Host "No known exe name; using largest: $($app.Name)"
+          }
+          Copy-Item $app.FullName "$stage/AayushTV.exe"
+
+          # mpv player + every DLL beside it (shinchiro builds are mostly
+          # static, but bundle whatever ships so it runs standalone),
+          # plus licence/doc files for GPL compliance.
+          Copy-Item mpv-extract/mpv.exe "$stage/mpv/"
+          if (Test-Path mpv-extract/mpv.com) { Copy-Item mpv-extract/mpv.com "$stage/mpv/" }
+          Get-ChildItem mpv-extract -Filter *.dll -File |
+            ForEach-Object { Copy-Item $_.FullName "$stage/mpv/" }
+          Get-ChildItem mpv-extract -File |
+            Where-Object { $_.Name -match '^(LICENSE|COPYING|README|doc)' } |
+            ForEach-Object { Copy-Item $_.FullName "$stage/mpv/" }
+          if (Test-Path mpv-extract/doc) {
+            Copy-Item mpv-extract/doc "$stage/mpv/doc" -Recurse
+          }
+          # mpv's portable config dir (fonts.conf etc.) sits beside
+          # mpv.exe in the archive as mpv/ — verified in the 20261210
+          # asset: mpv.exe, mpv.com, d3dcompiler_43.dll at root, plus
+          # doc/, installer/, mpv/fonts.conf. Keep it as mpv/mpv/.
+          if (Test-Path mpv-extract/mpv) {
+            Copy-Item mpv-extract/mpv "$stage/mpv/mpv" -Recurse
+          }
+          # The archive ships no licence file; add the GPL notice
+          # ourselves (mpv/FFmpeg Windows builds are GPLv3).
+          @(
+            "The bundled mpv player (mpv.exe) is free software under the"
+            "GNU General Public License version 3 (or later), as is the"
+            "FFmpeg it is built with. Licence text:"
+            "https://www.gnu.org/licenses/gpl-3.0.txt"
+            "mpv source: https://github.com/mpv-player/mpv"
+            "Windows build source: see MPV-VERSION.txt in this folder."
+          ) | Set-Content "$stage/mpv/LICENSE-NOTICE.txt"
+          Copy-Item mpv-dl/MPV-VERSION.txt "$stage/mpv/"
+          if (Test-Path README.md) { Copy-Item README.md "$stage/" }
+          elseif (Test-Path "$env:CRATE_DIR/README.md") {
+            Copy-Item "$env:CRATE_DIR/README.md" "$stage/"
+          }
+
+          Get-ChildItem -Recurse $stage |
+            Select-Object FullName, Length | Format-Table -AutoSize
+          Compress-Archive -Path "$stage/*" -DestinationPath "dist/$env:ZIP_NAME" -Force
+          $zip = Get-Item "dist/$env:ZIP_NAME"
+          Write-Host ("{0}: {1:N1} MB" -f $zip.Name, ($zip.Length / 1MB))
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AayushTV-Tauri-Windows
+          path: dist/${{ env.ZIP_NAME }}
+          if-no-files-found: error
+
+      - name: Publish release
+        # Tag push (v3.0.0) or manual run with a release_tag input.
+        if: >-
+          startsWith(github.ref, 'refs/tags/v') ||
+          (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release_tag }}
+          name: Aayush TV ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release_tag }} (Windows)
+          files: dist/${{ env.ZIP_NAME }}
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          body: |
+            Aayush TV — Windows app (v4.0.0) — exact website UI bundled in a fast Rust/Tauri shell.
+
+            **Install:** download `AayushTV-Windows.zip`, unzip it
+            anywhere, run `AayushTV.exe`. Keep the `mpv` folder next to
+            the exe — playback uses the bundled mpv player.
+            No installer; delete the folder to uninstall.
+
+            Notes: the exe is unsigned, so Windows SmartScreen may warn
+            on first run (More info -> Run anyway). mpv build source and
+            hash are recorded in `mpv/MPV-VERSION.txt` inside the zip.

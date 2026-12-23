@@ -1,0 +1,512 @@
+{
+  "domain_fallbacks": [
+    "https://www.desitashan.su/",
+    "https://desitashan.com.in/",
+    "https://desitashantv.net/"
+  ],
+  "episodes": [
+    {
+      "channel": "Star Plus",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "7ca966a66a2de53c",
+      "link": "https://www.desitashan.su/anupama-22nd-december-2026-full-episode-star-plus/7ca966a66a2de53c/",
+      "poster": "https://www.desitashan.su/media-cache/b9/b9a00e9444606040f9d464845d75fda1.jpg",
+      "pubDate": "Tue, 22 Dec 2026 05:22:01 +0300",
+      "show": "Anupama"
+    },
+    {
+      "channel": "Star Plus",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "85eb0656681be6a9",
+      "link": "https://www.desitashan.su/apsara-22nd-december-2026-full-episode-star-plus/85eb0656681be6a9/",
+      "poster": "https://www.desitashan.su/media-cache/b7/b75abc16fcc0338828190013b6c2d9de.jpg",
+      "pubDate": "Tue, 22 Dec 2026 05:18:01 +0300",
+      "show": "Apsara"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "096fa4553f120f3b",
+      "link": "https://www.desitashan.su/bareilly-ke-bachchan-22nd-december-2026-full-episode-colors-tv/096fa4553f120f3b/",
+      "poster": "https://www.desitashan.su/media-cache/6a/6aba2ab01c3004359259ff612619bc4f.jpg",
+      "pubDate": "Tue, 22 Dec 2026 05:16:02 +0300",
+      "show": "Bareilly Ke Bachchan"
+    },
+    {
+      "channel": "Star Plus",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "2ad96ea416d87d80",
+      "link": "https://www.desitashan.su/dil-ki-bewafaiyaan-22nd-december-2026-full-episode-star-plus/2ad96ea416d87d80/",
+      "poster": "https://www.desitashan.su/media-cache/d5/d522795660e1033db2ae15aeaa809030.jpg",
+      "pubDate": "Tue, 22 Dec 2026 05:12:02 +0300",
+      "show": "Dil Ki Bewafaiyaan"
+    },
+    {
+      "channel": "Star Plus",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "0d809fa4c1313e92",
+      "link": "https://www.desitashan.su/kyunki-rishton-ke-bhi-roop-badalte-hai-22nd-december-2026-full-episode-star-plus/0d809fa4c1313e92/",
+      "poster": "https://www.desitashan.su/media-cache/c2/c209769d63b17ff99bb185b1bc41ee37.jpg",
+      "pubDate": "Tue, 22 Dec 2026 05:10:01 +0300",
+      "show": "Kyunki Rishton Ke Bhi Roop Badalte Hai"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "6a401b116b1658f9",
+      "link": "https://www.desitashan.su/mahadev-and-sons-22nd-december-2026-full-episode-colors-tv/6a401b116b1658f9/",
+      "poster": "https://www.desitashan.su/media-cache/0b/0bdc27660a86df219556d01d22b49ca4.jpg",
+      "pubDate": "Tue, 22 Dec 2026 05:06:02 +0300",
+      "show": "Mahadev And Sons"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "b2da8d983e71ff32",
+      "link": "https://www.desitashan.su/mannat-2-22nd-december-2026-full-episode-colors-tv/b2da8d983e71ff32/",
+      "poster": "https://www.desitashan.su/media-cache/ef/efff160ac38aa6bf752d1adcca847d34.jpg",
+      "pubDate": "Tue, 22 Dec 2026 05:02:02 +0300",
+      "show": "Mannat 2"
+    },
+    {
+      "channel": "Star Plus",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "f9eda0276069dcc1",
+      "link": "https://www.desitashan.su/o-humnava-tum-dena-saath-mera-22nd-december-2026-full-episode-star-plus/f9eda0276069dcc1/",
+      "poster": "https://www.desitashan.su/media-cache/e4/e4f600ee5b190db44cdbd7bc11acf5f3.jpg",
+      "pubDate": "Tue, 22 Dec 2026 04:58:01 +0300",
+      "show": "O Humnava Tum Dena Saath Mera"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "db09cae147c6d194",
+      "link": "https://www.desitashan.su/queen-22nd-december-2026-full-episode-colors-tv/db09cae147c6d194/",
+      "poster": "https://www.desitashan.su/media-cache/15/15ca2453b8d8e6e93712d2ad97542e18.jpg",
+      "pubDate": "Tue, 22 Dec 2026 04:54:02 +0300",
+      "show": "Queen"
+    },
+    {
+      "channel": "Star Plus",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "e648af2c54847cce",
+      "link": "https://www.desitashan.su/sayonee-22nd-december-2026-full-episode-star-plus/e648af2c54847cce/",
+      "poster": "https://www.desitashan.su/media-cache/cb/cb6a55565c905e91b5e58888dafb52f8.jpg",
+      "pubDate": "Tue, 22 Dec 2026 04:50:01 +0300",
+      "show": "Sayonee"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "9f0b7a81eab4dd91",
+      "link": "https://www.desitashan.su/shayad-yahi-hai-pyaar-22nd-december-2026-full-episode-colors-tv/9f0b7a81eab4dd91/",
+      "poster": "https://www.desitashan.su/media-cache/78/78644ba0d7925ff5862e1ffd8b3fa93a.jpg",
+      "pubDate": "Tue, 22 Dec 2026 04:48:02 +0300",
+      "show": "Shayad Yahi Hai Pyaar"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "aac5b2609b7b88b8",
+      "link": "https://www.desitashan.su/tu-juliet-jatt-di-22nd-december-2026-full-episode-colors-tv/aac5b2609b7b88b8/",
+      "poster": "https://www.desitashan.su/media-cache/35/355a19bbf6558c0e6a8bbbc739a75dd5.jpg",
+      "pubDate": "Tue, 22 Dec 2026 04:44:02 +0300",
+      "show": "Tu Juliet Jatt Di"
+    },
+    {
+      "channel": "MTV",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "f6fb6ff478ff2ba2",
+      "link": "https://www.desitashan.su/rizz-master-22nd-december-2026-full-episode-mtv/f6fb6ff478ff2ba2/",
+      "poster": "https://www.desitashan.su/media-cache/21/21c04f3aba94e2a98629b612b50077f5.jpg",
+      "pubDate": "Tue, 22 Dec 2026 04:40:01 +0300",
+      "show": "Rizz Master"
+    },
+    {
+      "channel": "Star Plus",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "d729eaf01ea3c858",
+      "link": "https://www.desitashan.su/yeh-fitoor-tera-22nd-december-2026-full-episode-star-plus/d729eaf01ea3c858/",
+      "poster": "https://www.desitashan.su/media-cache/0c/0cf2611893caa0215a0aba9f6ba5a404.jpg",
+      "pubDate": "Tue, 22 Dec 2026 04:36:01 +0300",
+      "show": "Yeh Fitoor Tera"
+    },
+    {
+      "channel": "Star Plus",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "ee2c732505290317",
+      "link": "https://www.desitashan.su/yeh-rishta-kya-kehlata-hai-22nd-december-2026-full-episode-star-plus/ee2c732505290317/",
+      "poster": "https://www.desitashan.su/media-cache/05/05eac3f5e8430a7743bf6a67df2558d0.jpg",
+      "pubDate": "Tue, 22 Dec 2026 04:32:01 +0300",
+      "show": "Yeh Rishta Kya Kehlata Hai"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "22 December 2026",
+      "episode": null,
+      "guid": "d5e3970ef3d007f5",
+      "link": "https://www.desitashan.su/dr-aarambhi-22nd-december-2026-full-episode-colors-tv/d5e3970ef3d007f5/",
+      "poster": "https://www.desitashan.su/media-cache/96/9691206df7c6502b7bf624cef1815f1e.jpg",
+      "pubDate": "Tue, 22 Dec 2026 04:28:02 +0300",
+      "show": "Dr.Aarambhi"
+    },
+    {
+      "channel": "Sony TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "c14b0bcf5e33c216",
+      "link": "https://www.desitashan.su/kaun-banega-crorepati-18-21st-december-2026-full-episode-sony-tv/c14b0bcf5e33c216/",
+      "poster": "https://www.desitashan.su/media-cache/2e/2eab05b143c9b0916eda1d78fc5c54ab.jpg",
+      "pubDate": "Mon, 21 Dec 2026 21:04:01 +0300",
+      "show": "Kaun Banega Crorepati 18"
+    },
+    {
+      "channel": "Zee TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "e6adada878dfc1c6",
+      "link": "https://www.desitashan.su/dilon-ki-ram-leela-21st-december-2026-full-episode-zee-tv/e6adada878dfc1c6/",
+      "poster": "https://www.desitashan.su/media-cache/52/52997e81b2d86f2c7370d8343177dd1b.jpg",
+      "pubDate": "Mon, 21 Dec 2026 20:06:02 +0300",
+      "show": "Dilon Ki Ram Leela"
+    },
+    {
+      "channel": "Dangal TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "57aff5b47d7f732d",
+      "link": "https://www.desitashan.su/mahek-tere-ishq-ki-21st-december-2026-full-episode-dangal-tv/57aff5b47d7f732d/",
+      "poster": "https://www.desitashan.su/media-cache/39/39aeb04fb263af93210dca884d7534b6.jpg",
+      "pubDate": "Mon, 21 Dec 2026 20:04:01 +0300",
+      "show": "Mahek Tere Ishq Ki"
+    },
+    {
+      "channel": "Zee TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "0f28d31b55adf108",
+      "link": "https://www.desitashan.su/shubh-shagun-shehnaaiyan-21st-december-2026-full-episode-zee-tv/0f28d31b55adf108/",
+      "poster": "https://www.desitashan.su/media-cache/95/952e62e6016bbb041d462f35d64764c9.jpg",
+      "pubDate": "Mon, 21 Dec 2026 19:54:01 +0300",
+      "show": "Shubh Shagun Shehnaaiyan"
+    },
+    {
+      "channel": "Dangal TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "254821dc72cafce1",
+      "link": "https://www.desitashan.su/ishq-junooni-21st-december-2026-full-episode-dangal-tv/254821dc72cafce1/",
+      "poster": "https://www.desitashan.su/media-cache/97/976bd8ef5927042b0b8358686a872a37.jpg",
+      "pubDate": "Mon, 21 Dec 2026 19:28:01 +0300",
+      "show": "Ishq Junooni"
+    },
+    {
+      "channel": "Dangal TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "e5f5815558635252",
+      "link": "https://www.desitashan.su/kaisi-teri-dillagi-21st-december-2026-full-episode-dangal-tv/e5f5815558635252/",
+      "poster": "https://www.desitashan.su/media-cache/a8/a84808bc9747241dad165c61efacb8fd.jpg",
+      "pubDate": "Mon, 21 Dec 2026 19:24:02 +0300",
+      "show": "Kaisi Teri Dillagi"
+    },
+    {
+      "channel": "Sab TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "4a7c78c2d1704561",
+      "link": "https://www.desitashan.su/pushpa-impossible-21st-december-2026-full-episode-sab-tv/4a7c78c2d1704561/",
+      "poster": "https://www.desitashan.su/media-cache/95/95b368cb4e9ad9e6aa659d4834745970.jpg",
+      "pubDate": "Mon, 21 Dec 2026 19:22:02 +0300",
+      "show": "Pushpa Impossible"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "1593d6709a396e6f",
+      "link": "https://www.desitashan.su/pyaar-ka-pressure-cooker-21st-december-2026-full-episode-colors-tv/1593d6709a396e6f/",
+      "poster": "https://www.desitashan.su/media-cache/11/115517ac4b3ba12e5ddeb00748ba8a21.jpg",
+      "pubDate": "Mon, 21 Dec 2026 19:21:02 +0300",
+      "show": "Pyaar Ka Pressure Cooker"
+    },
+    {
+      "channel": "Dangal TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "a057791c7e56d8a5",
+      "link": "https://www.desitashan.su/hamari-bhabhi-number-1-21st-december-2026-full-episode-dangal-tv/a057791c7e56d8a5/",
+      "poster": "https://www.desitashan.su/media-cache/e3/e39a735fe573b50633318e291f221685.jpg",
+      "pubDate": "Mon, 21 Dec 2026 19:18:02 +0300",
+      "show": "Hamari Bhabhi Number 1"
+    },
+    {
+      "channel": "Dangal TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "1b5e37b5487e27e9",
+      "link": "https://www.desitashan.su/mann-atisundar-21st-december-2026-full-episode-dangal-tv/1b5e37b5487e27e9/",
+      "poster": "https://www.desitashan.su/media-cache/92/92fef708fa6a72c1a266a2eac4d256c1.jpg",
+      "pubDate": "Mon, 21 Dec 2026 19:14:01 +0300",
+      "show": "Mann Atisundar"
+    },
+    {
+      "channel": "Zee TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "88db3fa4eef0f5f3",
+      "link": "https://www.desitashan.su/vasudha-21st-december-2026-full-episode-zee-tv/88db3fa4eef0f5f3/",
+      "poster": "https://www.desitashan.su/media-cache/88/889f03b9b58450a2c2ca3a6cee30ce8f.jpg",
+      "pubDate": "Mon, 21 Dec 2026 19:10:02 +0300",
+      "show": "Vasudha"
+    },
+    {
+      "channel": "Sun Neo",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "34a889f7a466d9e9",
+      "link": "https://www.desitashan.su/thodi-si-umeed-thoda-sa-aasman-21st-december-2026-full-episode-sun-neo/34a889f7a466d9e9/",
+      "poster": "https://www.desitashan.su/media-cache/54/54aab37fdbd200f8780e9c42ded6faa9.jpg",
+      "pubDate": "Mon, 21 Dec 2026 19:08:01 +0300",
+      "show": "Thodi Si Umeed Thoda Sa Aasman"
+    },
+    {
+      "channel": "Sab TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "1cd4a2aab55da115",
+      "link": "https://www.desitashan.su/hastinapur-ke-veer-21st-december-2026-full-episode-sab-tv/1cd4a2aab55da115/",
+      "poster": "https://www.desitashan.su/media-cache/25/251ccdf7e6f97165fbb78ea591e67768.jpg",
+      "pubDate": "Mon, 21 Dec 2026 18:52:01 +0300",
+      "show": "Hastinapur Ke Veer"
+    },
+    {
+      "channel": "Dangal TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "811482ab444d42b4",
+      "link": "https://www.desitashan.su/rimjhim-21st-december-2026-full-episode-dangal-tv/811482ab444d42b4/",
+      "poster": "https://www.desitashan.su/media-cache/e9/e9f677d53a24f642826fea6e3c8bd0a0.jpg",
+      "pubDate": "Mon, 21 Dec 2026 18:48:01 +0300",
+      "show": "Rimjhim"
+    },
+    {
+      "channel": "Sun Neo",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "554e4ff8c5170979",
+      "link": "https://www.desitashan.su/divya-prem-21st-december-2026-full-episode-sun-neo/554e4ff8c5170979/",
+      "poster": "https://www.desitashan.su/media-cache/ac/ac334f25b141657a373bd4c379db3309.jpg",
+      "pubDate": "Mon, 21 Dec 2026 18:46:01 +0300",
+      "show": "Divya Prem"
+    },
+    {
+      "channel": "Zee TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "7e54e60bca5b2b48",
+      "link": "https://www.desitashan.su/ganga-maiya-ki-betiyan-21st-december-2026-full-episode-zee-tv/7e54e60bca5b2b48/",
+      "poster": "https://www.desitashan.su/media-cache/e7/e79a02f8667421ca92e4f690e85f3e8b.jpg",
+      "pubDate": "Mon, 21 Dec 2026 18:42:01 +0300",
+      "show": "Ganga Maiya Ki Betiyan"
+    },
+    {
+      "channel": "Dangal TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "4bb6274137adc105",
+      "link": "https://www.desitashan.su/pati-brahmachari-21st-december-2026-full-episode-dangal-tv/4bb6274137adc105/",
+      "poster": "https://www.desitashan.su/media-cache/0b/0b77bda7f106ddd43af62d59b3c4d298.jpg",
+      "pubDate": "Mon, 21 Dec 2026 18:40:02 +0300",
+      "show": "Pati Brahmachari"
+    },
+    {
+      "channel": "Dangal TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "710dfa7abbf2a586",
+      "link": "https://www.desitashan.su/mann-sundar-21st-december-2026-full-episode-dangal-tv/710dfa7abbf2a586/",
+      "poster": "https://www.desitashan.su/media-cache/55/55dd12798ede5838c9a4741da8969ba9.jpg",
+      "pubDate": "Mon, 21 Dec 2026 18:36:02 +0300",
+      "show": "Mann Sundar"
+    },
+    {
+      "channel": "Sab TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "583661c23fd3c6b0",
+      "link": "https://www.desitashan.su/taarak-mehta-ka-ooltah-chashmah-21st-december-2026-full-episode-sab-tv/583661c23fd3c6b0/",
+      "poster": "https://www.desitashan.su/media-cache/1a/1aef3ac6f090f11232f0d440b2fdb68a.jpg",
+      "pubDate": "Mon, 21 Dec 2026 18:26:01 +0300",
+      "show": "Taarak Mehta Ka Ooltah Chashmah"
+    },
+    {
+      "channel": "Zee TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "85b94401d53c5241",
+      "link": "https://www.desitashan.su/tumm-se-tumm-tak-21st-december-2026-full-episode-zee-tv/85b94401d53c5241/",
+      "poster": "https://www.desitashan.su/media-cache/1c/1cc3f98cac861b1e878f2a52ce2d8bc3.jpg",
+      "pubDate": "Mon, 21 Dec 2026 18:16:01 +0300",
+      "show": "Tumm Se Tumm Tak"
+    },
+    {
+      "channel": "Sab TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "e437f32bbedf18af",
+      "link": "https://www.desitashan.su/kyunki-papa-kehte-hain-21st-december-2026-full-episode-sab-tv/e437f32bbedf18af/",
+      "poster": "https://www.desitashan.su/media-cache/70/703614ebf53590e7c55d2d96d5d54886.jpg",
+      "pubDate": "Mon, 21 Dec 2026 17:58:01 +0300",
+      "show": "Kyunki Papa Kehte Hain"
+    },
+    {
+      "channel": "Sab TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "988d8d9256df789f",
+      "link": "https://www.desitashan.su/lo-chudail-chali-sasural-21st-december-2026-full-episode-sab-tv/988d8d9256df789f/",
+      "poster": "https://www.desitashan.su/media-cache/eb/eb3ceb8a56c187791974132877422b6a.jpg",
+      "pubDate": "Mon, 21 Dec 2026 17:54:01 +0300",
+      "show": "Lo Chudail Chali Sasural"
+    },
+    {
+      "channel": "Zee TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "cb2d073611d1cca9",
+      "link": "https://www.desitashan.su/lakshmi-niwas-21st-december-2026-full-episode-zee-tv/cb2d073611d1cca9/",
+      "poster": "https://www.desitashan.su/media-cache/1a/1a9d4c4474a070390df702e81af71077.jpg",
+      "pubDate": "Mon, 21 Dec 2026 17:36:01 +0300",
+      "show": "Lakshmi Niwas"
+    },
+    {
+      "channel": "Zee TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "6c7da5d2615d9cf6",
+      "link": "https://www.desitashan.su/tu-hi-re-dil-mein-21st-december-2026-full-episode-zee-tv/6c7da5d2615d9cf6/",
+      "poster": "https://www.desitashan.su/media-cache/c9/c9c0c4f0fa527b8ad019b57857591644.jpg",
+      "pubDate": "Mon, 21 Dec 2026 16:48:02 +0300",
+      "show": "Tu Hi Re Dil Mein"
+    },
+    {
+      "channel": "Zee TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "4604ccb9d1a47805",
+      "link": "https://www.desitashan.su/hamari-radha-21st-december-2026-full-episode-zee-tv/4604ccb9d1a47805/",
+      "poster": "https://www.desitashan.su/media-cache/ba/bab89be1216fc53f9c4583b2bf6a0542.jpg",
+      "pubDate": "Mon, 21 Dec 2026 16:20:02 +0300",
+      "show": "Hamari Radha"
+    },
+    {
+      "channel": "MTV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "d296189759eb70b4",
+      "link": "https://www.desitashan.su/rizz-master-21st-december-2026-full-episode-mtv/d296189759eb70b4/",
+      "poster": "https://www.desitashan.su/media-cache/21/21c04f3aba94e2a98629b612b50077f5.jpg",
+      "pubDate": "Mon, 21 Dec 2026 07:32:02 +0300",
+      "show": "Rizz Master"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "51d09ceffcf69c46",
+      "link": "https://www.desitashan.su/mannat-2-21st-december-2026-full-episode-colors-tv/51d09ceffcf69c46/",
+      "poster": "https://www.desitashan.su/media-cache/ef/efff160ac38aa6bf752d1adcca847d34.jpg",
+      "pubDate": "Mon, 21 Dec 2026 04:28:01 +0300",
+      "show": "Mannat 2"
+    },
+    {
+      "channel": "Star Plus",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "b61e6e5501563e5e",
+      "link": "https://www.desitashan.su/sayonee-21st-december-2026-full-episode-star-plus/b61e6e5501563e5e/",
+      "poster": "https://www.desitashan.su/media-cache/cb/cb6a55565c905e91b5e58888dafb52f8.jpg",
+      "pubDate": "Mon, 21 Dec 2026 04:24:01 +0300",
+      "show": "Sayonee"
+    },
+    {
+      "channel": "Star Plus",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "d350acfade24ed11",
+      "link": "https://www.desitashan.su/kyunki-rishton-ke-bhi-roop-badalte-hai-21st-december-2026-full-episode-star-plus/d350acfade24ed11/",
+      "poster": "https://www.desitashan.su/media-cache/c2/c209769d63b17ff99bb185b1bc41ee37.jpg",
+      "pubDate": "Mon, 21 Dec 2026 04:20:01 +0300",
+      "show": "Kyunki Rishton Ke Bhi Roop Badalte Hai"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "1a9630aff4e8bebe",
+      "link": "https://www.desitashan.su/shayad-yahi-hai-pyaar-21st-december-2026-full-episode-colors-tv/1a9630aff4e8bebe/",
+      "poster": "https://www.desitashan.su/media-cache/78/78644ba0d7925ff5862e1ffd8b3fa93a.jpg",
+      "pubDate": "Mon, 21 Dec 2026 04:18:02 +0300",
+      "show": "Shayad Yahi Hai Pyaar"
+    },
+    {
+      "channel": "Star Plus",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "1f749212005443b3",
+      "link": "https://www.desitashan.su/dil-ki-bewafaiyaan-21st-december-2026-full-episode-star-plus/1f749212005443b3/",
+      "poster": "https://www.desitashan.su/media-cache/d5/d522795660e1033db2ae15aeaa809030.jpg",
+      "pubDate": "Mon, 21 Dec 2026 04:14:01 +0300",
+      "show": "Dil Ki Bewafaiyaan"
+    },
+    {
+      "channel": "Star Plus",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "cd7e7322247aaba0",
+      "link": "https://www.desitashan.su/apsara-21st-december-2026-full-episode-star-plus/cd7e7322247aaba0/",
+      "poster": "https://www.desitashan.su/media-cache/b7/b75abc16fcc0338828190013b6c2d9de.jpg",
+      "pubDate": "Mon, 21 Dec 2026 04:12:01 +0300",
+      "show": "Apsara"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "c97fff4ae16b502f",
+      "link": "https://www.desitashan.su/dr-aarambhi-21st-december-2026-full-episode-colors-tv/c97fff4ae16b502f/",
+      "poster": "https://www.desitashan.su/media-cache/96/9691206df7c6502b7bf624cef1815f1e.jpg",
+      "pubDate": "Mon, 21 Dec 2026 04:08:02 +0300",
+      "show": "Dr.Aarambhi"
+    },
+    {
+      "channel": "Colors TV",
+      "date": "21 December 2026",
+      "episode": null,
+      "guid": "59c7fdb4af269b99",
+      "link": "https://www.desitashan.su/bareilly-ke-bachchan-21st-december-2026-full-episode-colors-tv/59c7fdb4af269b99/",
+      "poster": "https://www.desitashan.su/media-cache/6a/6aba2ab01c3004359259ff612619bc4f.jpg",
+      "pubDate": "Mon, 21 Dec 2026 04:06:02 +0300",
+      "show": "Bareilly Ke Bachchan"
+    }
+  ],
+  "generated_at": "2026-12-22T08:41:46Z",
+  "source": "https://www.desitv.su/feed.xml",
+  "source_note": "Static fallback snapshot of the 50-item catalogue RSS feed, refreshed by scripts/update-episodes.py (same feed + homepage episode-number pipeline as the minter's ?latest=1, with host failover). Posters come from the feed thumbnails; episode is null when no number was found. No show is filtered out. Resolved stream URLs are never stored."
+}

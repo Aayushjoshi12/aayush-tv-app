@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India's Got Latent — Aayush TV</title>
+<link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+<!-- AUDIT-FIX 2026-12-05 (BUG-14): canonical/OG/description. NOTE: after the domain fix (BUG-02), change balenshah.tech to aayushlife.live in these tags. -->
+<meta name="description" content="India's Got Latent — all episodes, bonus episodes and specials on Aayush TV.">
+<link rel="canonical" href="https://balenshah.tech/india.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aayush TV">
+<meta property="og:title" content="India's Got Latent — Aayush TV">
+<meta property="og:description" content="India's Got Latent — all episodes, bonus episodes and specials on Aayush TV.">
+<meta property="og:url" content="https://balenshah.tech/india.html">
+<meta property="og:image" content="https://balenshah.tech/aayush-photo.webp">
+<meta property="og:image:alt" content="Aayush TV">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="India's Got Latent — Aayush TV">
+<meta name="twitter:description" content="India's Got Latent — all episodes, bonus episodes and specials on Aayush TV.">
+<meta name="twitter:image" content="https://balenshah.tech/aayush-photo.webp">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1"><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAyklEQVR4nM2XSw6DMAxE7agLKrHjMNyjB+09OBFLunIEaaR8PHYyyxAxj8GxHF7WjTK6cosAcbrwcjJO3x9BgqN5DiQCeJo/IEJpl7UCjfl60TVFAkWdn30sgEBYgDT/AjREVw0g01AVIQIEcgo0ELBj2JsGvA+0gpg1oloI005Yk0Y6D0D1/h7FPSYANcYmAC3GUIAeY5G6CDXmRIoEtMbdACjjZgC0sYiXdRs5E84xFf9dlxzFUyRANCYFvgN4Q0Sv9BjKA7fr+Q+z6y+ezHZymQAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { background: #090c12; color: #e8eaf0; font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif; background-image: radial-gradient(900px 320px at 50% -80px, rgba(255,59,59,.16), transparent 70%), radial-gradient(700px 300px at 92% 0, rgba(80,120,255,.10), transparent 70%), radial-gradient(600px 260px at 8% 100%, rgba(255,59,59,.06), transparent 70%); background-attachment: fixed; margin: 0; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(9,12,18,.82); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 8px 30px rgba(0,0,0,.35); padding: 0; border-bottom: 1px solid #232838; }
+  .head-inner { max-width: 1440px; margin: 0 auto; padding: 14px 20px 10px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .brand { font-size: 24px; font-weight: 800; letter-spacing: .2px; text-decoration: none; color: #fff; flex-shrink: 0; }
+  .brand span { background: linear-gradient(135deg, #ff3b3b, #ff8a5c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  nav.main-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav.main-nav a { padding: 8px 14px; border-radius: 20px; font-size: 14px; font-weight: 600; color: #cfd3dd; text-decoration: none; transition: background .15s, color .15s, transform .15s, box-shadow .15s; }
+  nav.main-nav a:hover { background: #1c2338; color: #fff; transform: translateY(-1px); }
+  nav.main-nav a.active { background: linear-gradient(135deg, #ff3b3b, #ff5c5c); color: #fff; box-shadow: 0 4px 16px rgba(255,59,59,.45); }
+
+  /* ---- mobile side-panel nav (drawer reuses nav.main-nav) ---- */
+  .menu-btn { display: none; margin-left: auto; background: #1c2338; color: #fff; border: 1px solid #2a3040; border-radius: 10px; width: 42px; height: 42px; font-size: 20px; line-height: 1; cursor: pointer; flex-shrink: 0; }
+  .menu-btn:hover { background: #232c44; }
+  .nav-close { display: none; }
+  .nav-overlay { display: none; }
+  @media (max-width: 760px) {
+    .head-inner { flex-wrap: nowrap; }
+    .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+    nav.main-nav { position: fixed; top: 0; left: 0; height: 100vh; height: 100dvh; width: 280px; max-width: 85vw; flex-direction: column; flex-wrap: nowrap; gap: 6px; margin-left: 0; padding: 16px 14px 24px; background: #0d111c; border-right: 1px solid #232838; box-shadow: 0 0 40px rgba(0,0,0,.6); transform: translateX(-105%); transition: transform .25s ease; z-index: 60; overflow-y: auto; }
+    nav.main-nav.open { transform: translateX(0); }
+    nav.main-nav a { padding: 12px 14px; font-size: 16px; border-radius: 10px; }
+    .nav-close { display: block; align-self: flex-end; background: none; border: none; color: #cfd3dd; font-size: 22px; line-height: 1; cursor: pointer; padding: 6px 10px; margin-bottom: 6px; }
+    .nav-close:hover { color: #fff; }
+    .nav-overlay { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 5; /* below sticky header (z 10): drawer lives inside header, stays on top */ }
+    .nav-overlay.show { opacity: 1; pointer-events: auto; }
+    body.nav-open { overflow: hidden; }
+  }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 18px 20px 36px; }
+  .hero { padding: 26px 4px 6px; }
+  .ep-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .ep-chip{padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+  .ep-chip.on{background:#e50914;border-color:transparent;color:#fff}
+  .hero h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 900; line-height: 1.15; letter-spacing: -.8px; margin: 0; }
+  .hero h2 em { font-style: normal; background: linear-gradient(90deg, #ff3b3b, #ff8a5c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { color: #9aa1b2; font-size: 15px; line-height: 1.6; margin-top: 8px; max-width: 640px; }
+  .hero p b { color: #f2f4fa; }
+  .ep-time { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(255,59,59,.12); border: 1px solid rgba(255,59,59,.45); color: #ffb3b3; font-size: 13px; font-weight: 700; }
+
+  .row-title { font-size: 19px; font-weight: 800; letter-spacing: -.3px; margin: 26px 0 14px; display: flex; align-items: center; gap: 10px; } .row-title::before { content: ""; width: 4px; height: 20px; border-radius: 4px; background: linear-gradient(180deg, #ff3b3b, #ff8a5c); flex-shrink: 0; }
+  .grid-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  /* BUGFIX 2026-12-11: page search + 2-col mobile grid */
+  .page-search { width:100%; max-width:520px; padding:11px 14px; font-size:1rem; border-radius:10px; border:1px solid #2a3448; background:#131a28; color:#e8ecf3; margin:14px 0 4px; font-family:inherit; display:block; }
+  .page-search:focus { outline:2px solid #ff5a5a; outline-offset:1px; }
+  .search-none { color:#9aa1b2; padding:18px 4px; display:none; }
+  @media (max-width:640px){ .grid-row{grid-template-columns:repeat(2,1fr);gap:10px} .ep-card .name{font-size:12.5px} .ep-card .sub{font-size:11px} .ep-card .poster .big{font-size:15px} }
+
+  .poster-fallback { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:14px; text-align:center; background:linear-gradient(135deg,#2a1020,#1b2340); }
+  .poster-fallback .pf-big { font-size:26px; font-weight:900; color:#fff; line-height:1.15;  padding-top:22px; }
+  .poster-fallback .pf-title { font-size:12px; font-weight:700; color:#c6cddc; line-height:1.35; }
+
+
+  .ep-card { cursor: pointer; }
+  .ep-card .poster { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: linear-gradient(135deg, #1b2340, #3a1020); border: 1px solid #262d42; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; display: flex; align-items: center; justify-content: center; }
+  .ep-card:hover .poster { transform: translateY(-4px); border-color: rgba(255,59,59,.7); box-shadow: 0 16px 34px rgba(0,0,0,.55), 0 0 0 1px rgba(255,59,59,.3); }
+  .ep-card .poster .big { font-size: 34px; font-weight: 800; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.6); text-align: center; padding: 0 10px; line-height: 1.15; }
+  .ep-card.kick .poster { background: linear-gradient(135deg, #0f2a1a, #14532d); }
+  .ep-card .live-dot { position: absolute; top: 8px; left: 8px; font-size: 10px; font-weight: 800; letter-spacing: .4px; padding: 3px 7px; border-radius: 999px; background: rgba(11,14,20,.82); color: #4ade80; border: 1px solid rgba(74,222,128,.5); backdrop-filter: blur(4px); }
+  .ep-card .live-dot::before { content: "● "; }
+  .ep-card .name { font-size: 14px; font-weight: 700; line-height: 1.35; margin-top: 8px; color: #f2f4fa; }
+  .ep-card .sub { font-size: 12px; color: #9aa1b2; margin-top: 2px; }
+
+  /* ---- player ---- */
+  #ep-player { display: none; margin: 18px 0 6px; }
+  #ep-player.show { display: block; }
+  #ep-player .p-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  #ep-player .p-title { font-size: 16px; font-weight: 800; }
+  #ep-player .p-close { margin-left: auto; padding: 7px 14px; border-radius: 999px; border: 1px solid #2b3348; background: #171b28; color: #c6cddc; cursor: pointer; font-size: 13px; font-weight: 700; }
+  #ep-player .p-close:hover { border-color: #ff3b3b; color: #fff; }
+  #ep-player .p-srcs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  #ep-player .psrc { padding: 7px 14px; border-radius: 999px; border: 1px solid #2b3348; background: #171b28; color: #c6cddc; cursor: pointer; font-size: 13px; font-weight: 700; }
+  #ep-player .psrc.active { border-color: #22c55e; background: #16a34a; color: #fff; }
+  #ep-screen iframe { width: 100%; aspect-ratio: 16 / 9; max-height: 80vh; max-height: 80dvh; border: 0; border-radius: 12px; background: #000; display: block; margin: 0 auto; }
+  #ep-screen iframe.tall { aspect-ratio: 16 / 10; }
+  #ep-screen video { width: 100%; aspect-ratio: 16 / 9; max-height: 80vh; max-height: 80dvh; object-fit: contain; border: 0; border-radius: 12px; background: #000; display: block; margin: 0 auto; }
+  .ep-card:focus-visible, .psrc:focus-visible, .p-close:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 2px; }
+  #ep-note { font-size: 12px; color: #9aa1b2; margin-top: 8px; line-height: 1.6; }
+  #ep-note a { color: #7dd3fc; }
+  .q-label { font-size: 12px; color: #9aa1b2; margin-right: 6px; }
+  .offline-box { background: #151a26; border: 1px solid #262d42; border-radius: 12px; padding: 26px 20px; text-align: center; }
+  .offline-box .big { font-size: 18px; font-weight: 800; }
+  .offline-box p { color: #9aa1b2; font-size: 14px; margin: 8px 0 0; line-height: 1.6; }
+  .offline-box a { color: #7dd3fc; font-weight: 700; }
+
+  .hint { color: #9aa1b2; font-size: 14px; line-height: 1.6; margin-top: 18px; }
+
+  footer { border-top: 1px solid #232838; margin-top: 8px; }
+  .foot-inner { max-width: 1440px; margin: 0 auto; padding: 22px 20px 28px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; color: #9aa1b2; font-size: 13px; }
+  .foot-inner b { color: #f2f4fa; }
+  .foot-inner nav a { color: #cfd3dd; text-decoration: none; margin-right: 16px; }
+  .foot-inner nav a:hover { color: #fff; }
+  .made-by { display: flex; align-items: center; gap: 8px; }
+  .made-by .mini-photo { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #ff3b3b; flex: 0 0 auto; }
+  .made-by b { color: #f2f4fa; }
+</style>
+<link rel="stylesheet" href="upgrade.css?v=14">
+
+<style id="site-redesign-2026">
+/* ===== Whole-site redesign (30 Nov 2026): black page, left icon rail
+   that expands smoothly on hover and shows each section's name.
+   Purely visual/additive: no existing id, class or script is changed,
+   so every button keeps working exactly as before. */
+body { background:#000 !important; background-image:none !important; padding-left:76px; }
+header { background:rgba(0,0,0,.92) !important; border-bottom:1px solid #13131a !important; box-shadow:none !important; }
+.head-inner { display:none !important; }
+#search, #searchGames { background:#101017 !important; border:1px solid #23232e !important; border-radius:14px !important; }
+#search:focus, #searchGames:focus { border-color:#7c5cff !important; box-shadow:0 0 0 3px rgba(124,92,255,.22) !important; }
+.side-rail { position:fixed; left:0; top:0; bottom:0; width:76px; background:#000; border-right:1px solid #12121a; z-index:200; display:flex; flex-direction:column; align-items:stretch; padding:16px 0 20px; gap:8px; overflow:hidden; transition:width .28s cubic-bezier(.4,0,.2,1); }
+.side-rail:hover { width:228px; box-shadow:24px 0 48px rgba(0,0,0,.55); }
+.side-rail .rail-logo { margin:0 0 22px 15px; display:flex; align-items:center; gap:14px; text-decoration:none; flex-shrink:0; }
+.side-rail .rail-brand { width:42px; height:42px; flex:0 0 42px; border-radius:12px; background:linear-gradient(135deg,#ff3b3b,#ff8a5c); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; padding-left:3px; box-shadow:0 6px 18px rgba(255,59,59,.4); }
+.side-rail .rail-brand-text { color:#fff !important; font-size:17px !important; font-weight:800 !important; letter-spacing:.2px; }
+.side-rail .rail-item { position:relative; height:46px; border-radius:14px; display:flex; align-items:center; gap:14px; color:#8b8b96; text-decoration:none; margin:3px 8px 3px 15px; padding-left:11px; flex-shrink:0; transition:background .15s, color .15s; }
+.side-rail .rail-item svg { flex:0 0 23px; }
+.side-rail .rail-item:hover { color:#fff; background:#12121a; }
+.side-rail .rail-item.active { color:#fff; }
+.side-rail .rail-item.active::before { content:""; position:absolute; left:-15px; top:9px; width:3px; height:28px; border-radius:3px; background:#7c5cff; }
+.side-rail .rail-label { opacity:0; white-space:nowrap; font-size:14.5px; font-weight:700; color:inherit; transition:opacity .18s ease .05s; pointer-events:none; }
+.side-rail:hover .rail-label { opacity:1; }
+.side-rail .rail-spacer { flex:1; pointer-events:none; }
+button.chip.active, .tabs .tab.active, .chips button.active { background:rgba(124,92,255,.28) !important; border-color:#7c5cff !important; color:#fff !important; }
+@media (max-width:640px){
+  body { padding-left:64px; }
+  .side-rail { width:64px; }
+  .side-rail:hover { width:208px; }
+  .side-rail .rail-logo { margin-left:9px; }
+  .side-rail .rail-item { margin-left:9px; padding-left:10px; }
+  .side-rail .rail-item.active::before { left:-9px; }
+}
+</style>
+
+
+<style id="rail-fix-2">
+/* Rail robustness: stay above page overlays, and also expand when a
+   rail link has keyboard focus. */
+.side-rail { z-index:999 !important; }
+.side-rail:focus-within { width:228px; box-shadow:24px 0 48px rgba(0,0,0,.55); }
+.side-rail:focus-within .rail-label { opacity:1; }
+@media (max-width:640px){ .side-rail:focus-within { width:208px; } }
+/* Mobile (2 Dec 2026): on touch devices the rail must never expand on
+   hover/focus — same fix as Movies/Serials (30 Nov). The first
+   tap navigates instead of expanding, and the spacer can't swallow taps. */
+@media (hover: none) {
+  .side-rail:hover, .side-rail:focus-within { width:76px !important; box-shadow:none !important; }
+  .side-rail:hover .rail-label, .side-rail:focus-within .rail-label { opacity:0 !important; }
+}
+@media (hover: none) and (max-width:640px) {
+  .side-rail:hover, .side-rail:focus-within { width:64px !important; }
+}
+</style>
+
+
+<style id="premium-2026">
+/* ===== Premium polish (30 Nov 2026): smoother motion, glass rail,
+   soft glows, card lift. Visual only, no markup or script changes. */
+html { scroll-behavior:smooth; }
+body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+::selection { background:rgba(124,92,255,.45); color:#fff; }
+::-webkit-scrollbar { width:9px; height:9px; }
+::-webkit-scrollbar-track { background:#050507; }
+::-webkit-scrollbar-thumb { background:#26262f; border-radius:99px; border:2px solid #050507; }
+::-webkit-scrollbar-thumb:hover { background:#3a3a48; }
+@keyframes aatvPageIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+main { animation:aatvPageIn .55s cubic-bezier(.22,1,.36,1) both; }
+/* Glass rail, springier expand */
+.side-rail { background:rgba(5,5,9,.82) !important; backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); border-right:1px solid rgba(255,255,255,.07) !important; transition:width .38s cubic-bezier(.22,1,.36,1) !important; }
+.side-rail .rail-item { transition:background .25s, color .25s, transform .25s !important; }
+.side-rail .rail-item:hover { transform:translateX(2px); }
+.side-rail .rail-item.active { background:linear-gradient(90deg, rgba(124,92,255,.28), rgba(124,92,255,.05)); box-shadow:inset 0 0 0 1px rgba(124,92,255,.35), 0 4px 18px rgba(124,92,255,.18); }
+.side-rail .rail-label { transform:translateX(-4px); transition:opacity .25s ease .06s, transform .3s cubic-bezier(.22,1,.36,1) .06s !important; }
+.side-rail:hover .rail-label, .side-rail:focus-within .rail-label { transform:none; }
+.side-rail .rail-brand { transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s; }
+.side-rail .rail-logo:hover .rail-brand { transform:scale(1.07); box-shadow:0 8px 26px rgba(255,59,59,.55); }
+/* Pills and buttons: soft, springy */
+#browse-tabs .tab, #browse-genres .chip, button.chip, .tabs .tab { transition:all .25s cubic-bezier(.22,1,.36,1) !important; }
+#browse-tabs .tab:hover, #browse-genres .chip:hover, button.chip:hover, .tabs .tab:hover { transform:translateY(-1px); border-color:rgba(124,92,255,.65) !important; color:#fff !important; }
+#browse-tabs .tab.active, #browse-genres .chip.active { box-shadow:0 6px 22px rgba(124,92,255,.35); }
+/* Cards: lift, glow, image zoom */
+.card, .ep-card, .showcard { transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s !important; }
+.card:hover, .ep-card:hover, .showcard:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.07); }
+.card .poster img, .ep-card img, .showcard img { transition:transform .6s cubic-bezier(.22,1,.36,1) !important; }
+.card:hover .poster img, .ep-card:hover img, .showcard:hover img { transform:scale(1.06); }
+/* Search glow */
+#search, #searchGames, #streamSearch { transition:border-color .25s, box-shadow .25s !important; }
+#search:focus, #searchGames:focus, #streamSearch:focus { border-color:#7c5cff !important; box-shadow:0 0 0 4px rgba(124,92,255,.20), 0 8px 28px rgba(124,92,255,.12) !important; outline:none !important; }
+@media (prefers-reduced-motion: reduce){
+  html { scroll-behavior:auto; }
+  main { animation:none; }
+  .card, .ep-card, .showcard, .card .poster img, .ep-card img, .showcard img, .side-rail { transition:none !important; }
+}
+</style>
+
+<style id="rail-menu">
+/* Rail 3-dot menu (2 Dec 2026, revised): on mobile the side panel is
+   hidden completely so it takes no space; a floating 3-dot button at the
+   top-left opens it as a slide-in drawer. On desktop the rail stays as-is
+   (hover expands) and the button is hidden. */
+.rail-fab { display:none; }
+.side-rail.expanded, .side-rail.expanded:hover, .side-rail.expanded:focus-within { width:228px !important; box-shadow:24px 0 48px rgba(0,0,0,.55); }
+.side-rail.expanded .rail-label { opacity:1 !important; }
+@media (max-width:640px){
+  /* panel off-canvas, content uses the full width */
+  .side-rail { transform:translateX(-110%) !important; transition:transform .28s cubic-bezier(.4,0,.2,1), width .28s cubic-bezier(.4,0,.2,1) !important; }
+  .side-rail.expanded, .side-rail.expanded:hover, .side-rail.expanded:focus-within { width:208px !important; transform:none !important; }
+  body { padding-left:0 !important; }
+  /* search bars (Movies, Channels) start right of the 3-dot button so
+     nothing sits behind it */
+  .search-row { padding-left:64px !important; }
+  /* floating 3-dot at the top-left */
+  .rail-fab { display:flex !important; position:fixed; top:10px; left:10px; z-index:1000; width:44px; height:44px; border-radius:12px; background:rgba(10,10,16,.85); border:1px solid rgba(255,255,255,.14); color:#fff; font-size:22px; line-height:1; align-items:center; justify-content:center; cursor:pointer; font-family:inherit; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .rail-fab .rail-dots { flex:0 0 auto; text-align:center; font-size:22px; line-height:1; }
+}
+@media (hover:hover){ .rail-fab { display:none !important; } }
+</style>
+<link rel="preconnect" href="https://aayush-tv-minter.aayushjoshi592.workers.dev" crossorigin>
+<link rel="preconnect" href="https://mret.balenshah.tech" crossorigin>
+
+<meta name="theme-color" content="#090c12">
+<link rel="manifest" href="manifest.webmanifest">
+<style id="perf-20261216">
+/* Perf pass 16 Dec 2026: cheaper glass, transform-only hover
+   transitions, pause animations in hidden tabs, honour
+   reduced motion everywhere, no fixed-attachment repaint on
+   touch/small screens. No layout or behaviour change. */
+.side-rail{backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}
+.rail-fab{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card,.ep-card,.showcard{transition:transform .28s cubic-bezier(.22,1,.36,1)!important}
+.card .poster img,.ep-card img,.showcard img{transition:transform .4s cubic-bezier(.22,1,.36,1)!important}
+html.perf-hidden *,html.perf-hidden *::before,html.perf-hidden *::after{animation-play-state:paused!important}
+@media (hover:none),(max-width:760px){body{background-attachment:scroll}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto!important}main{animation:none!important}}
+header{backdrop-filter:blur(8px) saturate(1.25);-webkit-backdrop-filter:blur(8px) saturate(1.25)}
+.grid-row{contain:layout style}
+.ep-card{content-visibility:auto;contain-intrinsic-size:auto 190px}
+.ep-card:hover .poster{transform:none}
+.ep-card .live-dot{backdrop-filter:none;-webkit-backdrop-filter:none}
+</style>
+<link rel="stylesheet" href="redesign.css?v=35">
+<script>/* v6 app shell: ?embed=1 hides duplicate chrome (redesign.css)
+   and routes section links to the shell. Standalone pages are
+   untouched. No playback/search logic here. */
+(function(){try{
+var MAP={"index.html":"home","channels.html":"channels","movies.html":"movies",
+"entertainment.html":"serials","india.html":"latent",
+"scoreboard.html":"live","streams.html":"streams"};
+var FILE={home:"index.html",channels:"channels.html",movies:"movies.html",
+serials:"entertainment.html",latent:"india.html",live:"scoreboard.html",streams:"streams.html"};
+window.addEventListener("message",function(e){
+ if(e.origin!==location.origin||!e.data||e.data.type!=="aatv-nav"||!FILE[e.data.view])return;
+ if(window.parent!==window){window.parent.postMessage(e.data,location.origin);return;}
+ location.href=FILE[e.data.view]+(e.data.query?"?"+e.data.query:(e.data.game?"?game="+encodeURIComponent(e.data.game):""));});
+if(new URLSearchParams(location.search).get("embed")!=="1")return;
+var page=(location.pathname.split("/").pop()||"").replace(/\.html$/,"");
+document.documentElement.classList.add("embed");
+if(page)document.documentElement.classList.add("embed-"+page);
+if(window.parent===window)return;
+document.addEventListener("click",function(e){
+ if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+ if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+ var u;try{u=new URL(a.getAttribute("href"),location.href);}catch(_){return;}
+ if(u.origin!==location.origin)return;
+ var f=u.pathname.split("/").pop(),v=MAP[f];
+ if(!v)return;
+ if(f===location.pathname.split("/").pop()&&u.hash)return;
+ e.preventDefault();
+ u.searchParams.delete("embed");window.parent.postMessage({type:"aatv-nav",view:v,game:u.searchParams.get("game")||"",query:u.searchParams.toString()},location.origin);});
+}catch(_){}})();</script>
+</head>
+<body>
+<h1 style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">India's Got Latent — Aayush TV</h1>
+<script>
+/* AUDIT-FIX 2026-12-05 (BUG-04/07): global 15s fetch timeout - no request may hang this page forever. Respects caller-provided AbortSignals. */
+(function () {
+  var origFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    init = init || {};
+    if (init.signal) return origFetch(input, init);
+    var ctl = new AbortController();
+    var t = setTimeout(function () { ctl.abort(); }, 15000);
+    init.signal = ctl.signal;
+    /* Timeout covers the BODY read too, not just headers: fetch()
+       resolves at headers, so clearing the timer there let a stalled
+       r.json() hang forever. Keep it armed until a body reader
+       settles (or it aborts at 15s if the body is never read). */
+    return origFetch(input, init).then(function (res) {
+      ["json", "text", "arrayBuffer", "blob", "formData"].forEach(function (m) {
+        if (typeof res[m] !== "function") return;
+        var orig = res[m].bind(res);
+        try { res[m] = function () { return orig().finally(function () { clearTimeout(t); }); }; } catch (e) { /* timer still aborts at 15s */ }
+      });
+      return res;
+    }, function (err) { clearTimeout(t); throw err; });
+  };
+})();
+</script>
+
+<button type="button" class="rail-fab" aria-label="Open menu" aria-expanded="false" title="Menu"><span class="rail-dots" aria-hidden="true">&#8942;</span></button>
+<aside class="side-rail" aria-label="Sections">
+  <a class="rail-logo" href="index.html" title="Aayush TV"><span class="rail-brand">&#9654;</span><span class="rail-label rail-brand-text">Aayush TV</span></a>
+  <a class="rail-item" href="index.html"  title="Home"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="rail-label">Home</span></a>
+  <a class="rail-item" href="channels.html"  title="Channels"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></svg><span class="rail-label">Channels</span></a>
+  <a class="rail-item" href="movies.html"  title="Movies"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v12H4z"/><path d="M4 8l1.5-4h13L20 8"/><path d="M9 4l-1.5 4M15 4l-1.5 4"/></svg><span class="rail-label">Movies</span></a>
+  <a class="rail-item" href="entertainment.html"  title="TV Serials"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v14M16 5v14"/></svg><span class="rail-label">TV Serials</span></a>
+  <a class="rail-item active" href="india.html"  title="India's Got Latent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="rail-label">India's Got Latent</span></a>
+  <div class="rail-spacer"></div>
+  <a class="rail-item" href="scoreboard.html"  title="Live Sports"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2zM12 3v4M20.5 9.5 17 9.2M17.5 19.5l-2.4-2.9M6.5 19.5 8.9 16.6M3.5 9.5 7 9.2"/></svg><span class="rail-label">Live Sports</span></a>
+</aside>
+
+<header>
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span>▶</span> Aayush TV</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    <nav class="main-nav" id="mobileNav">
+      <button class="nav-close" type="button" aria-label="Close menu">✕</button>
+
+      <a href="index.html">🏠 Home</a>
+      <a href="channels.html">📺 Channels</a>
+      <a href="movies.html">🎬 Movies</a>
+      <a href="entertainment.html">📺 TV Serials</a>
+      <a href="india.html" class="active">🇮🇳 India's Got Latent</a>
+      <a href="scoreboard.html">🏏 Live Sports</a>
+    </nav>
+  </div>
+</header>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+
+<main>
+  <div id="ep-player" role="region" aria-label="Episode player">
+    <div class="p-head">
+      <div class="p-title" id="ep-title"></div>
+      <button class="p-close" type="button" onclick="stopPlayer()">✕ Close</button>
+    </div>
+    <div id="ep-screen"></div>
+    <div id="ep-note" role="status" aria-live="polite">Tap a card — it plays here.</div>
+  </div>
+
+  <div class="hero">
+    <h2>India's Got <em>Latent</em></h2>
+    <p>Samay Raina's comedy talent show — 44 episodes here: Season 1, Season 2, bonus, behind-the-scenes and specials. 38 play directly in this site's player (marked Direct); 6 play from the official channel. Tap a card and it plays here.</p>
+  </div>
+
+  <input class="page-search" id="page-search" type="search" placeholder="Search episodes — EP10, Rakhi, Bonus…" aria-label="Search episodes — EP10, Rakhi, Bonus…" autocomplete="off">
+  <div class="search-none" id="search-none" role="status">No matches.</div>
+  <div class="ep-filters" role="group" aria-label="Filter episodes by season">
+    <button type="button" class="ep-chip on" data-filter="all" aria-pressed="true">All (44)</button>
+    <button type="button" class="ep-chip" data-filter="bonus" aria-pressed="false">Bonus (9)</button>
+    <button type="button" class="ep-chip" data-filter="specials" aria-pressed="false">Specials (3)</button>
+    <button type="button" class="ep-chip" data-filter="season2" aria-pressed="false">Season 2 (10)</button>
+    <button type="button" class="ep-chip" data-filter="season1" aria-pressed="false">Season 1 (22)</button>
+  </div>
+  <div class="row-title" data-group-title="bonus">⭐ Bonus episodes (9)</div>
+  <div class="grid-row" data-group="bonus"><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus EP4 — Ayushmann Khurrana, Suhani Shah, Kullu, Rajat Sood" onclick="playLatent('6ab8f388c14cb415cd377a11', 'Bonus EP4 — Ayushmann Khurrana, Suhani Shah, Kullu, Rajat Sood')"><div class="poster"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://i.ytimg.com/vi/NQ6gWHMvna8/hqdefault.jpg" alt="Bonus EP4 — Ayushmann Khurrana, Suhani Shah, Kullu, Rajat Sood" style="width:100%;height:100%;object-fit:cover;display:block"><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus EP4 — Ayushmann Khurrana, Suhani Shah, Kullu, Rajat Sood</div><div class="sub">Season 2 • Bonus • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus EP3 — Deepak Kalal, Ravi Gupta, Agu Stanley" onclick="playLatent('6aa68187d576db122c00226f', 'Bonus EP3 — Deepak Kalal, Ravi Gupta, Agu Stanley')"><div class="poster"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://i.ytimg.com/vi/fzyL44FH2fI/hqdefault.jpg" alt="Bonus EP3 — Deepak Kalal, Ravi Gupta, Agu Stanley" style="width:100%;height:100%;object-fit:cover;display:block"><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus EP3 — Deepak Kalal, Ravi Gupta, Agu Stanley</div><div class="sub">Season 2 • Bonus • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus EP2 — Badshah, Sourav Joshi, Harssh Limbachiyaa, Rajat Sood" onclick="playLatent('6a79d5f8e611d23b16b21d63', 'Bonus EP2 — Badshah, Sourav Joshi, Harssh Limbachiyaa, Rajat Sood')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Bonus EP2</span><span class="pf-title">Bonus EP2 — Badshah, Sourav Joshi, Harssh Limbachiyaa, Rajat Sood</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus EP2 — Badshah, Sourav Joshi, Harssh Limbachiyaa, Rajat Sood</div><div class="sub">Season 2 • Bonus • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus EP1 — Raghav Juyal, Munawar, Niharika NM, Rohan Joshi" onclick="playLatent('6a6771299e17237ef9696702', 'Bonus EP1 — Raghav Juyal, Munawar, Niharika NM, Rohan Joshi')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Bonus EP1</span><span class="pf-title">Bonus EP1 — Raghav Juyal, Munawar, Niharika NM, Rohan Joshi</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus EP1 — Raghav Juyal, Munawar, Niharika NM, Rohan Joshi</div><div class="sub">Season 2 • Bonus • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus Clip — Karan Aujla, Tanmay Bhat, Gurleen Pannu, Rahul Dua" onclick="playLatent('6a6f8f217112c4615867f8a8', 'Bonus Clip — Karan Aujla, Tanmay Bhat, Gurleen Pannu, Rahul Dua')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Bonus Clip</span><span class="pf-title">Bonus Clip — Karan Aujla, Tanmay Bhat, Gurleen Pannu, Rahul Dua</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus Clip — Karan Aujla, Tanmay Bhat, Gurleen Pannu, Rahul Dua</div><div class="sub">Season 2 • Bonus • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play BTS 04 — Karan Aujla, Tanmay Bhat, Gurleen Pannu, Rahul Dua" onclick="playLatent('6a76ebfabde0880a224707d6', 'BTS 04 — Karan Aujla, Tanmay Bhat, Gurleen Pannu, Rahul Dua')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">BTS 04</span><span class="pf-title">BTS 04 — Karan Aujla, Tanmay Bhat, Gurleen Pannu, Rahul Dua</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">BTS 04 — Karan Aujla, Tanmay Bhat, Gurleen Pannu, Rahul Dua</div><div class="sub">Season 2 • Bonus • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play BTS 03 — Raghu Ram, Tanmay Bhat, Vishal Dadlani" onclick="playLatent('6a6765b27e26e1158fe969dc', 'BTS 03 — Raghu Ram, Tanmay Bhat, Vishal Dadlani')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">BTS 03</span><span class="pf-title">BTS 03 — Raghu Ram, Tanmay Bhat, Vishal Dadlani</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">BTS 03 — Raghu Ram, Tanmay Bhat, Vishal Dadlani</div><div class="sub">Season 2 • Bonus • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play BTS 02 — Chandan Prabhakar, Harssh Limbachyaa, Kiku Sharda" onclick="playLatent('6a4a0a800909a02b8128bd83', 'BTS 02 — Chandan Prabhakar, Harssh Limbachyaa, Kiku Sharda')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">BTS 02</span><span class="pf-title">BTS 02 — Chandan Prabhakar, Harssh Limbachyaa, Kiku Sharda</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">BTS 02 — Chandan Prabhakar, Harssh Limbachyaa, Kiku Sharda</div><div class="sub">Season 2 • Bonus • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play BTS 01 — Alia Bhatt, Sharvari, Ashish Solanki" onclick="playLatent('6a4aace463598c4c04e00d80', 'BTS 01 — Alia Bhatt, Sharvari, Ashish Solanki')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">BTS 01</span><span class="pf-title">BTS 01 — Alia Bhatt, Sharvari, Ashish Solanki</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">BTS 01 — Alia Bhatt, Sharvari, Ashish Solanki</div><div class="sub">Season 2 • Bonus • Direct</div></div></div>
+
+  <div class="row-title" data-group-title="specials">🎤 Specials (3)</div>
+  <div class="grid-row" data-group="specials"><div class="ep-card" tabindex="0" role="button" aria-label="Play Still Alive — Samay Raina — stand-up special" onclick="playEp('LhpZJwUboeI', 'Still Alive — Samay Raina — stand-up special')"><div class="poster"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://i.ytimg.com/vi/LhpZJwUboeI/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Still Alive — Samay Raina — stand-up special</div><div class="sub">Stand-up special • Official channel</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Still Alive — Mumbai Documentary" onclick="playLatent('6a90552dc818bd75d4b2eff5', 'Still Alive — Mumbai Documentary')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Still Alive</span><span class="pf-title">Still Alive — Mumbai Documentary</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Still Alive — Mumbai Documentary</div><div class="sub">Documentary • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Talk Show Segment 01 — Samay Raina, BeerBiceps" onclick="playLatent('69f62c839e653d7783a6d1d5', 'Talk Show Segment 01 — Samay Raina, BeerBiceps')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Talk Show Segment 01</span><span class="pf-title">Talk Show Segment 01 — Samay Raina, BeerBiceps</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Talk Show Segment 01 — Samay Raina, BeerBiceps</div><div class="sub">Talk show • Direct</div></div></div>
+
+  <div class="row-title" data-group-title="season2">🔴 Season 2 (10)</div>
+  <!-- Labels renumbered to content order (EP10..EP1, newest first): the list previously showed EP9 twice, EP6 twice and no EP8. Episode ids/posters unchanged. -->
+  <div class="grid-row" data-group="season2"><div class="ep-card" tabindex="0" role="button" aria-label="Play EP10 — Raftaar, Balraj Ghai, Sahil Kale" onclick="playLatent('6af9c4955d30a00d59e0d97b', 'EP10 — Raftaar, Balraj Ghai, Sahil Kale')"><div class="poster"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://i.ytimg.com/vi/CswOUBuokjo/hqdefault.jpg" alt="EP10 — Raftaar, Balraj Ghai, Sahil Kale" style="width:100%;height:100%;object-fit:cover;display:block"><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP10 — Raftaar, Balraj Ghai, Sahil Kale</div><div class="sub">Season 2 • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP9 — Huma Qureshi, Krushna Abhishek, Aashish Solanki, Balraj Ghai" onclick="playLatent('6af71a2ef8ad2a174208fde1', 'EP9 — Huma Qureshi, Krushna Abhishek, Aashish Solanki, Balraj Ghai')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP9</span><span class="pf-title">EP9 — Huma Qureshi, Krushna Abhishek, Aashish Solanki, Balraj Ghai</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP9 — Huma Qureshi, Krushna Abhishek, Aashish Solanki, Balraj Ghai</div><div class="sub">Season 2 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP8 — Nawazuddin Siddiqui, Bhuvan Bam, Mukesh Chhabra, Kaustubh Agarwal" onclick="playLatent('6aad50f97039736e7082266c', 'EP8 — Nawazuddin Siddiqui, Bhuvan Bam, Mukesh Chhabra, Kaustubh Agarwal')"><div class="poster"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://i.ytimg.com/vi/rkKZIMPecRA/hqdefault.jpg" alt="EP8 — Nawazuddin Siddiqui, Bhuvan Bam, Mukesh Chhabra, Kaustubh Agarwal" style="width:100%;height:100%;object-fit:cover;display:block"><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP8 — Nawazuddin Siddiqui, Bhuvan Bam, Mukesh Chhabra, Kaustubh Agarwal</div><div class="sub">Season 2 • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP7 — Varun Dhawan, Medha Shankar, Nishant Tanwar, Sharon Verma" onclick="playLatent('6a9ad189a0818f1f0a6267df', 'EP7 — Varun Dhawan, Medha Shankar, Nishant Tanwar, Sharon Verma')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP7</span><span class="pf-title">EP7 — Varun Dhawan, Medha Shankar, Nishant Tanwar, Sharon Verma</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP7 — Varun Dhawan, Medha Shankar, Nishant Tanwar, Sharon Verma</div><div class="sub">Season 2 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP6 — Rakhi Sawant, Ashneer Grover, Kushagra Srivastava" onclick="playLatent('6a9d7adc5882d566ebfc00e6', 'EP6 — Rakhi Sawant, Ashneer Grover, Kushagra Srivastava')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP6</span><span class="pf-title">EP6 — Rakhi Sawant, Ashneer Grover, Kushagra Srivastava</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP6 — Rakhi Sawant, Ashneer Grover, Kushagra Srivastava</div><div class="sub">Season 2 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP5 — Orry, Archana Puran Singh, Sharon Verma, Nishant Suri" onclick="playEp('VJ9VC9OqdAA', 'EP5 — Orry, Archana Puran Singh, Sharon Verma, Nishant Suri')"><div class="poster"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://i.ytimg.com/vi/VJ9VC9OqdAA/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP5 — Orry, Archana Puran Singh, Sharon Verma, Nishant Suri</div><div class="sub">Season 2 • Official channel</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP4 — Karan Aujla, Tanmay Bhat, Gurleen Pannu, Rahul Dua" onclick="playEp('B6NVvtIz9_Q', 'EP4 — Karan Aujla, Tanmay Bhat, Gurleen Pannu, Rahul Dua')"><div class="poster"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://i.ytimg.com/vi/B6NVvtIz9_Q/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP4 — Karan Aujla, Tanmay Bhat, Gurleen Pannu, Rahul Dua</div><div class="sub">Season 2 • Official channel</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP3 — Raghu Ram, Vishal Dadlani, Tanmay Bhat, Yashraj Mukhate" onclick="playEp('aSR1tndcaLE', 'EP3 — Raghu Ram, Vishal Dadlani, Tanmay Bhat, Yashraj Mukhate')"><div class="poster"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://i.ytimg.com/vi/aSR1tndcaLE/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP3 — Raghu Ram, Vishal Dadlani, Tanmay Bhat, Yashraj Mukhate</div><div class="sub">Season 2 • Official channel</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP2 — Harssh Limbachiya, Kiku Sharda, Chandan Prabhakar" onclick="playEp('c35fpGWqXnk', 'EP2 — Harssh Limbachiya, Kiku Sharda, Chandan Prabhakar')"><div class="poster"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://i.ytimg.com/vi/c35fpGWqXnk/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP2 — Harssh Limbachiya, Kiku Sharda, Chandan Prabhakar</div><div class="sub">Season 2 • Official channel</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP1 — Alia Bhatt, Sharvari, Ashish Solanki" onclick="playEp('eHTXQW58WhA', 'EP1 — Alia Bhatt, Sharvari, Ashish Solanki')"><div class="poster"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://i.ytimg.com/vi/eHTXQW58WhA/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP1 — Alia Bhatt, Sharvari, Ashish Solanki</div><div class="sub">Season 2 • Official channel</div></div></div>
+
+  <div class="row-title" data-group-title="season1">📼 Season 1 (22)</div>
+  <p class="hint" style="margin-top:0">Season 1 left YouTube in February 2025 — these play here from the archive.</p>
+  <div class="grid-row" data-group="season1"><div class="ep-card" tabindex="0" role="button" aria-label="Play EP12 — Rakhi Sawant, Ashish Solanki" onclick="playLatent('6a49676ce935fd57e597eaa8', 'EP12 — Rakhi Sawant, Ashish Solanki')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP12</span><span class="pf-title">EP12 — Rakhi Sawant, Ashish Solanki</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP12 — Rakhi Sawant, Ashish Solanki</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP11 — Bharti Singh, Haarsh Limbachiyaa" onclick="playLatent('6a49676c4274763d6c8713cf', 'EP11 — Bharti Singh, Haarsh Limbachiyaa')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP11</span><span class="pf-title">EP11 — Bharti Singh, Haarsh Limbachiyaa</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP11 — Bharti Singh, Haarsh Limbachiyaa</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP10 — Raghu Ram, Tanmay Bhat" onclick="playLatent('6a49676c23afe77917dc5943', 'EP10 — Raghu Ram, Tanmay Bhat')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP10</span><span class="pf-title">EP10 — Raghu Ram, Tanmay Bhat</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP10 — Raghu Ram, Tanmay Bhat</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP9 — Deepak Kalal, Manan Desai" onclick="playLatent('6a49676c2b36b8295078df6d', 'EP9 — Deepak Kalal, Manan Desai')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP9</span><span class="pf-title">EP9 — Deepak Kalal, Manan Desai</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP9 — Deepak Kalal, Manan Desai</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP8 — Poonam Pandey, Vidit C" onclick="playLatent('6a49676b2e8cca26baa7d2e7', 'EP8 — Poonam Pandey, Vidit C')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP8</span><span class="pf-title">EP8 — Poonam Pandey, Vidit C</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP8 — Poonam Pandey, Vidit C</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP7 — Ravi Gupta, Rahgir" onclick="playLatent('6a49676cdbaaca2133ee721b', 'EP7 — Ravi Gupta, Rahgir')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP7</span><span class="pf-title">EP7 — Ravi Gupta, Rahgir</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP7 — Ravi Gupta, Rahgir</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP6 — Vipul Goyal, Joke Singh" onclick="playLatent('6a49676c5ec2671d97cf1dd3', 'EP6 — Vipul Goyal, Joke Singh')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP6</span><span class="pf-title">EP6 — Vipul Goyal, Joke Singh</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP6 — Vipul Goyal, Joke Singh</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP5 — Kunal Kamra, Atul Khatri" onclick="playLatent('6a49676c62393b16a55735c0', 'EP5 — Kunal Kamra, Atul Khatri')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP5</span><span class="pf-title">EP5 — Kunal Kamra, Atul Khatri</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP5 — Kunal Kamra, Atul Khatri</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP4 — Maheep Singh" onclick="playLatent('6a49676c98fe8b6afe50e2a7', 'EP4 — Maheep Singh')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP4</span><span class="pf-title">EP4 — Maheep Singh</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP4 — Maheep Singh</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP3 — Urfi Javed, Ashish Solanki" onclick="playLatent('6a49676c8aaeb63c7a4ef62c', 'EP3 — Urfi Javed, Ashish Solanki')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP3</span><span class="pf-title">EP3 — Urfi Javed, Ashish Solanki</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP3 — Urfi Javed, Ashish Solanki</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP2 — GamerFleet" onclick="playLatent('6a49676cb912b9327f5a4bf5', 'EP2 — GamerFleet')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP2</span><span class="pf-title">EP2 — GamerFleet</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP2 — GamerFleet</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play EP1 — Raftaar" onclick="playLatent('6a49676cf134a535fd386918', 'EP1 — Raftaar')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">EP1</span><span class="pf-title">EP1 — Raftaar</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">EP1 — Raftaar</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus 8 — Raghu Ram" onclick="playLatent('6a49676b4274763d6c87135a', 'Bonus 8 — Raghu Ram')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Bonus 8</span><span class="pf-title">Bonus 8 — Raghu Ram</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus 8 — Raghu Ram</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus 7 — Deepak Kalal" onclick="playLatent('6a49676cfb0e2d59c3fe99e8', 'Bonus 7 — Deepak Kalal')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Bonus 7</span><span class="pf-title">Bonus 7 — Deepak Kalal</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus 7 — Deepak Kalal</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus 6 — Ranveer Allahbadia" onclick="playLatent('6a49676c23afe77917dc5942', 'Bonus 6 — Ranveer Allahbadia')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Bonus 6</span><span class="pf-title">Bonus 6 — Ranveer Allahbadia</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus 6 — Ranveer Allahbadia</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus 5 — Rohan Joshi" onclick="playLatent('6a49676c19429418c7a0165c', 'Bonus 5 — Rohan Joshi')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Bonus 5</span><span class="pf-title">Bonus 5 — Rohan Joshi</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus 5 — Rohan Joshi</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus 4 — Seedhe Maut, Madhur Virli" onclick="playLatent('6a49676c8000507d4d256380', 'Bonus 4 — Seedhe Maut, Madhur Virli')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Bonus 4</span><span class="pf-title">Bonus 4 — Seedhe Maut, Madhur Virli</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus 4 — Seedhe Maut, Madhur Virli</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus 3 — Avika Gor" onclick="playLatent('6a49676c98fe8b6afe50e356', 'Bonus 3 — Avika Gor')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Bonus 3</span><span class="pf-title">Bonus 3 — Avika Gor</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus 3 — Avika Gor</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus 2 — Badshah, Siddhant Chaturvedi" onclick="playLatent('6a49676c8aaeb63c7a4ef667', 'Bonus 2 — Badshah, Siddhant Chaturvedi')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Bonus 2</span><span class="pf-title">Bonus 2 — Badshah, Siddhant Chaturvedi</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus 2 — Badshah, Siddhant Chaturvedi</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Bonus 1 — Arpit Bala" onclick="playLatent('6a49676c58c3b629cc87178d', 'Bonus 1 — Arpit Bala')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Bonus 1</span><span class="pf-title">Bonus 1 — Arpit Bala</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Bonus 1 — Arpit Bala</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Discarded 1 — Aakash Gupta, Anubhav Bassi" onclick="playLatent('6a49676c5e72ba3125ce81a6', 'Discarded 1 — Aakash Gupta, Anubhav Bassi')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Discarded 1</span><span class="pf-title">Discarded 1 — Aakash Gupta, Anubhav Bassi</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Discarded 1 — Aakash Gupta, Anubhav Bassi</div><div class="sub">Season 1 • Archive • Direct</div></div><div class="ep-card" tabindex="0" role="button" aria-label="Play Deleted Footage" onclick="playLatent('6a49676c63598c4c04197757', 'Deleted Footage')"><div class="poster"><span class="poster-fallback" aria-hidden="true"><span class="pf-big">Deleted Footage</span><span class="pf-title">Deleted Footage</span></span><span class="live-dot" style="color:#fff;border-color:rgba(255,255,255,.4)">▶ PLAY</span></div><div class="name">Deleted Footage</div><div class="sub">Season 1 • Archive • Direct</div></div></div>
+
+
+  <p class="hint">New episodes are added here after they release — this list is updated by hand, not automatically.</p>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div><b>▶ Aayush TV</b> — free live TV, sports &amp; movies.</div>
+    <nav><a href="channels.html">Channels</a><a href="movies.html">Movies</a><a href="entertainment.html">TV Serials</a><a href="india.html">India's Got Latent</a><a href="scoreboard.html">Live Sports</a></nav>
+    <div class="made-by"><div class="mini-photo aayush-photo" role="img" aria-label="Aayush Joshi"></div><span>Made by <b>Aayush Joshi</b></span></div>
+    <div>© 2026 Aayush TV</div>
+  </div>
+</footer>
+<script src="upgrade.js?v=15" defer></script>
+
+<script>
+/* India's Got Latent — full archive.
+   The first five Season 2 episodes + the special play as official
+   YouTube embeds (verified live 20 Nov 2026 on Samay Raina's channel).
+   Everything else plays directly through the site's own resolver,
+   /api/latent (aayush-tv-minter):
+   it mints a fresh signed video link per play, so nothing here goes
+   stale. Season 1 left YouTube in Feb 2025 and has no official copy. */
+var RESOLVER = 'https://aayush-tv-minter.aayushjoshi592.workers.dev/api/latent';
+var playGen = 0; // generation token: bumped on every play/close, so a late resolve cannot hijack a newer selection or inject autoplay into a closed panel
+function playEp(yt, title) {
+  playGen++; // switching to an embed invalidates any in-flight playLatent fetch
+  document.getElementById('ep-note').textContent = "Plays here, straight from the show's official channel.";
+  var p = document.getElementById('ep-player');
+  document.getElementById('ep-title').textContent = title;
+  document.getElementById('ep-screen').innerHTML =
+    '<iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0" ' +
+    'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+    'allow="fullscreen *; autoplay; encrypted-media; picture-in-picture" allowfullscreen title="' + title.replace(/"/g, '&quot;') + '"></iframe>';
+  p.classList.add('show');
+  p.scrollIntoView({ behavior: 'auto', block: 'start' });
+}
+function playLatent(id, title) {
+  var gen = ++playGen;
+  document.getElementById('ep-note').textContent = 'Plays directly here — a fresh link is fetched for each play.';
+  var p = document.getElementById('ep-player');
+  document.getElementById('ep-title').textContent = title;
+  var screen = document.getElementById('ep-screen');
+  screen.innerHTML = '<div class="offline-box" role="status" aria-live="polite"><div class="big">Loading the episode…</div><p>Fetching a fresh link.</p></div>';
+  p.classList.add('show');
+  p.scrollIntoView({ behavior: 'auto', block: 'start' });
+  window._escAttr = window._escAttr || function (t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }; // AUDIT-FIX 2026-12-05 (BUG-15)
+    fetch(RESOLVER + '?id=' + encodeURIComponent(id))
+    .then(function (r) { if (gen !== playGen) return null; return r.json(); })
+    .then(function (d) {
+      if (gen !== playGen) return; // closed or superseded while resolving: do not inject autoplay
+      if (!d || !d.streams || !d.streams.length) throw new Error('no streams');
+      // BUGFIX 2026-12-11: sort quality buttons highest first
+      // (4k/2k were last), but start playback at best <=1080p
+      // so a 4k stream does not stall the first play.
+      var qOf = function (s) { var m = String(s.type || '').toLowerCase().match(/(\d+)\s*(k|p)/); if (!m) return 0; return m[2] === 'k' ? parseInt(m[1], 10) * 1000 : parseInt(m[1], 10); };
+      var streams = d.streams.slice().sort(function (a, b) { return qOf(b) - qOf(a); });
+      var startIdx = 0;
+      for (var si = 0; si < streams.length; si++) { if (qOf(streams[si]) <= 1080) { startIdx = si; break; } }
+      var btns = streams.map(function (s, i) {
+        return '<button type="button" class="psrc' + (i === startIdx ? ' active' : '') + '" aria-pressed="' + (i === startIdx) + '" data-url="' + window._escAttr(s.url) + '">' + (s.type || 'play') + '</button>';
+      }).join('');
+      screen.innerHTML =
+        '<div class="p-srcs"><span class="q-label">Quality</span>' + btns + '</div>' +
+        '<video id="latent-video" controls autoplay playsinline aria-label="Episode video" src="' + window._escAttr(streams[startIdx].url) + '"></video>';
+      screen.querySelectorAll('.psrc').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (gen !== playGen || b.classList.contains('active')) return;
+          screen.querySelectorAll('.psrc').forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+          b.classList.add('active');
+          b.setAttribute('aria-pressed', 'true');
+          var v = document.getElementById('latent-video');
+          if (!v) return;
+          var t = v.currentTime || 0;
+          var wasPaused = v.paused;
+          // Restore position only once the new source's metadata is in:
+          // setting currentTime immediately after src is discarded by
+          // the load, which restarted the episode from 0.
+          v.addEventListener('loadedmetadata', function () {
+            if (gen !== playGen) return;
+            try { v.currentTime = Math.min(t, v.duration || t); } catch (e) { /* keep 0 */ }
+            if (wasPaused) { v.pause(); }
+            else { var p = v.play(); if (p && p.catch) p.catch(function () { /* user taps play */ }); }
+          }, { once: true });
+          v.src = b.getAttribute('data-url');
+          v.load();
+        });
+      });
+    })
+    .catch(function () {
+      if (gen !== playGen) return; // stale failure must not overwrite a newer selection / closed panel
+      screen.innerHTML = '<div class="offline-box" role="alert"><div class="big">Couldn\u2019t load this episode right now</div><p>The archive didn\u2019t answer. Try again in a moment.</p><p><a href="#" onclick="playLatent(\'' + id + '\', \'' + title.replace(/'/g, "\\'") + '\'); return false;">Try again</a></p></div>';
+    });
+}
+function stopPlayer() {
+  playGen++; // invalidate any in-flight resolve
+  document.getElementById('ep-player').classList.remove('show');
+  document.getElementById('ep-screen').innerHTML = '';
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var card = (e.target && e.target.closest) ? e.target.closest('.ep-card') : null;
+  if (!card) return;
+  e.preventDefault();
+  card.click();
+});
+</script>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'), nav=document.querySelector('nav.main-nav'), overlay=document.getElementById('navOverlay'), closeBtn=document.querySelector('.nav-close');
+  if(!btn||!nav) return;
+  function setOpen(open){
+    nav.classList.toggle('open',open);
+    if(overlay) overlay.classList.toggle('show',open);
+    document.body.classList.toggle('nav-open',open);
+    btn.setAttribute('aria-expanded', open?'true':'false');
+  }
+  btn.addEventListener('click',function(){ setOpen(!nav.classList.contains('open')); });
+  if(closeBtn) closeBtn.addEventListener('click',function(){ setOpen(false); });
+  if(overlay) overlay.addEventListener('click',function(){ setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setOpen(false); });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setOpen(false); }); });
+})();
+</script>
+
+<!-- BUGFIX 2026-12-11: dead rail-search handler removed (no such element) -->
+
+<script>
+/* Rail 3-dot menu (2 Dec 2026): tap to expand the side panel with labels. */
+(function(){var rail=document.querySelector('.side-rail'),btn=document.querySelector('.rail-fab');if(!rail||!btn)return;var dots=btn.querySelector('.rail-dots');function set(open){rail.classList.toggle('expanded',open);btn.setAttribute('aria-expanded',open?'true':'false');btn.setAttribute('aria-label',open?'Close menu':'Expand menu');if(dots)dots.textContent=open?'\u2715':'\u22EE';}btn.addEventListener('click',function(e){e.stopPropagation();set(!rail.classList.contains('expanded'));});rail.querySelectorAll('a.rail-item').forEach(function(a){a.addEventListener('click',function(){set(false);});});document.addEventListener('click',function(e){if(rail.classList.contains('expanded')&&!rail.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+</script>
+<script>
+/* AUDIT-FIX 2026-12-05 (BUG-15): remove duplicate episode cards */
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".grid-row").forEach(function (row) {
+    var seen = {};
+    row.querySelectorAll(".ep-card").forEach(function (card) {
+      var oc = card.getAttribute("onclick") || "";
+      var m = oc.match(/playLatent\('[^']*',\s*'((?:[^'\\]|\\.)*)'\)/);
+      var key = m ? m[1] : card.textContent.trim();
+      if (seen[key]) { card.remove(); } else { seen[key] = 1; }
+    });
+  });
+});
+</script>
+
+<script>
+/* BUGFIX 2026-12-11: filter tiles/cards by text; hide empty section titles */
+(function(){
+  var input=document.getElementById('page-search'); if(!input) return;
+  var none=document.getElementById('search-none');
+  var groupFilter='all';
+  document.querySelectorAll('.ep-chip[data-filter]').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      groupFilter=chip.getAttribute('data-filter');
+      document.querySelectorAll('.ep-chip[data-filter]').forEach(function(x){
+        var on=x===chip; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false');
+      });
+      apply();
+    });
+  });
+  function apply(){
+    var q=input.value.trim().toLowerCase().replace(/\s+/g,' ');
+    var visible=0;
+    document.querySelectorAll('.ep-card').forEach(function(c){
+      var row=c.closest('.grid-row');
+      var grp=c.getAttribute('data-group') || (row && row.getAttribute('data-group')) || 'all';
+      var hit=(groupFilter==='all' || grp===groupFilter) && (!q || c.textContent.toLowerCase().replace(/\s+/g,' ').indexOf(q)>-1);
+      c.style.display=hit?'':'none'; if(hit) visible++;
+    });
+    document.querySelectorAll('.grid-row').forEach(function(row){
+      var any=false;
+      row.querySelectorAll('.ep-card').forEach(function(c){ if(c.style.display!=='none') any=true; });
+      row.style.display=any?'':'none';
+      var title=row.previousElementSibling;
+      while(title && !title.classList.contains('row-title')) title=title.previousElementSibling;
+      if(title) title.style.display=any?'':'none';
+    });
+    if(none) none.style.display=((q || groupFilter!=='all') && !visible)?'block':'none';
+  }
+  input.addEventListener('input',apply);
+  // Episode tiles render async: re-apply when grid changes
+  var grid=document.getElementById('live-grid');
+  if(grid && window.MutationObserver) new MutationObserver(function(){ if(input.value.trim()) apply(); }).observe(grid,{childList:true});
+})();
+</script>
+<script>
+/* Perf pass 16 Dec 2026: pause CSS animations while the tab is
+   hidden (see html.perf-hidden in the perf style block). */
+(function(){function s(){document.documentElement.classList.toggle("perf-hidden",document.hidden);}document.addEventListener("visibilitychange",s,{passive:true});s();})();
+</script>
+<script src="deeplink.js?v=34" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d7a0b4226e745fab89606bb180bae6d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

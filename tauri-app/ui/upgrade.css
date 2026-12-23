@@ -1,0 +1,379 @@
+/* ============================================================
+   Aayush TV — Upgrade Pack v1 (27 Nov 2026)
+   Shared polish + easier-watching layer for all section pages.
+   Loaded AFTER each page's own styles, so it only refines —
+   it never replaces a page's layout. Companion: upgrade.js
+   ============================================================ */
+
+/* ---------- global feel ---------- */
+html { scroll-behavior: smooth; }
+::selection { background: #ff3b3b; color: #fff; }
+body { -webkit-tap-highlight-color: transparent; }
+main { animation: atvFade .35s ease; }
+@keyframes atvFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  main { animation: none; }
+  * { transition: none !important; }
+}
+
+/* slim dark scrollbar with a red thumb */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0b0e14; }
+::-webkit-scrollbar-thumb { background: #2a3040; border-radius: 6px; border: 2px solid #0b0e14; }
+::-webkit-scrollbar-thumb:hover { background: #ff3b3b; }
+html { scrollbar-width: thin; scrollbar-color: #2a3040 #0b0e14; }
+
+/* clear keyboard focus everywhere */
+:focus-visible { outline: 2px solid #ff5252; outline-offset: 2px; border-radius: 6px; }
+
+/* header gets a stronger shadow once the page scrolls */
+header { transition: box-shadow .25s ease; }
+header.atv-scrolled { box-shadow: 0 12px 34px rgba(0,0,0,.55); }
+
+/* search boxes glow red when focused */
+#search:focus, input.search:focus {
+  border-color: #ff5252 !important;
+  box-shadow: 0 0 0 3px rgba(255,59,59,.22);
+  outline: none;
+}
+#search, input.search { transition: border-color .15s ease, box-shadow .15s ease; }
+
+/* ---------- cards & buttons feel ---------- */
+.card, .showcard, .tile { will-change: transform; }
+.card img, .showcard img { transition: transform .35s ease; }
+.card:hover img, .showcard:hover img { transform: scale(1.05); }
+button, .chip, nav.main-nav a, .switcher a { transition: transform .12s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease; }
+button:active, .chip:active { transform: scale(.97); }
+
+/* mobile: nav becomes one swipeable row instead of wrapping */
+@media (max-width: 640px) {
+  nav.main-nav { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 4px; scrollbar-width: none; }
+  nav.main-nav::-webkit-scrollbar { display: none; }
+  nav.main-nav a { white-space: nowrap; padding: 9px 13px; }
+  .head-inner { gap: 10px; padding: 12px 14px; }
+}
+
+/* ---------- player polish ---------- */
+#player-wrap, #playerWrap, #watch-wrap, #ep-player {
+  border-radius: 16px;
+}
+#player-wrap video, #playerWrap video, #watch-wrap video, #watch-wrap iframe,
+#ep-screen video, #ep-screen iframe, #frame-player {
+  box-shadow: 0 18px 50px rgba(0,0,0,.5);
+}
+
+/* ---------- player toolbar (buttons added by upgrade.js) ---------- */
+.atv-toolbar {
+  display: none; /* upgrade.js shows it while the player is open */
+  gap: 8px; flex-wrap: wrap; align-items: center;
+  margin: 10px 0 4px;
+  max-width: 100%; box-sizing: border-box;
+}
+#detail-panel .atv-toolbar, .show-sheet .atv-toolbar { width: 100%; }
+.atv-toolbar .atv-tlabel { font-size: 12px; font-weight: 800; letter-spacing: .6px; color: #9aa1b2; margin-right: 2px; }
+.atv-tbtn {
+  appearance: none; border: 1px solid #2a3040; background: #141a29; color: #e8eaf0;
+  font: 600 13px 'Inter', system-ui, sans-serif;
+  padding: 8px 13px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.atv-tbtn:hover { border-color: #ff3b3b; background: #1c2338; transform: translateY(-1px); }
+.atv-tbtn.on { background: linear-gradient(135deg, #ff3b3b, #ff5c5c); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(255,59,59,.4); }
+
+/* ---------- theater mode ---------- */
+body.atv-theater main { max-width: min(1560px, 97vw) !important; }
+body.atv-theater #player-wrap, body.atv-theater #playerWrap,
+body.atv-theater #watch-wrap, body.atv-theater #ep-player { width: 100%; }
+
+/* ---------- floating mini-player ---------- */
+.atv-mini {
+  position: fixed !important;
+  right: 12px; bottom: 12px;
+  width: min(360px, 74vw);
+  z-index: 9990;
+  background: #0d1119;
+  border: 1px solid rgba(255,59,59,.55);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.65), 0 0 24px rgba(255,59,59,.15);
+  padding: 6px;
+  margin: 0 !important;
+  cursor: pointer;
+  animation: atvMiniIn .25s ease;
+}
+@keyframes atvMiniIn { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+.atv-mini > *:not(.atv-keep):not(video):not(iframe):not(.atv-mini-bar):not(.atv-mini-resize) { display: none !important; }
+.atv-mini video, .atv-mini iframe { width: 100% !important; border-radius: 9px; display: block; }
+.atv-mini-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 2px 4px 6px; font-size: 12px; font-weight: 700; color: #cfd3dd;
+}
+.atv-mini-bar .atv-mini-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.atv-mini-bar button {
+  appearance: none; border: 1px solid #2a3040; background: #182134; color: #fff;
+  width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 13px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+.atv-mini-bar button:hover { border-color: #ff3b3b; background: #ff3b3b; }
+@media (max-width: 640px) {
+  .atv-mini { width: min(270px, 62vw); right: 8px; bottom: 8px; }
+}
+
+/* ---------- toast (seek / volume feedback) ---------- */
+.atv-toast {
+  position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(10px);
+  background: rgba(13,17,25,.92); color: #fff; border: 1px solid #2a3040;
+  font: 700 14px 'Inter', system-ui, sans-serif;
+  padding: 9px 16px; border-radius: 999px; z-index: 9999;
+  opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+.atv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* double-tap seek flash on the video itself */
+.atv-seekflash {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(0,0,0,.55); color: #fff; border-radius: 999px;
+  font: 800 15px 'Inter', system-ui, sans-serif; padding: 10px 14px;
+  pointer-events: none; z-index: 5; opacity: 0; transition: opacity .25s ease;
+}
+.atv-seekflash.show { opacity: 1; }
+
+/* ---------- back-to-top ---------- */
+.atv-top {
+  position: fixed; right: 14px; bottom: 14px; z-index: 9980;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid #2a3040; background: rgba(20,26,41,.92); color: #fff;
+  font-size: 18px; cursor: pointer; display: none;
+  align-items: center; justify-content: center;
+  box-shadow: 0 10px 26px rgba(0,0,0,.5); backdrop-filter: blur(8px);
+}
+.atv-top:hover { border-color: #ff3b3b; background: #ff3b3b; }
+.atv-top.show { display: inline-flex; }
+/* keep clear of the mini-player when both are on screen */
+body.atv-mini-on .atv-top { bottom: auto; top: 76px; }
+@media (max-width: 640px) {
+  .atv-toolbar { gap: 6px; }
+  .atv-tbtn { padding: 7px 10px; font-size: 12px; }
+  .atv-toolbar .atv-tlabel { width: 100%; margin: 0; }
+}
+
+/* ===== Player dialog layout fix (18 Dec 2026) =====
+   Toolbar must never become a flex sibling that squeezes the
+   Movies/Serials dialog panel into a narrow column. */
+#detail-wrap.open,#showView.open{flex-direction:column!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+#detail-wrap.open>#detail-panel,#showView.open>.show-sheet{flex:0 1 auto!important;width:min(980px,100%)!important;max-width:100%!important;min-width:0!important;margin-inline:auto!important;box-sizing:border-box!important}
+body.atv-theater #detail-wrap.open>#detail-panel,body.atv-theater #showView.open>.show-sheet{width:min(1280px,100%)!important}
+#detail-wrap.open>.atv-toolbar,#showView.open>.atv-toolbar{flex:0 0 auto!important;width:min(980px,100%)!important;max-width:100%!important;margin:10px auto 0!important;box-sizing:border-box!important}
+#detail-panel .atv-toolbar,.show-sheet .atv-toolbar{width:100%!important;max-width:100%!important;flex-wrap:wrap!important;box-sizing:border-box!important}
+#detail-panel #watch-wrap,.show-sheet #playerWrap{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#detail-panel #watch-wrap iframe,#detail-panel #watch-wrap video,#detail-panel .clean-wrap,
+.show-sheet #player:not([hidden]),.show-sheet #playerFrame{display:block!important;margin-inline:auto!important;width:min(100%,calc((100dvh - 240px)*16/9))!important;max-width:100%!important;aspect-ratio:16/9!important;max-height:calc(100dvh - 240px)!important;box-sizing:border-box!important}
+#detail-panel .watch-srcs,.show-sheet #playerBar,.show-sheet #serverBtns{display:flex!important;flex-wrap:wrap!important;gap:8px!important;max-width:100%!important;box-sizing:border-box!important}
+#detail-panel .wsrc,.show-sheet #serverBtns button{flex:0 1 auto!important;min-width:0!important;max-width:100%!important;white-space:normal!important}
+.atv-toolbar{flex-wrap:wrap!important;min-width:0!important}
+.atv-tbtn{flex:0 1 auto!important;min-width:0!important;white-space:nowrap}
+@media(max-width:640px){
+ #detail-wrap.open,#showView.open{padding:8px!important;justify-content:flex-start!important}
+ #detail-wrap.open>#detail-panel,#showView.open>.show-sheet{width:100%!important;max-height:calc(100dvh - 16px)!important}
+ #detail-panel #watch-wrap iframe,#detail-panel #watch-wrap video,#detail-panel .clean-wrap,
+ .show-sheet #player:not([hidden]),.show-sheet #playerFrame{width:100%!important;max-height:none!important}
+ .atv-tbtn{white-space:normal!important;text-align:center}
+}
+
+#player[hidden],#playerFrame[hidden]{display:none!important}
+
+/* ===== Theater/Mini fix (19 Dec 2026) =====
+   Theater must visibly enlarge the player inside dialogs too
+   (video height cap was the binding constraint), and the mini
+   player must float above the Movies/Serials dialog. */
+body.atv-theater #detail-wrap.open,body.atv-theater #showView.open{padding:8px!important}
+body.atv-theater #detail-wrap.open>#detail-panel,body.atv-theater #showView.open>.show-sheet{width:min(1400px,100%)!important;max-height:calc(100dvh - 16px)!important}
+body.atv-theater #detail-panel #watch-wrap iframe,body.atv-theater #detail-panel #watch-wrap video,body.atv-theater #detail-panel .clean-wrap,
+body.atv-theater .show-sheet #player:not([hidden]),body.atv-theater .show-sheet #playerFrame{width:min(100%,calc((100dvh - 110px)*16/9))!important;max-height:calc(100dvh - 110px)!important}
+body.atv-theater #player-wrap,body.atv-theater #playerWrap,body.atv-theater #ep-player{max-width:min(1400px,97vw)!important;margin-inline:auto!important}
+.atv-mini{z-index:10050!important}
+#detail-panel .atv-mini,.show-sheet .atv-mini{position:fixed!important}
+.atv-mini video,.atv-mini iframe{aspect-ratio:16/9!important;height:auto!important;max-height:none!important}
+@media(max-width:640px){body.atv-theater #detail-panel #watch-wrap iframe,body.atv-theater #detail-panel #watch-wrap video{width:100%!important;max-height:none!important}}
+
+/* ===== Theater/Mini resize the ACTUAL video (19 Dec 2026) =====
+   Containers widening was not enough: per-page height caps
+   (Channels 62dvh, Latent 78dvh, dialog 100dvh-240px) kept
+   the picture the same size. upgrade.js marks the shown
+   media .atv-live-media and its holders .atv-live-holder;
+   these rules size that element itself. No display rule:
+   hidden race candidates stay hidden. */
+body.atv-theater main{max-width:min(1600px,98vw)!important}
+body.atv-theater #player-wrap,body.atv-theater #ep-player{
+  width:min(1560px,98vw)!important;max-width:min(1560px,98vw)!important;
+  margin-inline:auto!important;box-sizing:border-box!important}
+body.atv-theater #player-wrap{padding-inline:10px!important}
+body.atv-theater #detail-wrap.open>#detail-panel,
+body.atv-theater #showView.open>.show-sheet{width:min(1560px,100%)!important}
+body.atv-theater #detail-panel #watch-wrap,
+body.atv-theater .show-sheet #playerWrap{width:100%!important;max-width:100%!important}
+body.atv-theater .atv-live-holder{
+  width:min(100%,calc((100dvh - 96px)*16/9))!important;max-width:100%!important;
+  margin-inline:auto!important;box-sizing:border-box!important}
+body.atv-theater .atv-live-media:not(.clean-embed){
+  width:min(100%,calc((100dvh - 96px)*16/9))!important;height:auto!important;
+  max-height:calc(100dvh - 96px)!important;min-height:0!important;
+  aspect-ratio:16/9!important;margin-inline:auto!important}
+body.atv-theater .atv-live-media.tall:not(.clean-embed){
+  width:min(100%,calc((100dvh - 96px)*16/10))!important;aspect-ratio:16/10!important}
+body.atv-theater .clean-wrap.atv-live-holder{aspect-ratio:16/9!important}
+
+/* Mini: the floating box AND the picture inside it shrink,
+   even if Theater is also on. */
+.atv-mini#player-wrap,.atv-mini#playerWrap,.atv-mini#watch-wrap,.atv-mini#ep-player{
+  width:min(360px,74vw)!important;max-width:min(360px,74vw)!important;
+  height:auto!important;max-height:calc(100dvh - 24px)!important;overflow:hidden!important}
+.atv-mini .atv-live-holder{
+  width:100%!important;max-width:100%!important;height:auto!important;
+  max-height:none!important;min-height:0!important;margin:0!important;box-sizing:border-box!important}
+.atv-mini .clean-wrap.atv-live-holder{aspect-ratio:16/9!important}
+.atv-mini .atv-live-media:not(.clean-embed){
+  width:100%!important;height:auto!important;max-height:none!important;
+  min-height:0!important;aspect-ratio:16/9!important;margin:0!important}
+.atv-mini .atv-live-media.tall:not(.clean-embed){aspect-ratio:16/10!important}
+@media(max-width:640px){
+  .atv-mini#player-wrap,.atv-mini#playerWrap,.atv-mini#watch-wrap,.atv-mini#ep-player{
+    width:min(270px,62vw)!important;max-width:min(270px,62vw)!important}
+  body.atv-theater .atv-live-media:not(.clean-embed){
+    width:100%!important;max-height:none!important}
+  body.atv-theater .atv-live-holder{width:100%!important}
+}
+
+/* ===== Mini resize corner (19 Dec 2026) =====
+   Mini anchors bottom-right; grip sits inside its top-left
+   corner (overflow:hidden would clip an outside grip) and
+   drags left/up to grow. Inline !important width set by
+   upgrade.js wins over the fixed mini widths above. */
+.atv-mini .atv-mini-bar{padding-left:36px}
+.atv-mini-resize{
+  position:absolute!important;top:0;left:0;z-index:20;
+  width:30px;height:30px;padding:0;margin:0;
+  border:0;border-radius:14px 0 14px 0;
+  background:linear-gradient(135deg,rgba(255,59,59,.95) 0 42%,rgba(255,59,59,0) 43%);
+  cursor:nwse-resize;touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.atv-mini-resize span{
+  position:absolute;top:5px;left:5px;width:12px;height:12px;
+  border-top:2px solid #fff;border-left:2px solid #fff;border-radius:3px 0 0 0;
+  opacity:.95;pointer-events:none;
+}
+.atv-mini-resize:hover,.atv-mini-resize:focus-visible{
+  background:linear-gradient(135deg,#ff3b3b 0 58%,rgba(255,59,59,0) 59%);
+  outline:2px solid #fff;outline-offset:-2px;
+}
+body.atv-mini-resizing{cursor:nwse-resize!important;user-select:none!important}
+body.atv-mini-resizing .atv-mini video,
+body.atv-mini-resizing .atv-mini iframe{pointer-events:none!important}
+
+/* Mini corner anchor: filled page/dialog animations leave an
+   identity transform on ancestors, which becomes the fixed
+   containing block (mini sat at page bottom, off-screen).
+   Neutralise while mini is on; restored on exit. */
+.atv-mini-ancestor{
+  animation:none!important;transform:none!important;
+  filter:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  will-change:auto!important;perspective:none!important;contain:none!important;
+}
+
+/* ===== Mini in dialog: beat dialog width/height caps (19 Dec) =====
+   Probe (live DOM, 1280x800): Movies mini rect was x=-12 w=1280.
+   Ancestors were clean (no transform/filter/backdrop left), but
+   #detail-panel #watch-wrap{width:100%!important} (2 IDs) outranked
+   .atv-mini#watch-wrap (1 ID + class), so the fixed mini stretched
+   the full dialog width off the left edge; the dialog iframe height
+   cap likewise outranked the mini media rules. These selectors
+   carry enough specificity to win inside dialogs and theater. */
+html body #detail-panel #watch-wrap.atv-mini,
+html body .show-sheet #playerWrap.atv-mini,
+html body.atv-theater #detail-panel #watch-wrap.atv-mini,
+html body.atv-theater .show-sheet #playerWrap.atv-mini,
+html body.atv-theater main #player-wrap.atv-mini,
+html body.atv-theater main #ep-player.atv-mini{
+  width:min(360px,74vw)!important;max-width:min(360px,74vw)!important;
+  height:auto!important;max-height:calc(100dvh - 24px)!important;
+  left:auto!important;right:12px!important;bottom:12px!important;top:auto!important;
+  margin:0!important;overflow:hidden!important}
+html body #detail-panel #watch-wrap.atv-mini iframe,
+html body #detail-panel #watch-wrap.atv-mini video,
+html body #detail-panel #watch-wrap.atv-mini .clean-wrap,
+html body .show-sheet #playerWrap.atv-mini iframe,
+html body .show-sheet #playerWrap.atv-mini video,
+html body.atv-theater #detail-panel #watch-wrap.atv-mini iframe,
+html body.atv-theater #detail-panel #watch-wrap.atv-mini video,
+html body.atv-theater .show-sheet #playerWrap.atv-mini iframe,
+html body.atv-theater .show-sheet #playerWrap.atv-mini video{
+  width:100%!important;max-width:100%!important;height:auto!important;
+  max-height:none!important;min-height:0!important;aspect-ratio:16/9!important;
+  margin:0!important}
+/* Ancestor neutraliser must also beat ID-level dialog rules
+   (backdrop-filter/transform on #detail-wrap/#showView). */
+html body #detail-wrap.open.atv-mini-ancestor,
+html body #detail-panel.atv-mini-ancestor,
+html body #showView.open.atv-mini-ancestor,
+html body .show-sheet.atv-mini-ancestor,
+html.atv-mini-ancestor,body.atv-mini-ancestor{
+  animation:none!important;transform:none!important;
+  filter:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  will-change:auto!important;perspective:none!important;contain:none!important}
+@media(max-width:640px){
+  html body #detail-panel #watch-wrap.atv-mini,
+  html body .show-sheet #playerWrap.atv-mini,
+  html body.atv-theater #detail-panel #watch-wrap.atv-mini,
+  html body.atv-theater .show-sheet #playerWrap.atv-mini{
+    width:min(270px,62vw)!important;max-width:min(270px,62vw)!important;
+    right:8px!important;bottom:8px!important}
+}
+
+/* ===== Mini persistence + no server clutter in mini (19 Dec) =====
+   Server/episode controls inside the mini were winning over the
+   direct-child hide rule: the dialog layout fix above sets
+   #detail-panel .watch-srcs / .show-sheet #playerBar to
+   display:flex!important (ID specificity). These selectors carry
+   IDs too, so the mini shows only picture + title bar + resize.
+   The body host holds the moved player node after the dialog
+   closes; the wrap itself stays position:fixed bottom-right. */
+#atv-mini-host{position:fixed;right:0;bottom:0;z-index:10060;pointer-events:none}
+#atv-mini-host .atv-mini{pointer-events:auto;bottom:max(12px,env(safe-area-inset-bottom))!important}
+html body #atv-mini-host #watch-wrap.atv-mini,
+html body #atv-mini-host #playerWrap.atv-mini{display:block!important}
+html body #detail-panel #watch-wrap.atv-mini .watch-srcs,
+html body #detail-panel #watch-wrap.atv-mini .ep-panel,
+html body #detail-panel #watch-wrap.atv-mini .watch-note,
+html body #detail-panel #watch-wrap.atv-mini .watch-retry,
+html body .show-sheet #playerWrap.atv-mini #playerHead,
+html body .show-sheet #playerWrap.atv-mini #playerBar,
+html body .show-sheet #playerWrap.atv-mini #serverBtns,
+html body #atv-mini-host .watch-srcs,
+html body #atv-mini-host .ep-panel,
+html body #atv-mini-host .watch-note,
+html body #atv-mini-host .watch-retry,
+html body #atv-mini-host #playerHead,
+html body #atv-mini-host #playerBar,
+html body #atv-mini-host #serverBtns,
+.atv-mini .watch-srcs,.atv-mini .ep-panel,.atv-mini #playerHead,
+.atv-mini #playerBar,.atv-mini #serverBtns{display:none!important}
+
+/* ===== Movies premium player stage (19 Dec 2026) =====
+   Theater widens the stage itself; mini shows picture only
+   (no bar, title overlay, skeleton or episode panel). */
+body.atv-theater .player-shell{width:min(100%,calc((100dvh - 96px)*16/9))!important;margin-inline:auto}
+html body #detail-panel #watch-wrap.atv-mini .player-bar,
+html body #detail-panel #watch-wrap.atv-mini .player-top,
+html body #detail-panel #watch-wrap.atv-mini .player-skeleton,
+html body #detail-panel #watch-wrap.atv-mini .ep-panel,
+html body #atv-mini-host .player-bar,
+html body #atv-mini-host .player-top,
+html body #atv-mini-host .player-skeleton,
+html body #atv-mini-host .ep-panel{display:none!important}
+.atv-mini .player-shell{width:100%!important}
+.atv-mini .player-stage{border-radius:9px!important;border:0!important}
+@media(max-width:640px){body.atv-theater .player-shell{width:100%!important}}

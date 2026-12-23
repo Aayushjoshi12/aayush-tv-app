@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Channels — Aayush TV</title>
+<link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
+<!-- AUDIT-FIX 2026-12-05 (BUG-14): canonical/OG/description. NOTE: after the domain fix (BUG-02), change balenshah.tech to aayushlife.live in these tags. -->
+<meta name="description" content="Watch live TV channels (some offline) online — Nepali, Indian, sports and premium channels, free on Aayush TV.">
+<link rel="canonical" href="https://balenshah.tech/channels.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aayush TV">
+<meta property="og:title" content="Channels — Aayush TV">
+<meta property="og:description" content="Watch live TV channels (some offline) online — Nepali, Indian, sports and premium channels, free on Aayush TV.">
+<meta property="og:url" content="https://balenshah.tech/channels.html">
+<meta property="og:image" content="https://balenshah.tech/aayush-photo.webp">
+<meta property="og:image:alt" content="Aayush TV">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Channels — Aayush TV">
+<meta name="twitter:description" content="Watch live TV channels (some offline) online — Nepali, Indian, sports and premium channels, free on Aayush TV.">
+<meta name="twitter:image" content="https://balenshah.tech/aayush-photo.webp">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1"><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAyklEQVR4nM2XSw6DMAxE7agLKrHjMNyjB+09OBFLunIEaaR8PHYyyxAxj8GxHF7WjTK6cosAcbrwcjJO3x9BgqN5DiQCeJo/IEJpl7UCjfl60TVFAkWdn30sgEBYgDT/AjREVw0g01AVIQIEcgo0ELBj2JsGvA+0gpg1oloI005Yk0Y6D0D1/h7FPSYANcYmAC3GUIAeY5G6CDXmRIoEtMbdACjjZgC0sYiXdRs5E84xFf9dlxzFUyRANCYFvgN4Q0Sv9BjKA7fr+Q+z6y+ezHZymQAAAABJRU5ErkJggg==">
+<!-- defer: inline Hls use is guarded (window.Hls + wait-for-load in startHls). No SRI: hash must be computed from the real CDN file, never guessed. -->
+<script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #090c12; color: #e8eaf0; font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif; background-image: radial-gradient(900px 320px at 50% -80px, rgba(255,59,59,.13), transparent 70%), radial-gradient(700px 300px at 92% 0, rgba(80,120,255,.08), transparent 70%); background-attachment: fixed; }
+  html { scroll-padding-top: 150px; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(9,12,18,.82); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 8px 30px rgba(0,0,0,.35); padding: 0; border-bottom: 1px solid #232838; }
+  .head-inner { max-width: 1440px; margin: 0 auto; padding: 14px 20px 10px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .brand { font-size: 24px; font-weight: 800; letter-spacing: .2px; text-decoration: none; color: #fff; flex-shrink: 0; }
+  .brand span { background: linear-gradient(135deg, #ff3b3b, #ff8a5c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  nav.main-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav.main-nav a { padding: 8px 14px; border-radius: 20px; font-size: 14px; font-weight: 600; color: #cfd3dd; text-decoration: none; background: none; border: none; transition: background .15s, color .15s, transform .15s, box-shadow .15s; }
+  nav.main-nav a:hover { background: #1c2338; color: #fff; transform: translateY(-1px); }
+  nav.main-nav a.active { background: linear-gradient(135deg, #ff3b3b, #ff5c5c); color: #fff; box-shadow: 0 4px 16px rgba(255,59,59,.45); }
+
+  /* ---- mobile side-panel nav (drawer reuses nav.main-nav) ---- */
+  .menu-btn { display: none; margin-left: auto; background: #1c2338; color: #fff; border: 1px solid #2a3040; border-radius: 10px; width: 42px; height: 42px; font-size: 20px; line-height: 1; cursor: pointer; flex-shrink: 0; }
+  .menu-btn:hover { background: #232c44; }
+  .nav-close { display: none; }
+  .nav-overlay { display: none; }
+  @media (max-width: 760px) {
+    .head-inner { flex-wrap: nowrap; }
+    #premium-top { display: none; }
+
+    .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+    nav.main-nav { position: fixed; top: 0; left: 0; height: 100vh; height: 100dvh; width: 280px; max-width: 85vw; flex-direction: column; flex-wrap: nowrap; gap: 6px; margin-left: 0; padding: 16px 14px 24px; background: #0d111c; border-right: 1px solid #232838; box-shadow: 0 0 40px rgba(0,0,0,.6); transform: translateX(-105%); transition: transform .25s ease; z-index: 60; overflow-y: auto; }
+    nav.main-nav.open { transform: translateX(0); }
+    nav.main-nav a { padding: 12px 14px; font-size: 16px; border-radius: 10px; }
+    .nav-close { display: block; align-self: flex-end; background: none; border: none; color: #cfd3dd; font-size: 22px; line-height: 1; cursor: pointer; padding: 6px 10px; margin-bottom: 6px; }
+    .nav-close:hover { color: #fff; }
+    .nav-overlay { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 5; /* below sticky header (z 10): drawer lives inside header, stays on top */ }
+    .nav-overlay.show { opacity: 1; pointer-events: auto; }
+    body.nav-open { overflow: hidden; }
+  }
+  .search-row { max-width: 1440px; margin: 0 auto; padding: 0 20px 12px; }
+  h1 { font-size: 28px; font-weight: 900; letter-spacing: -.5px; margin-bottom: 10px; }
+  h1 span { color: #ff3b3b; }
+  header a { background: rgba(255,59,59,.10); border: 1px solid rgba(255,59,59,.35); padding: 5px 12px; border-radius: 20px; }
+  #search { width: 100%; padding: 11px 12px 11px 40px; border-radius: 999px; border: 1px solid #2a3040; background: #151a26 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239aa1b2' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.5' y2='16.5'/%3E%3C/svg%3E") no-repeat 13px center; color: #fff; font-size: 15px; outline: none; transition: border-color .15s, box-shadow .15s; }
+  #search:focus { border-color: #ff3b3b; box-shadow: 0 0 0 3px rgba(255,59,59,.18); }
+  #cats { display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px 4px; max-width: 1440px; margin: 0 auto; scrollbar-width: none; }
+  #cats::-webkit-scrollbar { display: none; }
+  #cats button { white-space: nowrap; padding: 8px 15px; border-radius: 20px; border: 1px solid #2a3040; background: #151a26; color: #cfd3dd; cursor: pointer; font-size: 13px; font-weight: 600; transition: border-color .15s, background .15s, box-shadow .15s; }
+  #cats button:hover { border-color: #4a5470; }
+  #cats button.active { background: linear-gradient(135deg, #ff3b3b, #ff5c5c); border-color: #ff3b3b; color: #fff; box-shadow: 0 4px 14px rgba(255,59,59,.35); }
+  #cats button[data-cat="⭐ Premium"] { border-color: rgba(255,209,102,.55); color: #ffd166; font-weight: 700; }
+  #cats button[data-cat="⭐ Premium"].active { background: linear-gradient(135deg, #ff3b3b, #ff5c5c); border-color: #ffd166; color: #fff; }
+  /* Premium lives in the header (top right, 2026-11-11), not in the
+     category row — one tap there opens the Premium section. */
+  #premium-top { white-space: nowrap; padding: 8px 15px; border-radius: 20px; border: 1px solid #2a3040; background: #151a26; color: #cfd3dd; cursor: pointer; font-size: 13px; font-weight: 700; flex-shrink: 0; transition: border-color .15s, background .15s, box-shadow .15s; }
+  #premium-top:hover { border-color: #4a5470; }
+  #premium-top.active { background: linear-gradient(135deg, #ff3b3b, #ff5c5c); border-color: #ff3b3b; color: #fff; box-shadow: 0 4px 14px rgba(255,59,59,.35); }
+  #player-wrap { display: none; padding: 16px 20px 0; max-width: 1440px; margin: 0 auto; }
+  #player-wrap.open { display: block; }
+  #now-playing { font-size: 16px; margin-bottom: 10px; }
+  #now-playing b { color: #ff5252; }
+  video { width: 100%; max-height: 62vh; max-height: 62dvh; background: #000; border-radius: 16px; border: 1px solid #232838; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  /* Premium in-site player: watch pages embed here, in place of <video>. */
+  #frame-player { width: 100%; height: 62vh; height: 62dvh; max-height: 78vh; max-height: 78dvh; min-height: min(360px, 62vh); min-height: min(360px, 62dvh); background: #000; border: 1px solid #232838; border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.5); display: none; }
+  #frame-player.open { display: block; }
+  /* Premium ad shield (6 Dec 2026): transparent click layer
+     over the embed. Sandbox-refusing hosts (matchora.st,
+     cdnlivetv.tv) load unsandboxed and their ad overlay opened
+     ad tabs on the play click; the shield absorbs up to 3
+     clicks and re-arms once after the first embed click. */
+  #frame-wrap { position: relative; }
+  #frame-shield { position: absolute; inset: 0; z-index: 3; background: transparent; border-radius: 16px; display: none; cursor: pointer; }
+  #offline-note { background: #1c1620; border: 1px solid #4a2b2b; border-radius: 14px; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; padding: 18px 20px 36px; max-width: 1440px; margin: 0 auto; }
+  .card { background: linear-gradient(160deg, #181d2d, #12162a); border: 1px solid #262d42; border-radius: 16px; padding: 12px 10px 13px; text-align: center; cursor: pointer; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+  .card:hover, .card:focus-visible { transform: translateY(-4px); border-color: rgba(255,59,59,.7); box-shadow: 0 14px 32px rgba(0,0,0,.5), 0 0 0 1px rgba(255,59,59,.3); outline: none; }
+  .card:active { transform: translateY(-1px); }
+  .logo-box { position: relative; height: 76px; border-radius: 10px; background: radial-gradient(120px 60px at 50% 40%, #232a42, #161b2c); margin-bottom: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .logo-box img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; padding: 8px 10px; background: #1a2033; }
+  .logo-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; letter-spacing: 1px; color: #ff5c5c; background: linear-gradient(135deg, #2a1e2e, #1a2033); }
+  /* ---- footer ---- */
+  footer { border-top: 1px solid #232838; margin-top: 8px; }
+  .foot-inner { max-width: 1440px; margin: 0 auto; padding: 22px 20px 28px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; color: #9aa1b2; font-size: 13px; }
+  .foot-inner b { color: #f2f4fa; }
+  .foot-inner nav a { color: #cfd3dd; text-decoration: none; margin-right: 16px; background: none; border: none; padding: 0; }
+  .foot-inner nav a:hover { color: #fff; }
+  .card .name { font-size: 13px; font-weight: 600; line-height: 1.35; color: #f2f4fa; }
+  .card .src { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; margin-top: 7px; padding: 3px 8px; border-radius: 20px; }
+  .card .src-premium { color: #ffd166; background: rgba(255,209,102,.12); border: 1px solid rgba(255,209,102,.35); }
+  .card .src-free { color: #4ade80; background: rgba(74,222,128,.10); border: 1px solid rgba(74,222,128,.30); }
+  .card .src-multi { color: #7aa2ff; background: rgba(122,162,255,.10); border: 1px solid rgba(122,162,255,.30); }
+  .card .src-indie { color: #9aa1b2; background: rgba(154,161,178,.10); border: 1px solid rgba(154,161,178,.28); }
+  .card .src-offline { color: #ff8a8a; background: rgba(255,82,82,.10); border: 1px solid rgba(255,82,82,.32); }
+  #status { padding: 8px 20px 20px; color: #9aa1b2; font-size: 14px; text-align: center; }
+  #setup-note { display: none; margin: 16px 20px 0; padding: 12px 14px; background: #2a1f0d; border: 1px solid #8a6d1b; border-radius: 8px; font-size: 13px; color: #f0d48a; }
+</style>
+
+<style id="site-redesign-2026">
+/* ===== Whole-site redesign (30 Nov 2026): black page, left icon rail
+   that expands smoothly on hover and shows each section's name.
+   Purely visual/additive: no existing id, class or script is changed,
+   so every button keeps working exactly as before. */
+body { background:#000 !important; background-image:none !important; padding-left:76px; }
+header { background:rgba(0,0,0,.92) !important; border-bottom:1px solid #13131a !important; box-shadow:none !important; }
+.head-inner { display:none !important; }
+#search, #searchGames { background:#101017 !important; border:1px solid #23232e !important; border-radius:14px !important; }
+#search:focus, #searchGames:focus { border-color:#7c5cff !important; box-shadow:0 0 0 3px rgba(124,92,255,.22) !important; }
+.side-rail { position:fixed; left:0; top:0; bottom:0; width:76px; background:#000; border-right:1px solid #12121a; z-index:200; display:flex; flex-direction:column; align-items:stretch; padding:16px 0 20px; gap:8px; overflow:hidden; transition:width .28s cubic-bezier(.4,0,.2,1); }
+.side-rail:hover { width:228px; box-shadow:24px 0 48px rgba(0,0,0,.55); }
+.side-rail .rail-logo { margin:0 0 22px 15px; display:flex; align-items:center; gap:14px; text-decoration:none; flex-shrink:0; }
+.side-rail .rail-brand { width:42px; height:42px; flex:0 0 42px; border-radius:12px; background:linear-gradient(135deg,#ff3b3b,#ff8a5c); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; padding-left:3px; box-shadow:0 6px 18px rgba(255,59,59,.4); }
+.side-rail .rail-brand-text { color:#fff !important; font-size:17px !important; font-weight:800 !important; letter-spacing:.2px; }
+.side-rail .rail-item { position:relative; height:46px; border-radius:14px; display:flex; align-items:center; gap:14px; color:#8b8b96; text-decoration:none; margin:3px 8px 3px 15px; padding-left:11px; flex-shrink:0; transition:background .15s, color .15s; }
+.side-rail .rail-item svg { flex:0 0 23px; }
+.side-rail .rail-item:hover { color:#fff; background:#12121a; }
+.side-rail .rail-item.active { color:#fff; }
+.side-rail .rail-item.active::before { content:""; position:absolute; left:-15px; top:9px; width:3px; height:28px; border-radius:3px; background:#7c5cff; }
+.side-rail .rail-label { opacity:0; white-space:nowrap; font-size:14.5px; font-weight:700; color:inherit; transition:opacity .18s ease .05s; pointer-events:none; }
+.side-rail:hover .rail-label { opacity:1; }
+.side-rail .rail-spacer { flex:1; pointer-events:none; }
+button.chip.active, .tabs .tab.active, .chips button.active { background:rgba(124,92,255,.28) !important; border-color:#7c5cff !important; color:#fff !important; }
+@media (max-width:640px){
+  body { padding-left:64px; }
+  .side-rail { width:64px; }
+  .side-rail:hover { width:208px; }
+  .side-rail .rail-logo { margin-left:9px; }
+  .side-rail .rail-item { margin-left:9px; padding-left:10px; }
+  .side-rail .rail-item.active::before { left:-9px; }
+}
+</style>
+
+
+<style id="rail-fix-2">
+/* Rail robustness: stay above page overlays, and also expand when a
+   rail link has keyboard focus. */
+.side-rail { z-index:999 !important; }
+.side-rail:focus-within { width:228px; box-shadow:24px 0 48px rgba(0,0,0,.55); }
+.side-rail:focus-within .rail-label { opacity:1; }
+@media (max-width:640px){ .side-rail:focus-within { width:208px; } }
+/* Mobile (2 Dec 2026): on touch devices the rail must never expand on
+   hover/focus — same fix as Movies/Serials (30 Nov). The first
+   tap navigates instead of expanding, and the spacer can't swallow taps. */
+@media (hover: none) {
+  .side-rail:hover, .side-rail:focus-within { width:76px !important; box-shadow:none !important; }
+  .side-rail:hover .rail-label, .side-rail:focus-within .rail-label { opacity:0 !important; }
+}
+@media (hover: none) and (max-width:640px) {
+  .side-rail:hover, .side-rail:focus-within { width:64px !important; }
+}
+</style>
+
+
+<style id="premium-2026">
+/* ===== Premium polish (30 Nov 2026): smoother motion, glass rail,
+   soft glows, card lift. Visual only, no markup or script changes. */
+html { scroll-behavior:smooth; }
+body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+::selection { background:rgba(124,92,255,.45); color:#fff; }
+::-webkit-scrollbar { width:9px; height:9px; }
+::-webkit-scrollbar-track { background:#050507; }
+::-webkit-scrollbar-thumb { background:#26262f; border-radius:99px; border:2px solid #050507; }
+::-webkit-scrollbar-thumb:hover { background:#3a3a48; }
+@keyframes aatvPageIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+main { animation:aatvPageIn .55s cubic-bezier(.22,1,.36,1) both; }
+/* Glass rail, springier expand */
+.side-rail { background:rgba(5,5,9,.82) !important; backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); border-right:1px solid rgba(255,255,255,.07) !important; transition:width .38s cubic-bezier(.22,1,.36,1) !important; }
+.side-rail .rail-item { transition:background .25s, color .25s, transform .25s !important; }
+.side-rail .rail-item:hover { transform:translateX(2px); }
+.side-rail .rail-item.active { background:linear-gradient(90deg, rgba(124,92,255,.28), rgba(124,92,255,.05)); box-shadow:inset 0 0 0 1px rgba(124,92,255,.35), 0 4px 18px rgba(124,92,255,.18); }
+.side-rail .rail-label { transform:translateX(-4px); transition:opacity .25s ease .06s, transform .3s cubic-bezier(.22,1,.36,1) .06s !important; }
+.side-rail:hover .rail-label, .side-rail:focus-within .rail-label { transform:none; }
+.side-rail .rail-brand { transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s; }
+.side-rail .rail-logo:hover .rail-brand { transform:scale(1.07); box-shadow:0 8px 26px rgba(255,59,59,.55); }
+/* Pills and buttons: soft, springy */
+#browse-tabs .tab, #browse-genres .chip, button.chip, .tabs .tab { transition:all .25s cubic-bezier(.22,1,.36,1) !important; }
+#browse-tabs .tab:hover, #browse-genres .chip:hover, button.chip:hover, .tabs .tab:hover { transform:translateY(-1px); border-color:rgba(124,92,255,.65) !important; color:#fff !important; }
+#browse-tabs .tab.active, #browse-genres .chip.active { box-shadow:0 6px 22px rgba(124,92,255,.35); }
+/* Cards: lift, glow, image zoom */
+.card, .ep-card, .showcard { transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s !important; }
+.card:hover, .ep-card:hover, .showcard:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.07); }
+.card .poster img, .ep-card img, .showcard img { transition:transform .6s cubic-bezier(.22,1,.36,1) !important; }
+.card:hover .poster img, .ep-card:hover img, .showcard:hover img { transform:scale(1.06); }
+/* Search glow */
+#search, #searchGames, #streamSearch { transition:border-color .25s, box-shadow .25s !important; }
+#search:focus, #searchGames:focus, #streamSearch:focus { border-color:#7c5cff !important; box-shadow:0 0 0 4px rgba(124,92,255,.20), 0 8px 28px rgba(124,92,255,.12) !important; outline:none !important; }
+@media (prefers-reduced-motion: reduce){
+  html { scroll-behavior:auto; }
+  main { animation:none; }
+  .card, .ep-card, .showcard, .card .poster img, .ep-card img, .showcard img, .side-rail { transition:none !important; }
+}
+</style>
+
+<style id="rail-menu">
+/* Rail 3-dot menu (2 Dec 2026, revised): on mobile the side panel is
+   hidden completely so it takes no space; a floating 3-dot button at the
+   top-left opens it as a slide-in drawer. On desktop the rail stays as-is
+   (hover expands) and the button is hidden. */
+.rail-fab { display:none; }
+.side-rail.expanded, .side-rail.expanded:hover, .side-rail.expanded:focus-within { width:228px !important; box-shadow:24px 0 48px rgba(0,0,0,.55); }
+.side-rail.expanded .rail-label { opacity:1 !important; }
+@media (max-width:640px){
+  /* panel off-canvas, content uses the full width */
+  .side-rail { transform:translateX(-110%) !important; transition:transform .28s cubic-bezier(.4,0,.2,1), width .28s cubic-bezier(.4,0,.2,1) !important; }
+  .side-rail.expanded, .side-rail.expanded:hover, .side-rail.expanded:focus-within { width:208px !important; transform:none !important; }
+  body { padding-left:0 !important; }
+  /* search bars (Movies, Channels) start right of the 3-dot button so
+     nothing sits behind it */
+  .search-row { padding-left:64px !important; }
+  /* floating 3-dot at the top-left */
+  .rail-fab { display:flex !important; position:fixed; top:10px; left:10px; z-index:1000; width:44px; height:44px; border-radius:12px; background:rgba(10,10,16,.85); border:1px solid rgba(255,255,255,.14); color:#fff; font-size:22px; line-height:1; align-items:center; justify-content:center; cursor:pointer; font-family:inherit; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .rail-fab .rail-dots { flex:0 0 auto; text-align:center; font-size:22px; line-height:1; }
+}
+@media (hover:hover) and (min-width:641px){ .rail-fab { display:none !important; } }
+</style>
+<link rel="preconnect" href="https://aayush-tv-minter.aayushjoshi592.workers.dev" crossorigin>
+<link rel="preconnect" href="https://minter.balenshah.tech" crossorigin>
+<link rel="preconnect" href="https://mret.balenshah.tech" crossorigin>
+
+<meta name="theme-color" content="#0b0e14">
+<link rel="stylesheet" href="upgrade.css?v=14">
+<script src="upgrade.js?v=15" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<style id="desktop-layout-fix-20261209">
+/* Player keeps 16:9 before metadata loads; label clears floated Close button. */
+#player-wrap #player { display:block; width:min(100%,calc(62dvh * 16 / 9)); height:auto; aspect-ratio:16 / 9; margin-inline:auto; }
+#frame-wrap { width:min(100%,calc(62dvh * 16 / 9)); margin-inline:auto; }
+#frame-player { width:100%; height:auto; min-height:0; max-height:none; aspect-ratio:16 / 9; }
+#now-playing { margin:0 112px 10px 0; min-height:22px; line-height:1.4; }
+</style>
+
+<style>
+.search-clear-wrap{position:relative}
+.search-clear-wrap #search{padding-right:48px !important}
+.search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:none;border-radius:50%;background:#232838;color:#fff;font-size:18px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2}
+.search-clear:hover{background:#2e364d}
+.search-clear.show{display:flex}
+</style>
+<style id="perf-20261216">
+/* Perf pass 16 Dec 2026: cheaper glass, transform-only hover
+   transitions, pause animations in hidden tabs, honour
+   reduced motion everywhere, no fixed-attachment repaint on
+   touch/small screens. No layout or behaviour change. */
+.side-rail{backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}
+.rail-fab{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card,.ep-card,.showcard{transition:transform .28s cubic-bezier(.22,1,.36,1)!important}
+.card .poster img,.ep-card img,.showcard img{transition:transform .4s cubic-bezier(.22,1,.36,1)!important}
+html.perf-hidden *,html.perf-hidden *::before,html.perf-hidden *::after{animation-play-state:paused!important}
+@media (hover:none),(max-width:760px){body{background-attachment:scroll}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto!important}main{animation:none!important}}
+header{backdrop-filter:blur(8px) saturate(1.25);-webkit-backdrop-filter:blur(8px) saturate(1.25)}
+#grid{contain:layout style}
+#cats{overscroll-behavior-x:contain}
+.card{content-visibility:auto;contain-intrinsic-size:auto 150px}
+</style>
+<link rel="stylesheet" href="redesign.css?v=35">
+<style id="channels-audit-20261218">
+/* Count sits above the grid (was below 80 cards, y~5100 on phone):
+   search -> categories -> count -> cards, all visible together. */
+#status{max-width:1440px;margin:0 auto;padding:10px 20px 0;text-align:left;font-size:13px}
+#grid .ch-empty{grid-column:1/-1;text-align:center;color:#9aa1b2;padding:36px 18px;line-height:1.6}
+#grid .ch-empty button{margin-top:12px;padding:10px 20px;min-height:44px;border-radius:999px;border:1px solid #2a3040;background:#151a26;color:#e8eaf0;cursor:pointer;font-weight:700}
+#ch-show-all{min-height:44px}
+</style>
+<style id="channels-v23">
+.card .name{height:auto!important;min-height:2.6em;display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;overflow-wrap:anywhere}
+#now-playing{overflow-wrap:anywhere}
+.logo-box .logo-fallback{z-index:0}
+.logo-box img{z-index:1}
+</style>
+<script>/* v6 app shell: ?embed=1 hides duplicate chrome (redesign.css)
+   and routes section links to the shell. Standalone pages are
+   untouched. No playback/search logic here. */
+(function(){try{
+var MAP={"index.html":"home","channels.html":"channels","movies.html":"movies",
+"entertainment.html":"serials","india.html":"latent",
+"scoreboard.html":"live","streams.html":"streams"};
+var FILE={home:"index.html",channels:"channels.html",movies:"movies.html",
+serials:"entertainment.html",latent:"india.html",live:"scoreboard.html",streams:"streams.html"};
+window.addEventListener("message",function(e){
+ if(e.origin!==location.origin||!e.data||e.data.type!=="aatv-nav"||!FILE[e.data.view])return;
+ if(window.parent!==window){window.parent.postMessage(e.data,location.origin);return;}
+ location.href=FILE[e.data.view]+(e.data.query?"?"+e.data.query:(e.data.game?"?game="+encodeURIComponent(e.data.game):""));});
+if(new URLSearchParams(location.search).get("embed")!=="1")return;
+var page=(location.pathname.split("/").pop()||"").replace(/\.html$/,"");
+document.documentElement.classList.add("embed");
+if(page)document.documentElement.classList.add("embed-"+page);
+if(window.parent===window)return;
+document.addEventListener("click",function(e){
+ if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+ if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+ var u;try{u=new URL(a.getAttribute("href"),location.href);}catch(_){return;}
+ if(u.origin!==location.origin)return;
+ var f=u.pathname.split("/").pop(),v=MAP[f];
+ if(!v)return;
+ if(f===location.pathname.split("/").pop()&&u.hash)return;
+ e.preventDefault();
+ u.searchParams.delete("embed");window.parent.postMessage({type:"aatv-nav",view:v,game:u.searchParams.get("game")||"",query:u.searchParams.toString()},location.origin);});
+}catch(_){}})();</script>
+</head>
+<body>
+<h1 style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Aayush TV</h1>
+<script>
+/* AUDIT-FIX 2026-12-05 (BUG-04/07): global 15s fetch timeout - no request may hang this page forever. Respects caller-provided AbortSignals. */
+(function () {
+  var origFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    init = init || {};
+    if (init.signal) return origFetch(input, init);
+    var ctl = new AbortController();
+    var t = setTimeout(function () { ctl.abort(); }, 15000);
+    init.signal = ctl.signal;
+    /* fetch() resolves when headers arrive, so clearing the timer
+       there left body reads (r.json()/r.text()) unbounded — a
+       stalled body hung forever. Keep the abort armed until the
+       body is consumed; if it never is, the timer aborts it. */
+    return origFetch(input, init).then(function (res) {
+      ["json", "text", "arrayBuffer", "blob", "formData"].forEach(function (m) {
+        if (typeof res[m] !== "function") return;
+        var orig = res[m].bind(res);
+        try { res[m] = function () { return orig().finally(function () { clearTimeout(t); }); }; } catch (e) {}
+      });
+      return res;
+    }, function (err) { clearTimeout(t); throw err; });
+  };
+})();
+</script>
+
+<button type="button" class="rail-fab" aria-label="Open menu" aria-expanded="false" title="Menu"><span class="rail-dots" aria-hidden="true">&#8942;</span></button>
+<aside class="side-rail" aria-label="Sections">
+  <a class="rail-logo" href="index.html" title="Aayush TV"><span class="rail-brand">&#9654;</span><span class="rail-label rail-brand-text">Aayush TV</span></a>
+  <a class="rail-item" href="index.html"  title="Home"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="rail-label">Home</span></a>
+  <a class="rail-item active" href="channels.html"  title="Channels"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></svg><span class="rail-label">Channels</span></a>
+  <a class="rail-item" href="movies.html"  title="Movies"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v12H4z"/><path d="M4 8l1.5-4h13L20 8"/><path d="M9 4l-1.5 4M15 4l-1.5 4"/></svg><span class="rail-label">Movies</span></a>
+  <a class="rail-item" href="entertainment.html"  title="TV Serials"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v14M16 5v14"/></svg><span class="rail-label">TV Serials</span></a>
+  <a class="rail-item" href="india.html"  title="India's Got Latent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="rail-label">India's Got Latent</span></a>
+  <div class="rail-spacer"></div>
+  <a class="rail-item" href="streams.html"  title="Live Streams"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/><path d="m17 16 5 3-5 3z"/></svg><span class="rail-label">Live Streams</span></a>
+  <a class="rail-item" href="scoreboard.html"  title="Live Sports"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2zM12 3v4M20.5 9.5 17 9.2M17.5 19.5l-2.4-2.9M6.5 19.5 8.9 16.6M3.5 9.5 7 9.2"/></svg><span class="rail-label">Live Sports</span></a>
+</aside>
+
+<header>
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span>▶</span> Aayush TV</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    <nav class="main-nav" id="mobileNav">
+      <button class="nav-close" type="button" aria-label="Close menu">✕</button>
+
+      <a href="index.html">🏠 Home</a>
+      <a href="channels.html" class="active">📺 Channels</a>
+      <a href="movies.html">🎬 Movies</a>
+      <a href="entertainment.html">📺 TV Serials</a>
+      <a href="india.html">🇮🇳 India's Got Latent</a>
+      <a href="streams.html">📺 Live Streams</a>
+      <a href="scoreboard.html">🏏 Live Sports</a>
+    </nav>
+    <button id="premium-top" type="button" style="margin-left:auto">⭐ Premium</button>
+  </div>
+  <div class="search-row">
+    <div class="search-clear-wrap"><input id="search" type="text" placeholder="Search channels..." aria-label="Search channels"></div>
+  </div>
+</header>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+
+<div id="setup-note"></div>
+<div id="cats"></div>
+
+<div id="player-wrap">
+  <button id="player-close" aria-label="Close player" style="float:right;padding:6px 14px;border-radius:8px;border:1px solid #232838;background:#12151d;color:#e8eaf0;cursor:pointer;font-size:13px">✕ Close</button>
+  <div id="now-playing" role="status" aria-live="polite"></div>
+  <video id="player" controls autoplay playsinline></video>
+  <!-- sandbox: VidRift-style tokens (movies.html) + allow-presentation so fullscreen still works; blocks popup/top-navigation. Exceptions: matchora.st player refuses any sandbox ("does not play inside a sandboxed iframe", tap-tested 2026-12-06) and cdnlivetv.tv player stays solid black under sandbox (sandbox detection, tap-tested 2026-12-06), so setFrameSrc() removes the sandbox attribute for matchora.st and cdnlivetv.tv URLs only and restores it for every other embed host. allow-scripts+allow-same-origin is only safe because embeds are cross-origin. -->
+  <div id="frame-wrap">
+  <iframe id="frame-player" title="Premium player" sandbox="allow-scripts allow-same-origin allow-presentation" allow="fullscreen *; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <div id="frame-shield" aria-hidden="true"></div>
+  </div>
+  <div id="source-switch" style="display:none;margin-top:8px;font-size:13px;color:#9aa1b2"></div>
+  <div id="offline-note" role="status" aria-live="polite" style="display:none;padding:28px 18px;text-align:center;color:#9aa1b2;font-size:15px;line-height:1.6"></div>
+</div>
+
+<div id="status" role="status" aria-live="polite">Loading channels...</div>
+<div id="grid"></div>
+
+<footer>
+  <div class="foot-inner">
+    <div><b>▶ Aayush TV</b> — free live TV, sports &amp; movies.</div>
+    <nav><a href="index.html">Home</a><a href="channels.html">Channels</a><a href="movies.html">Movies</a><a href="entertainment.html">TV Serials</a><a href="india.html">India's Got Latent</a><a href="streams.html">Live Streams</a><a href="scoreboard.html">Live Sports</a></nav>
+    <div>© 2026 Aayush TV</div>
+  </div>
+</footer>
+
+<script>
+/* ------------------------------------------------------------------
+   GitHub Pages build: there are no server functions here, so the
+   site cannot call /api/* at all. Instead:
+   - the channel list comes from the static snapshot
+     channels-cache.json in this same folder (refresh it by
+     re-scraping the source page and pushing the new file);
+   - the indie list is fetched directly from the iptv-org playlist
+     in the browser (it sends open CORS headers) and parsed here;
+   - stream links for techjail channels come from the Nepal proxy
+     (NEPAL_PROXY_URL below) when one is configured — without it,
+     techjail channels cannot play, because their links are minted
+     server-side by getlink.php, which browsers cannot call
+     directly (no CORS headers). Indie channels play direct.
+------------------------------------------------------------------ */
+
+// Nepal proxy: when set to the https address of a proxy running on
+// a Nepal network (see ../nepal-proxy/proxy.js), it does TWO jobs:
+// (1) it mints techjail stream links via its /api/stream endpoint
+// (getlink.php answers a Nepal network fine), and (2) https pages
+// play http: streams through its /raw endpoint instead of showing
+// the "play on http" notice. Leave empty until that proxy is live:
+// with it empty, techjail channels cannot play (no link minter),
+// but indie channels still play direct.
+const NEPAL_PROXY_URL = "https://aayush-stream-proxy.aayushjoshi592.workers.dev"; // AUDIT-FIX 2026-12-05 (BUG-01): Cloudflare Worker HTTPS proxy for plain-http streams (page calls it as <base>/raw?url=...)
+
+// MINTER_URL: a standalone link minter (Azure Function or Vercel)
+// serving GET /api/stream?id=<id> -> {"url": "..."}. When set it is
+// used for minting; NEPAL_PROXY_URL stays for the /raw segment proxy
+// on https pages only. Verified working 2026-11-03 (impers, Korea Central).
+const MINTER_URL = "https://aayush-tv-minter.aayushjoshi592.workers.dev"; // base only — fetch appends /api/stream (FIX 2026-11-12: the Azure techjail minter's upstream huritv9/getlink.php is gone — http 301 -> https 404 "File not found" — so it returns "Upstream failed" for every channel. Vercel's stream.js now calls the working huritv8/getlink.php instead. The Azure function itself is untouched.)
+
+// Premium resolver: the minter deployed on Vercel (free Hobby tier,
+// project aayush-tv-minter, deployed 11 Nov 2026). It fetches a fresh
+// signed stream link on the server and returns it as JSON, because
+// the premium player page only answers server-side requests. NOTE:
+// Vercel only — an Azure backup was considered on 11 Nov 2026 but
+// abandoned by the user's decision ("if it not working then it ok
+// leave for vercel only"): the Azure Function App cannot be given
+// the new function without a full redeploy, and its live stream
+// function depends on a bundled native libcurl-impersonate binary
+// that is not in the repo, so redeploying risked the techjail
+// minter. The Azure minter host still serves /api/stream for
+// techjail; it is NOT a resolver backup. Use the project URL, not
+// a deployment URL — deployment URLs are protected by Vercel
+// Authentication and will not answer the public site.
+const RESOLVER_URL = "https://minter.balenshah.tech/api/resolve"; // premium native-first on Azure minter (CF egress blocks native discovery)
+
+const CATS = ["📋 All Channels", "⭐ Premium", "🇳🇵 Nepali TV", "📰 News", "🎭 Entertainment",
+  "🎬 Movies", "🏏 Sports", "🧸 Kids", "🎵 Music", "🌿 Discovery",
+  "🕉 Religious", "🌍 International", "📺 Other"];
+// Premium chip lives in the category row (6 Dec 2026): the old header
+// button is hidden by the redesign (.head-inner display:none), so the
+// filter was invisible. The header button stays as a toggle too.
+const PREMIUM_CAT = "⭐ Premium";
+
+// NEW SECTION — Premium (2026-11-11). These channels have no direct
+// public stream: their player page issues a fresh, time-limited
+// signed link on every request, so each entry carries a `path` (the
+// player key the resolver uses) and a `watch` page (fallback: played
+// in the embedded iframe when the resolver cannot reach the source).
+// No source name appears anywhere in the visible UI.
+const PREMIUM_CHANNELS = [
+  { id: "premium-arena-sport-1-bih", key: "arena-sport-1-bih", name: "ARENA SPORT 1 BiH", logo: "https://mediadaily.biz/wp-content/uploads/2019/07/ARENA-SPORT.png", path: "pmk4006b-7099", watch: "https://bintv-cc.pages.dev/?src=ch_e1cdd672642a&t=ARENA%20SPORT%201%20BiH", source: "premium" },
+  { id: "premium-bein-max-4-francais", key: "bein-max-4-francais", name: "beIN Max 4 Francais", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/beinsports.png", path: "g8f0wpqc-2696", watch: "https://bintv-cc.pages.dev/?src=ch_2b2f2bb64495&t=beIN%20Max%204%20Francais", source: "premium" },
+  { id: "premium-bein-max-5-francais", key: "bein-max-5-francais", name: "beIN Max 5 Francais", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/beinsports.png", path: "kckkoedv-2594", watch: "https://bintv-cc.pages.dev/?src=ch_bb9e911dacf1&t=beIN%20Max%205%20Francais", source: "premium" },
+  { id: "premium-bein-max-6-francais", key: "bein-max-6-francais", name: "beIN Max 6 Francais", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/beinsports.png", path: "wqjlbwll-2258", watch: "https://bintv-cc.pages.dev/?src=ch_4e97fe2f8091&t=beIN%20Max%206%20Francais", source: "premium" },
+  { id: "premium-bein-max-7-francais", key: "bein-max-7-francais", name: "beIN Max 7 Francais", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/beinsports.png", path: "np4biwf3-3097", watch: "https://bintv-cc.pages.dev/?src=ch_fad2ec48e496&t=beIN%20Max%207%20Francais", source: "premium" },
+  { id: "premium-bein-sports", key: "bein-sports", name: "beIN Sports", logo: "https://assets-us-01.kc-usercontent.com/31dbcbc6-da4c-0033-328a-d7621d0fa726/1318873e-8501-4f79-bb69-182d741cf9ad/beIN%20SPORTS%20Portada.jpg?ver=03-06-2025?w=3840&q=75", path: "u36ftfcy-7101", watch: "https://bintv-cc.pages.dev/?src=ch_0ab170ec9aee&t=beIN%20Sports", source: "premium" },
+  { id: "premium-bein-sports-francais-1", key: "bein-sports-francais-1", name: "beIN Sports Francais 1", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/beinsports.png", path: "gbw09ann-983", watch: "https://bintv-cc.pages.dev/?src=ch_293a08646503&t=beIN%20Sports%20Francais%201", source: "premium" },
+  { id: "premium-bein-sports-francais-2", key: "bein-sports-francais-2", name: "beIN Sports Francais 2", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/beinsports.png", path: "ahl77cgo-3597", watch: "https://bintv-cc.pages.dev/?src=ch_46fe13211501&t=beIN%20Sports%20Francais%202", source: "premium" },
+  { id: "premium-bein-sports-francais-3", key: "bein-sports-francais-3", name: "beIN Sports Francais 3", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/beinsports.png", path: "fcxpeb2i-9275", watch: "https://bintv-cc.pages.dev/?src=ch_bcfda56a3554&t=beIN%20Sports%20Francais%203", source: "premium" },
+  { id: "premium-bein-mena-1", key: "bein-mena-1", name: "beIN Sports MENA 1", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg", path: "gh9m7u89-8471", watch: "https://bintv-cc.pages.dev/?src=ch_d5945ff7600e&t=beIN%20Sports%20MENA%201", source: "premium" },
+  { id: "premium-bein-sports-mena-2", key: "bein-sports-mena-2", name: "beIN Sports MENA 2", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg", path: "klk0j7p2-3347", watch: "https://bintv-cc.pages.dev/?src=ch_8e7cafc2750e&t=beIN%20Sports%20MENA%202", source: "premium" },
+  { id: "premium-bein-sports-mena-3", key: "bein-sports-mena-3", name: "beIN Sports MENA 3", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg", path: "ketbclv0-4795", watch: "https://bintv-cc.pages.dev/?src=ch_4da66be0b26e&t=beIN%20Sports%20MENA%203", source: "premium" },
+  { id: "premium-bein-sports-mena-4", key: "bein-sports-mena-4", name: "beIN Sports MENA 4", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg", path: "pxx4l615-6526", watch: "https://bintv-cc.pages.dev/?src=ch_4724529d1f17&t=beIN%20Sports%20MENA%204", source: "premium" },
+  { id: "premium-bein-sports-mena-5", key: "bein-sports-mena-5", name: "beIN Sports MENA 5", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg", path: "59b89cub-6825", watch: "https://bintv-cc.pages.dev/?src=ch_f66085375009&t=beIN%20Sports%20MENA%205", source: "premium" },
+  { id: "premium-bein-sports-mena-6", key: "bein-sports-mena-6", name: "beIN Sports MENA 6", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg", path: "5u81h0on-8286", watch: "https://bintv-cc.pages.dev/?src=ch_00cb5a0adeb9&t=beIN%20Sports%20MENA%206", source: "premium" },
+  { id: "premium-bein-sports-mena-7", key: "bein-sports-mena-7", name: "beIN Sports MENA 7", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg", path: "mmww1kss-3568", watch: "https://bintv-cc.pages.dev/?src=ch_10bc8833b231&t=beIN%20Sports%20MENA%207", source: "premium" },
+  { id: "premium-bein-sports-mena-8", key: "bein-sports-mena-8", name: "beIN Sports MENA 8", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg", path: "80ynbnuv-5382", watch: "https://bintv-cc.pages.dev/?src=ch_94b376a12ad8&t=beIN%20Sports%20MENA%208", source: "premium" },
+  { id: "premium-bein-sports-mena-9", key: "bein-sports-mena-9", name: "beIN Sports MENA 9", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg", path: "ltcqnszh-6218", watch: "https://bintv-cc.pages.dev/?src=ch_11046d7c9cb0&t=beIN%20Sports%20MENA%209", source: "premium" },
+  { id: "premium-canal-sport-2-pl", key: "canal-sport-2-pl", name: "CANAL+ Sport 2 PL", logo: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Canal%2B_Sport_Logo_2013.png", path: "vz0b8dai-3533", watch: "https://bintv-cc.pages.dev/?src=ch_1f14249bb342&t=CANAL%2B%20Sport%202%20PL", source: "premium" },
+  { id: "premium-canal-sport-3-pl", key: "canal-sport-3-pl", name: "CANAL+ Sport 3 PL", logo: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Canal%2B_Sport_Logo_2013.png", path: "f9q2whgc-7787", watch: "https://bintv-cc.pages.dev/?src=ch_a83d33449804&t=CANAL%2B%20Sport%203%20PL", source: "premium" },
+  { id: "premium-canal-sport-4-pl", key: "canal-sport-4-pl", name: "CANAL+ Sport 4 PL", logo: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Canal%2B_Sport_Logo_2013.png", path: "rcbsp9o1-5913", watch: "https://bintv-cc.pages.dev/?src=ch_0d7c4b0f87a8&t=CANAL%2B%20Sport%204%20PL", source: "premium" },
+  { id: "premium-canal-sport-5-pl", key: "canal-sport-5-pl", name: "CANAL+ Sport 5 PL", logo: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Canal%2B_Sport_Logo_2013.png", path: "ayehdrp1-4306", watch: "https://bintv-cc.pages.dev/?src=ch_4131f16927f5&t=CANAL%2B%20Sport%205%20PL", source: "premium" },
+  { id: "premium-canal-sport-6-pl", key: "canal-sport-6-pl", name: "CANAL+ Sport 6 PL", logo: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Canal%2B_Sport_Logo_2013.png", path: "qrmke5x4-2028", watch: "https://bintv-cc.pages.dev/?src=ch_0cf301fbcd19&t=CANAL%2B%20Sport%206%20PL", source: "premium" },
+  { id: "premium-canal-sport-pl", key: "canal-sport-pl", name: "CANAL+ Sport PL", logo: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Canal%2B_Sport_Logo_2013.png", path: "jr4cynbo-9272", watch: "https://bintv-cc.pages.dev/?src=ch_726071869506&t=CANAL%2B%20Sport%20PL", source: "premium" },
+  { id: "premium-cbs-sports-network", key: "cbs-sports-network", name: "CBS Sports Network", logo: "https://www.paramountshop.com/cdn/shop/files/cbssportsnetwork-mobile-min.png", path: "9c2jwr40-3407", watch: "https://bintv-cc.pages.dev/?src=ch_e75ccde59cc2&t=CBS%20Sports%20Network", source: "premium" },
+  { id: "premium-dazn-1-germany", key: "dazn-1-germany", name: "DAZN 1 Germany", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=12dpnhddhmpm71228raanhyxs2_image-header_pDach_1723627450000&quality=70", path: "3dk8rxui-6212", watch: "https://bintv-cc.pages.dev/?src=ch_5941ac89a238&t=DAZN%201%20Germany", source: "premium" },
+  { id: "premium-dazn-1-italia", key: "dazn-1-italia", name: "DAZN 1 Italia", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=pterrit4f2xu1pa2r6x87y5e9_image-header_pIt_1724315365000&quality=70", path: "gmoqoz7b-4945", watch: "https://bintv-cc.pages.dev/?src=ch_33f4684d2eb8&t=DAZN%201%20Italia", source: "premium" },
+  { id: "premium-dazn-1-portugal", key: "dazn-1-portugal", name: "DAZN 1 Portugal", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=1o4eamzb4env61ddc8wv4ra06l_image-header_pRow_1720521601000&quality=70", path: "3zhczzbl-9086", watch: "https://bintv-cc.pages.dev/?src=ch_e652a93a0694&t=DAZN%201%20Portugal", source: "premium" },
+  { id: "premium-dazn-1-es", key: "dazn-1-es", name: "DAZN 1 Spain", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=hn9vkic8rbfi1ndrym8sw2qh7_image-header_pEs_1723035920000", path: "sq26inyf-2660", watch: "https://bintv-cc.pages.dev/?src=ch_aaa7c0f78ebc&t=DAZN%201%20Spain", source: "premium" },
+  { id: "premium-dazn-1-usa", key: "dazn-1-usa", name: "DAZN 1 USA", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=1owzb99m9mnzy15hjxolpukwul_image-header_pUs_1771501796000&quality=70", path: "jyqzet0b-2901", watch: "https://bintv-cc.pages.dev/?src=ch_ba155522853e&t=DAZN%201%20USA", source: "premium" },
+  { id: "premium-dazn-2-germany", key: "dazn-2-germany", name: "DAZN 2 Germany", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=1ni1lpwjtnxmr1xklfoptrt2mz_image-header_pDach_1723628653000", path: "tnifspj6-852", watch: "https://bintv-cc.pages.dev/?src=ch_b4a73413a675&t=DAZN%202%20Germany", source: "premium" },
+  { id: "premium-dazn-2-spain", key: "dazn-2-spain", name: "DAZN 2 Spain", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=2ouwtae8ad7l1fxviow9bowpk_image-header_pEs_1723118632000&quality=70", path: "0o3vlabk-4088", watch: "https://bintv-cc.pages.dev/?src=ch_6eb6f764f13b&t=DAZN%202%20Spain", source: "premium" },
+  { id: "premium-dazn-f1", key: "dazn-f1", name: "DAZN F1", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=14ln25pmjdv031ejxsmg8dczsu_image-header_pEs_1723117975000&quality=70", path: "5rvazszz-6983", watch: "https://bintv-cc.pages.dev/?src=ch_a57b8790fc07&t=DAZN%20F1", source: "premium" },
+  { id: "premium-dazn-laliga", key: "dazn-laliga", name: "DAZN LaLiga", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=1weziux6zy5mb16pev002ax1yu_image-header_pEs_1723118324000", path: "fw2jrum9-448", watch: "https://bintv-cc.pages.dev/?src=ch_968835b6053b&t=DAZN%20LaLiga", source: "premium" },
+  { id: "premium-eleven-sports-1", key: "eleven-sports-1", name: "Eleven Sports 1", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/100659.png", path: "gg28wwh4-6849", watch: "https://bintv-cc.pages.dev/?src=ch_61c234e26036&t=Eleven%20Sports%201", source: "premium" },
+  { id: "premium-eleven-sports-2", key: "eleven-sports-2", name: "Eleven Sports 2", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/100659.png", path: "pw0y0gzx-7614", watch: "https://bintv-cc.pages.dev/?src=ch_41537ecbdec5&t=Eleven%20Sports%202", source: "premium" },
+  { id: "premium-eleven-sports-3", key: "eleven-sports-3", name: "Eleven Sports 3", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/100659.png", path: "ytjrtde4-6087", watch: "https://bintv-cc.pages.dev/?src=ch_c5550fcd285b&t=Eleven%20Sports%203", source: "premium" },
+  { id: "premium-eleven-sports-4", key: "eleven-sports-4", name: "Eleven Sports 4", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/100659.png", path: "boc7cv4y-6161", watch: "https://bintv-cc.pages.dev/?src=ch_32dc9660c41e&t=Eleven%20Sports%204", source: "premium" },
+  { id: "premium-espn", key: "espn", name: "ESPN", logo: "https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png", path: "o9bl8cai-7223", watch: "https://bintv-cc.pages.dev/?src=ch_e1949dc8115d&t=ESPN", source: "premium" },
+  { id: "premium-espn-deportes", key: "espn-deportes", name: "ESPN Deportes", logo: "https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png", path: "6trsant7-1421", watch: "https://bintv-cc.pages.dev/?src=ch_9ae0c63c7533&t=ESPN%20Deportes", source: "premium" },
+  { id: "premium-espn2", key: "espn2", name: "ESPN2", logo: "https://discgolf.ultiworld.com/wp-content/uploads/2020/10/ESPN2.png", path: "33jhpzfr-936", watch: "https://bintv-cc.pages.dev/?src=ch_555ad51b43a4&t=ESPN2", source: "premium" },
+  { id: "premium-espnews", key: "espnews", name: "ESPNEWS", logo: "https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png", path: "mftslez4-3364", watch: "https://bintv-cc.pages.dev/?src=ch_28f05ff9e94a&t=ESPNEWS", source: "premium" },
+  { id: "premium-espnu", key: "espnu", name: "ESPNU", logo: "https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png", path: "wqbwjjhf-9771", watch: "https://bintv-cc.pages.dev/?src=ch_9d146dfb0c45&t=ESPNU", source: "premium" },
+  { id: "premium-fox-deportes", key: "fox-deportes", name: "Fox Deportes", logo: "https://foxsports-wordpress-www-prsupports-prod.s3.amazonaws.com/uploads/sites/2/2016/12/LOGO-DEPORTES-1040x585.jpg", path: "8p0wjr6t-3317", watch: "https://bintv-cc.pages.dev/?src=ch_423129d24589&t=Fox%20Deportes", source: "premium" },
+  { id: "premium-fox-sports-1", key: "fox-sports-1", name: "Fox Sports 1", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/2015_Fox_Sports_1_logo.svg/1280px-2015_Fox_Sports_1_logo.svg.png", path: "f4ijr4sl-187", watch: "https://bintv-cc.pages.dev/?src=ch_1553beb4b96d&t=Fox%20Sports%201", source: "premium" },
+  { id: "premium-fox-sports-2", key: "fox-sports-2", name: "Fox Sports 2", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/FS2_logo_2015.svg/1280px-FS2_logo_2015.svg.png", path: "p5562bwm-3285", watch: "https://bintv-cc.pages.dev/?src=ch_f5a3d5a4234c&t=Fox%20Sports%202", source: "premium" },
+  { id: "premium-fox-sports-501", key: "fox-sports-501", name: "Fox Sports 501", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Fox_Sports_Networks_logo.svg/500px-Fox_Sports_Networks_logo.svg.png", path: "imifneoj-1417", watch: "https://bintv-cc.pages.dev/?src=ch_def2e89fc5b2&t=Fox%20Sports%20501", source: "premium" },
+  { id: "premium-fox-sports-502", key: "fox-sports-502", name: "Fox Sports 502", logo: "https://i.postimg.cc/5NBbWrWm/Minimalist-bintv-Wordmark.png", path: "caxq9d5g-1854", watch: "https://bintv-cc.pages.dev/?src=ch_28f2e7bea222&t=Fox%20Sports%20502", source: "premium" },
+  { id: "premium-fox-sports-503", key: "fox-sports-503", name: "Fox Sports 503", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Fox_Sports_Networks_logo.svg/500px-Fox_Sports_Networks_logo.svg.png", path: "t1ilns5i-746", watch: "https://bintv-cc.pages.dev/?src=ch_6776cda0922c&t=Fox%20Sports%20503", source: "premium" },
+  { id: "premium-fox-sports-504", key: "fox-sports-504", name: "Fox Sports 504", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Fox_Sports_Networks_logo.svg/500px-Fox_Sports_Networks_logo.svg.png", path: "m5ys2t2z-7410", watch: "https://bintv-cc.pages.dev/?src=ch_7593f1845750&t=Fox%20Sports%20504", source: "premium" },
+  { id: "premium-fox-sports-505", key: "fox-sports-505", name: "Fox Sports 505", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Fox_Sports_Networks_logo.svg/500px-Fox_Sports_Networks_logo.svg.png", path: "p0jkpm12-1140", watch: "https://bintv-cc.pages.dev/?src=ch_2ea7542f9195&t=Fox%20Sports%20505", source: "premium" },
+  { id: "premium-fox-sports-506", key: "fox-sports-506", name: "Fox Sports 506", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Fox_Sports_Networks_logo.svg/500px-Fox_Sports_Networks_logo.svg.png", path: "9hg9rzzh-2937", watch: "https://bintv-cc.pages.dev/?src=ch_6958d745c57b&t=Fox%20Sports%20506", source: "premium" },
+  { id: "premium-fox-sports-507", key: "fox-sports-507", name: "Fox Sports 507", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Fox_Sports_Networks_logo.svg/500px-Fox_Sports_Networks_logo.svg.png", path: "s1npqmod-9335", watch: "https://bintv-cc.pages.dev/?src=ch_e1c3fe5fe1f7&t=Fox%20Sports%20507", source: "premium" },
+  { id: "premium-go3-sport-1", key: "go3-sport-1", name: "Go3 Sport 1", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/go3sport.png", path: "2tsl2cbn-6969", watch: "https://bintv-cc.pages.dev/?src=ch_c015b902964f&t=Go3%20Sport%201", source: "premium" },
+  { id: "premium-go3-sport-2", key: "go3-sport-2", name: "Go3 Sport 2", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/go3sport.png", path: "gu0zawp0-8172", watch: "https://bintv-cc.pages.dev/?src=ch_76f948d2f821&t=Go3%20Sport%202", source: "premium" },
+  { id: "premium-go3-sport-3", key: "go3-sport-3", name: "Go3 Sport 3", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/go3sport.png", path: "gu0zawp0-5456", watch: "https://bintv-cc.pages.dev/?src=ch_9944298a1738&t=Go3%20Sport%203", source: "premium" },
+  { id: "premium-golf-channel", key: "golf-channel", name: "GOLF Channel", logo: "https://corporate.comcast.com/media/img/1000w/2020/01/corporate_golf-channel-16x9-social.jpg", path: "p8wos5q1-1333", watch: "https://bintv-cc.pages.dev/?src=ch_bf3d1d949018&t=GOLF%20Channel", source: "premium" },
+  { id: "premium-hub-sports-1-singapore", key: "hub-sports-1-singapore", name: "Hub Sports 1 Singapore", logo: "https://i.vimeocdn.com/video/2065871386-1e9bff68a218b46f95c503bc69cf9d566c5021dae6479880b15ba09efa83da70-d?f=webp", path: "2670rnlp-2693", watch: "https://bintv-cc.pages.dev/?src=ch_6d44b163ec91&t=Hub%20Sports%201%20Singapore", source: "premium" },
+  { id: "premium-hub-sports-2-singapore", key: "hub-sports-2-singapore", name: "Hub Sports 2 Singapore", logo: "https://i.vimeocdn.com/video/2065871386-1e9bff68a218b46f95c503bc69cf9d566c5021dae6479880b15ba09efa83da70-d?f=webp", path: "uxjju28j-2977", watch: "https://bintv-cc.pages.dev/?src=ch_7d0e003a2919&t=Hub%20Sports%202%20Singapore", source: "premium" },
+  { id: "premium-hub-sports-3-singapore", key: "hub-sports-3-singapore", name: "Hub Sports 3 Singapore", logo: "https://i.vimeocdn.com/video/2065871386-1e9bff68a218b46f95c503bc69cf9d566c5021dae6479880b15ba09efa83da70-d?f=webp", path: "91ieccpw-3489", watch: "https://bintv-cc.pages.dev/?src=ch_fa1cd79082f6&t=Hub%20Sports%203%20Singapore", source: "premium" },
+  { id: "premium-hub-sports-4-singapore", key: "hub-sports-4-singapore", name: "Hub Sports 4 Singapore", logo: "https://i.vimeocdn.com/video/2065871386-1e9bff68a218b46f95c503bc69cf9d566c5021dae6479880b15ba09efa83da70-d?f=webp", path: "pgb1kdmf-8296", watch: "https://bintv-cc.pages.dev/?src=ch_1aefa4a1ab0b&t=Hub%20Sports%204%20Singapore", source: "premium" },
+  { id: "premium-hub-sports-5-singapore", key: "hub-sports-5-singapore", name: "Hub Sports 5 Singapore", logo: "https://i.vimeocdn.com/video/2065871386-1e9bff68a218b46f95c503bc69cf9d566c5021dae6479880b15ba09efa83da70-d?f=webp", path: "tfrrx715-8124", watch: "https://bintv-cc.pages.dev/?src=ch_813b04cc95be&t=Hub%20Sports%205%20Singapore", source: "premium" },
+  { id: "premium-mlb-network", key: "mlb-network", name: "MLB Network", logo: "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w2208/mlb/xtkynqe5wgtzaddnsus2.jpg", path: "kbrqp0d5-1689", watch: "https://bintv-cc.pages.dev/?src=ch_203362299ea2&t=MLB%20Network", source: "premium" },
+  { id: "premium-motogp-channel", key: "motogp-channel", name: "MotoGP Channel", logo: "https://sportbikesincmag.com/wp-content/uploads/2024/11/New-MotoGP-Logo-sportbikesincmag.com-4.jpg", path: "sv7a4sfc-9210", watch: "https://bintv-cc.pages.dev/?src=ch_8f08012c6fa8&t=MotoGP%20Channel", source: "premium" },
+  { id: "premium-movistar-deportes", key: "movistar-deportes", name: "Movistar Deportes", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/movistardeportes.png", path: "gzli3jta-570", watch: "https://bintv-cc.pages.dev/?src=ch_ff58ae3314bb&t=Movistar%20Deportes", source: "premium" },
+  { id: "premium-movistar-deportes-2", key: "movistar-deportes-2", name: "Movistar Deportes 2", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/movistardeportes.png", path: "1gv2rhxc-4292", watch: "https://bintv-cc.pages.dev/?src=ch_cbfb6a9471a5&t=Movistar%20Deportes%202", source: "premium" },
+  { id: "premium-movistar-deportes-3", key: "movistar-deportes-3", name: "Movistar Deportes 3", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/movistardeportes.png", path: "wtnngz3p-4867", watch: "https://bintv-cc.pages.dev/?src=ch_057bd73ea19a&t=Movistar%20Deportes%203", source: "premium" },
+  { id: "premium-movistar-laliga", key: "movistar-laliga", name: "Movistar LaLiga", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/movistarlaliga.png", path: "vowrwhdn-2491", watch: "https://bintv-cc.pages.dev/?src=ch_148f90dc1db7&t=Movistar%20LaLiga", source: "premium" },
+  { id: "premium-movistar-plus", key: "movistar-plus", name: "Movistar Plus", logo: "https://imagenes.hobbyconsolas.com/uploads/imagenes/2026/05/11/6a01f2422d3b19-96205427.jpeg", path: "b6a3cjbx-9022", watch: "https://bintv-cc.pages.dev/?src=ch_fcee6a9d0399&t=Movistar%20Plus", source: "premium" },
+  { id: "premium-nba-tv", key: "nba-tv", name: "NBA TV", logo: "https://static.cdn.turner.com/styles/header_image_1500x500_cropped/s3/nba-tv-16x9-1.jpg?itok=6H8mrlyR", path: "8tl2ksef-2775", watch: "https://bintv-cc.pages.dev/?src=ch_57a31433058b&t=NBA%20TV", source: "premium" },
+  { id: "premium-nbc-sports-bay-area", key: "nbc-sports-bay-area", name: "NBC Sports Bay Area", logo: "https://cdn.mos.cms.futurecdn.net/d7jWexxhtezRZ6ryLHyKmd.jpeg", path: "soipf80d-8441", watch: "https://bintv-cc.pages.dev/?src=ch_8182033eb8ab&t=NBC%20Sports%20Bay%20Area", source: "premium" },
+  { id: "premium-nbc-sports-philadelphia", key: "nbc-sports-philadelphia", name: "NBC Sports Philadelphia", logo: "https://media.nbcsportsphiladelphia.com/2023/04/Philly-Landmark.png?resize=1200%2C675&quality=85&strip=all", path: "03uxmg2p-8674", watch: "https://bintv-cc.pages.dev/?src=ch_ea320a260c71&t=NBC%20Sports%20Philadelphia", source: "premium" },
+  { id: "premium-nfl-network", key: "nfl-network", name: "NFL Network", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/NFL%2B_logo.svg/500px-NFL%2B_logo.svg.png", path: "a40czx8e-4022", watch: "https://bintv-cc.pages.dev/?src=ch_ed68f4fb0431&t=NFL%20Network", source: "premium" },
+  { id: "premium-nhl-network", key: "nhl-network", name: "NHL Network", logo: "https://media.d3.nhle.com/image/private/t_ratio16_9-size50/prd/lhum6z3hyaga9ahnjow0.png", path: "kelcwql2-1938", watch: "https://bintv-cc.pages.dev/?src=ch_9dd8b30ecfc8&t=NHL%20Network", source: "premium" },
+  { id: "premium-polsat-sport-1", key: "polsat-sport-1", name: "Polsat Sport 1", logo: "https://staticeu.sweet.tv/images/cache/v2/channel_banner/COEd/3809-polsat-sport-1-hd.png", path: "pi5dqsjd-8964", watch: "https://bintv-cc.pages.dev/?src=ch_0d8a615c7cb0&t=Polsat%20Sport%201", source: "premium" },
+  { id: "premium-polsat-sport-2", key: "polsat-sport-2", name: "Polsat Sport 2", logo: "https://staticeu.sweet.tv/images/cache/v2/channel_banner/COId/3810-polsat-sport-2-hd.png", path: "njs5pc6k-5347", watch: "https://bintv-cc.pages.dev/?src=ch_dad77643dce5&t=Polsat%20Sport%202", source: "premium" },
+  { id: "premium-polsat-sport-3", key: "polsat-sport-3", name: "Polsat Sport 3", logo: "https://staticeu.sweet.tv/images/cache/v2/channel_banner/COMd/3811-polsat-sport-3-hd.png", path: "r1ehwgde-9139", watch: "https://bintv-cc.pages.dev/?src=ch_ef53a871c33e&t=Polsat%20Sport%203", source: "premium" },
+  { id: "premium-polsat-sport-fight", key: "polsat-sport-fight", name: "Polsat Sport Fight", logo: "https://staticeu.sweet.tv/images/cache/v2/channel_banner/COUd/3813-polsat-sport-fight-hd.png", path: "mkr6nvqt-4662", watch: "https://bintv-cc.pages.dev/?src=ch_d52f3134d200&t=Polsat%20Sport%20Fight", source: "premium" },
+  { id: "premium-premier-sports-1-ie", key: "premier-sports-1-ie", name: "Premier Sports 1 IE", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/premiersports.png", path: "nf1skh2l-1926", watch: "https://bintv-cc.pages.dev/?src=ch_444ee7ca0e12&t=Premier%20Sports%201%20IE", source: "premium" },
+  { id: "premium-premier-sports-2-ie", key: "premier-sports-2-ie", name: "Premier Sports 2 IE", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/premiersports.png", path: "c8prf9yh-2498", watch: "https://bintv-cc.pages.dev/?src=ch_253936fe381d&t=Premier%20Sports%202%20IE", source: "premium" },
+  { id: "premium-sky-sport-1-nz", key: "sky-sport-1-nz", name: "Sky Sport 1 NZ", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "8num3afh-8204", watch: "https://bintv-cc.pages.dev/?src=ch_b06280b150af&t=Sky%20Sport%201%20NZ", source: "premium" },
+  { id: "premium-sky-sport-2-nz", key: "sky-sport-2-nz", name: "Sky Sport 2 NZ", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "sl9un97j-4474", watch: "https://bintv-cc.pages.dev/?src=ch_e0b0da298408&t=Sky%20Sport%202%20NZ", source: "premium" },
+  { id: "premium-sky-sport-24", key: "sky-sport-24", name: "Sky Sport 24", logo: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/dfa89629775883.5602ff6b0aacf.jpg", path: "1k3ckb2m-8796", watch: "https://bintv-cc.pages.dev/?src=ch_4158e0bf40ae&t=Sky%20Sport%2024", source: "premium" },
+  { id: "premium-sky-sport-3-nz", key: "sky-sport-3-nz", name: "Sky Sport 3 NZ", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "ldfbs8gf-7885", watch: "https://bintv-cc.pages.dev/?src=ch_193a71c7058f&t=Sky%20Sport%203%20NZ", source: "premium" },
+  { id: "premium-sky-sport-4-nz", key: "sky-sport-4-nz", name: "Sky Sport 4 NZ", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "h0ryosf9-1736", watch: "https://bintv-cc.pages.dev/?src=ch_b100cd08f815&t=Sky%20Sport%204%20NZ", source: "premium" },
+  { id: "premium-sky-sport-5-nz", key: "sky-sport-5-nz", name: "Sky Sport 5 NZ", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "32f9u4no-5828", watch: "https://bintv-cc.pages.dev/?src=ch_70ae6a537512&t=Sky%20Sport%205%20NZ", source: "premium" },
+  { id: "premium-sky-sport-6-nz", key: "sky-sport-6-nz", name: "Sky Sport 6 NZ", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "wghuk9nx-1967", watch: "https://bintv-cc.pages.dev/?src=ch_83bd2236ebb7&t=Sky%20Sport%206%20NZ", source: "premium" },
+  { id: "premium-sky-sport-7-nz", key: "sky-sport-7-nz", name: "Sky Sport 7 NZ", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "dohvga1l-2284", watch: "https://bintv-cc.pages.dev/?src=ch_e956c397d86b&t=Sky%20Sport%207%20NZ", source: "premium" },
+  { id: "premium-sky-sport-8-nz", key: "sky-sport-8-nz", name: "Sky Sport 8 NZ", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "asxdfczr-9050", watch: "https://bintv-cc.pages.dev/?src=ch_80c393ed8e57&t=Sky%20Sport%208%20NZ", source: "premium" },
+  { id: "premium-sky-sport-9-nz", key: "sky-sport-9-nz", name: "Sky Sport 9 NZ", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "kb1ngcei-9972", watch: "https://bintv-cc.pages.dev/?src=ch_c89dfc8c5d5f&t=Sky%20Sport%209%20NZ", source: "premium" },
+  { id: "premium-sky-sport-arena-it", key: "sky-sport-arena-it", name: "Sky Sport Arena IT", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "akfl7ls6-2231", watch: "https://bintv-cc.pages.dev/?src=ch_e7780ac9b06a&t=Sky%20Sport%20Arena%20IT", source: "premium" },
+  { id: "premium-sky-sport-bundesliga", key: "sky-sport-bundesliga", name: "Sky Sport Bundesliga", logo: "https://www.sportsvideo.org/wp-content/uploads/2024/12/Sky-Sports-Bundesliega-featured.png", path: "bsudwrf4-653", watch: "https://bintv-cc.pages.dev/?src=ch_408760fd1b5d&t=Sky%20Sport%20Bundesliga", source: "premium" },
+  { id: "premium-sky-sport-calcio-it", key: "sky-sport-calcio-it", name: "Sky Sport Calcio IT", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "gib0w25z-357", watch: "https://bintv-cc.pages.dev/?src=ch_8db3b7426441&t=Sky%20Sport%20Calcio%20IT", source: "premium" },
+  { id: "premium-sky-sport-f1-italia", key: "sky-sport-f1-italia", name: "Sky Sport F1 Italia", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "t5mpn192-927", watch: "https://bintv-cc.pages.dev/?src=ch_ceb6b6f7a780&t=Sky%20Sport%20F1%20Italia", source: "premium" },
+  { id: "premium-sky-sport-max-it", key: "sky-sport-max-it", name: "Sky Sport Max IT", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "jfgks9vt-7958", watch: "https://bintv-cc.pages.dev/?src=ch_c28fba47257e&t=Sky%20Sport%20Max%20IT", source: "premium" },
+  { id: "premium-sky-sport-motogp-it", key: "sky-sport-motogp-it", name: "Sky Sport MotoGP IT", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "z1b9nwhr-4813", watch: "https://bintv-cc.pages.dev/?src=ch_eb129473eff6&t=Sky%20Sport%20MotoGP%20IT", source: "premium" },
+  { id: "premium-sky-sport-select-nz", key: "sky-sport-select-nz", name: "Sky Sport Select NZ", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "b6ca3188-8449", watch: "https://bintv-cc.pages.dev/?src=ch_0c9196b3c494&t=Sky%20Sport%20Select%20NZ", source: "premium" },
+  { id: "premium-sky-sport-tennis-it", key: "sky-sport-tennis-it", name: "Sky Sport Tennis IT", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sky_Sport_-_Logo_2018.svg/500px-Sky_Sport_-_Logo_2018.svg.png", path: "mssnlmj6-4172", watch: "https://bintv-cc.pages.dev/?src=ch_62dbbb315a41&t=Sky%20Sport%20Tennis%20IT", source: "premium" },
+  { id: "premium-sky-sport-uno", key: "sky-sport-uno", name: "Sky Sport Uno", logo: "https://i.imgur.com/dnoy7mK.png", path: "pqd6qx47-4522", watch: "https://bintv-cc.pages.dev/?src=ch_7fa2166bd667&t=Sky%20Sport%20Uno", source: "premium" },
+  { id: "premium-sky-sports", key: "sky-sports", name: "Sky Sports+", logo: "https://e0.365dm.com/24/07/2048x1152/skysports-ssplus-sky-sports-plus_6644064.jpg", path: "jwrj2d6p-8874", watch: "https://bintv-cc.pages.dev/?src=ch_47a060bfba37&t=Sky%20Sports%2B", source: "premium" },
+  { id: "premium-sky-sports-action", key: "sky-sports-action", name: "Sky Sports Action", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/skysportsaction.png", path: "3ym6q5iy-878", watch: "https://bintv-cc.pages.dev/?src=ch_7379cfb9d496&t=Sky%20Sports%20Action", source: "premium" },
+  { id: "premium-sky-sports-cricket", key: "sky-sports-cricket", name: "Sky Sports Cricket", logo: "https://e0.365dm.com/17/07/2048x1152/skysports-sky-sports-cricket-podcast-sky-cricket-podcast_4004801.jpg", path: "qfx4038p-95", watch: "https://bintv-cc.pages.dev/?src=ch_91a317056259&t=Sky%20Sports%20Cricket", source: "premium" },
+  { id: "premium-sky-sports-f1", key: "sky-sports-f1", name: "Sky Sports F1", logo: "https://e0.365dm.com/21/03/1600x900/skysports-f1-2021-graphic_5299452.png", path: "f596f98r-6977", watch: "https://bintv-cc.pages.dev/?src=ch_2e8bd51a1742&t=Sky%20Sports%20F1", source: "premium" },
+  { id: "premium-sky-sports-football", key: "sky-sports-football", name: "Sky Sports Football", logo: "https://images.squarespace-cdn.com/content/v1/6380a5b12f7b6f632e16ce77/46d62da8-e650-4d2b-a5bc-48a5648edb8e/Beth_Mead.jpg", path: "a80q8j3i-2187", watch: "https://bintv-cc.pages.dev/?src=ch_94ee84e03c5f&t=Sky%20Sports%20Football", source: "premium" },
+  { id: "premium-sky-sports-golf", key: "sky-sports-golf", name: "Sky Sports Golf", logo: "https://e0.365dm.com/23/05/1600x900/skysports-golf-sky-sports-golf_6158933.jpg", path: "0bydvmgs-4755", watch: "https://bintv-cc.pages.dev/?src=ch_043fad245167&t=Sky%20Sports%20Golf", source: "premium" },
+  { id: "premium-sky-main-event", key: "sky-main-event", name: "Sky Sports Main Event", logo: "https://e0.365dm.com/17/07/1600x900/skysports-all-new-rebrand-f1-premier-league-golf-cricket_4001810.jpg", path: "n58ajgfx-472", watch: "https://bintv-cc.pages.dev/?src=ch_78c364c4edac&t=Sky%20Sports%20Main%20Event", source: "premium" },
+  { id: "premium-sky-sports-mix", key: "sky-sports-mix", name: "Sky Sports Mix", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/Sky_Sports_Mix_Generic_ID_2017.webp", path: "kt8jus5e-7693", watch: "https://bintv-cc.pages.dev/?src=ch_fddef6b3530c&t=Sky%20Sports%20Mix", source: "premium" },
+  { id: "premium-sky-sports-news", key: "sky-sports-news", name: "Sky Sports News", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/image.jpg", path: "sawtuw4t-1803", watch: "https://bintv-cc.pages.dev/?src=ch_a626aaf4573e&t=Sky%20Sports%20News", source: "premium" },
+  { id: "premium-sky-pl", key: "sky-pl", name: "Sky Sports Premier League", logo: "https://e0.365dm.com/25/06/2048x1152/skysports-premier-league-fixtures_6937276.jpg", path: "kzd3hrqz-4314", watch: "https://bintv-cc.pages.dev/?src=ch_39754af8538a&t=Sky%20Sports%20Premier%20League", source: "premium" },
+  { id: "premium-sky-sports-racing", key: "sky-sports-racing", name: "Sky Sports Racing", logo: "https://e0.365dm.com/23/07/2048x1152/skysports-racing-league-sky-sports-racing_6230990.jpg", path: "2jlx4p7r-552", watch: "https://bintv-cc.pages.dev/?src=ch_4f64ddf0876e&t=Sky%20Sports%20Racing", source: "premium" },
+  { id: "premium-sky-sports-tennis", key: "sky-sports-tennis", name: "Sky Sports Tennis", logo: "https://e0.365dm.com/24/01/2048x1152/skysports-sky-sports-tennis_6437709.jpg", path: "kkbb5x8i-1991", watch: "https://bintv-cc.pages.dev/?src=ch_0143827a6138&t=Sky%20Sports%20Tennis", source: "premium" },
+  { id: "premium-sony-sports-network", key: "sony-sports-network", name: "Sony Sports Network", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/085457534.png", path: "toarnao3-525", watch: "https://bintv-cc.pages.dev/?src=ch_6a78b36c7988&t=Sony%20Sports%20Network", source: "premium" },
+  { id: "premium-sony-sports-network-2", key: "sony-sports-network-2", name: "Sony Sports Network 2", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/085457534.png", path: "umicawgj-6598", watch: "https://bintv-cc.pages.dev/?src=ch_cd9bc7a1bdfe&t=Sony%20Sports%20Network%202", source: "premium" },
+  { id: "premium-sony-sports-network-3", key: "sony-sports-network-3", name: "Sony Sports Network 3", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/085457534.png", path: "iit0e7qs-6560", watch: "https://bintv-cc.pages.dev/?src=ch_2cc1a8c44ecf&t=Sony%20Sports%20Network%203", source: "premium" },
+  { id: "premium-sony-sports-network-4", key: "sony-sports-network-4", name: "Sony Sports Network 4", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/085457534.png", path: "dxclfs9n-2151", watch: "https://bintv-cc.pages.dev/?src=ch_d0437870b4f7&t=Sony%20Sports%20Network%204", source: "premium" },
+  { id: "premium-sony-sports-network-5", key: "sony-sports-network-5", name: "Sony Sports Network 5", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/085457534.png", path: "oay9sxar-3985", watch: "https://bintv-cc.pages.dev/?src=ch_da1e6aae81d4&t=Sony%20Sports%20Network%205", source: "premium" },
+  { id: "premium-sport-tv1", key: "sport-tv1", name: "Sport TV1", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/sportv-pt.png", path: "oqq5c86g-7521", watch: "https://bintv-cc.pages.dev/?src=ch_5861bb5eeaf7&t=Sport%20TV1", source: "premium" },
+  { id: "premium-sport-tv2", key: "sport-tv2", name: "Sport TV2", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/sportv-pt.png", path: "6dw9r22a-7192", watch: "https://bintv-cc.pages.dev/?src=ch_6623902eba73&t=Sport%20TV2", source: "premium" },
+  { id: "premium-sport-tv3", key: "sport-tv3", name: "Sport TV3", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/sportv-pt.png", path: "dbo09jwh-5404", watch: "https://bintv-cc.pages.dev/?src=ch_35f35ef94a15&t=Sport%20TV3", source: "premium" },
+  { id: "premium-sport-tv4", key: "sport-tv4", name: "Sport TV4", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/sportv-pt.png", path: "t218wwwk-3361", watch: "https://bintv-cc.pages.dev/?src=ch_69b3a8d22f46&t=Sport%20TV4", source: "premium" },
+  { id: "premium-sport-tv5", key: "sport-tv5", name: "Sport TV5", logo: "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/sportv-pt.png", path: "twg31g84-6394", watch: "https://bintv-cc.pages.dev/?src=ch_58e9de926c56&t=Sport%20TV5", source: "premium" },
+  { id: "premium-sportdigital-fussball", key: "sportdigital-fussball", name: "SPORTDIGITAL FUSSBALL", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=712wbfqz8apl1k09rf681eqxd_image-header_pDach_1661948855000&quality=70", path: "9bn5lr9r-5959", watch: "https://bintv-cc.pages.dev/?src=ch_a2f202b8da0b&t=SPORTDIGITAL%20FUSSBALL", source: "premium" },
+  { id: "premium-tennis-channel", key: "tennis-channel", name: "Tennis Channel", logo: "https://s10019.cdn.ncms.io/wp-content/uploads/2026/05/tenn2.jpg.jpeg", path: "80nrh660-13", watch: "https://bintv-cc.pages.dev/?src=ch_e96150a2570e&t=Tennis%20Channel", source: "premium" },
+  { id: "premium-tnt-1", key: "tnt-1", name: "TNT Sports 1", logo: "https://cdn.mos.cms.futurecdn.net/y3oPitXYAwGJnyTHFYo5qB.jpeg", path: "e0lyrkhr-1002", watch: "https://bintv-cc.pages.dev/?src=ch_a97e4e499bf0&t=TNT%20Sports%201", source: "premium" },
+  { id: "premium-tnt-sports-2", key: "tnt-sports-2", name: "TNT Sports 2", logo: "https://cdn.mos.cms.futurecdn.net/y3oPitXYAwGJnyTHFYo5qB.jpeg", path: "it7aytqh-1540", watch: "https://bintv-cc.pages.dev/?src=ch_18c353114405&t=TNT%20Sports%202", source: "premium" },
+  { id: "premium-tnt-sports-3", key: "tnt-sports-3", name: "TNT Sports 3", logo: "https://cdn.mos.cms.futurecdn.net/y3oPitXYAwGJnyTHFYo5qB.jpeg", path: "bjarzxf9-1713", watch: "https://bintv-cc.pages.dev/?src=ch_a60b2929fb88&t=TNT%20Sports%203", source: "premium" },
+  { id: "premium-tnt-sports-4", key: "tnt-sports-4", name: "TNT Sports 4", logo: "https://cdn.mos.cms.futurecdn.net/y3oPitXYAwGJnyTHFYo5qB.jpeg", path: "3u2rfhmp-8468", watch: "https://bintv-cc.pages.dev/?src=ch_87b184c21b81&t=TNT%20Sports%204", source: "premium" },
+  { id: "premium-tsn1", key: "tsn1", name: "TSN1", logo: "https://www.bellmedia.ca/lede/wp-content/uploads/2024/09/18581592_10155403529061055_8240563011649656197_n.jpg", path: "ieodbgj5-4982", watch: "https://bintv-cc.pages.dev/?src=ch_2f0c5d5f1f91&t=TSN1", source: "premium" },
+  { id: "premium-tudn", key: "tudn", name: "TUDN", logo: "https://cdn.aptoide.com/imgs/e/e/6/ee65573e3ed2c5fcafa0191860afdf51_fgraphic.png", path: "q2u5urq3-3910", watch: "https://bintv-cc.pages.dev/?src=ch_aae98c9d5be0&t=TUDN", source: "premium" },
+  { id: "premium-tyc-sports-internacional", key: "tyc-sports-internacional", name: "TYC Sports Internacional", logo: "https://assets.goal.com/images/v3/blta396e76391fffdfa/TyC_Sports_logo.jpg", path: "gq4ysifk-1154", watch: "https://bintv-cc.pages.dev/?src=ch_be83fd4b4152&t=TYC%20Sports%20Internacional", source: "premium" },
+  { id: "premium-ufc-fight-pass-24-7", key: "ufc-fight-pass-24-7", name: "UFC Fight Pass 24/7", logo: "https://fightrecord.co.uk/wp-content/uploads/2020/12/ufc-fight-pass-lion-fight-muay-thai.jpg", path: "c2g6ggzm-2981", watch: "https://bintv-cc.pages.dev/?src=ch_8b1edf417ae7&t=UFC%20Fight%20Pass%2024/7", source: "premium" },
+  { id: "premium-unite8-sports-1-zee-caf", key: "unite8-sports-1-zee-caf", name: "Unite8 Sports 1 / ZEE CAFÉ", logo: "https://exchange4media.gumlet.io/news-photo/155155-Z1.jpg", path: "tnxwmkhb-3003", watch: "https://bintv-cc.pages.dev/?src=ch_f424a8fab24d&t=Unite8%20Sports%201%20/%20ZEE%20CAF%C3%89", source: "premium" },
+  { id: "premium-willow-cricket", key: "willow-cricket", name: "Willow Cricket", logo: "https://mgpindia.com/wp-content/uploads/2021/10/willow-logo.jpg", path: "spd8gpoh-6586", watch: "https://bintv-cc.pages.dev/?src=ch_97127a13cdb7&t=Willow%20Cricket", source: "premium" },
+  { id: "premium-willow-cricket-2", key: "willow-cricket-2", name: "Willow Cricket 2", logo: "https://d229kpbsb5jevy.cloudfront.net/tv/1920/1080/languages/WILLOW-2.jpg", path: "14quawd5-8819", watch: "https://bintv-cc.pages.dev/?src=ch_9282b9d0e267&t=Willow%20Cricket%202", source: "premium" },
+  { id: "premium-eurosport-1", key: "eurosport-1", name: "Eurosport 1", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Eurosport_Logo_%282011-2015%29.svg/500px-Eurosport_Logo_%282011-2015%29.svg.png", path: "", watch: "https://matchora.st/embed/channel/1913128", source: "premium" },
+  { id: "premium-eurosport-2", key: "eurosport-2", name: "Eurosport 2", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Eurosport_Logo_%282011-2015%29.svg/500px-Eurosport_Logo_%282011-2015%29.svg.png", path: "", watch: "https://matchora.st/embed/channel/1913126", source: "premium" },
+  { id: "premium-espn-3", key: "espn-3", name: "ESPN 3", logo: "https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png", path: "", watch: "https://matchora.st/embed/channel/890657", source: "premium" },
+  { id: "premium-espn-2-latin-america", key: "espn-2-latin-america", name: "ESPN 2 Latin America", logo: "https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png", path: "", watch: "https://daddylive.mov/", source: "premium" },
+  { id: "premium-espn-3-latin-america", key: "espn-3-latin-america", name: "ESPN 3 Latin America", logo: "https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png", path: "", watch: "https://daddylive.mov/", source: "premium" },
+  { id: "premium-dazn-2", key: "dazn-2", name: "DAZN 2", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=1weziux6zy5mb16pev002ax1yu_image-head", path: "", watch: "https://matchora.st/embed/channel/317037", source: "premium" },
+  { id: "premium-dazn-3", key: "dazn-3", name: "DAZN 3", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=1weziux6zy5mb16pev002ax1yu_image-head", path: "", watch: "https://matchora.st/embed/channel/317038", source: "premium" },
+  { id: "premium-dazn-4", key: "dazn-4", name: "DAZN 4", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=1weziux6zy5mb16pev002ax1yu_image-head", path: "", watch: "https://matchora.st/embed/channel/317039", source: "premium" },
+  { id: "premium-dazn-5", key: "dazn-5", name: "DAZN 5", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=1weziux6zy5mb16pev002ax1yu_image-head", path: "", watch: "https://matchora.st/embed/channel/317040", source: "premium" },
+  { id: "premium-dazn-combat", key: "dazn-combat", name: "DAZN Combat", logo: "https://image.discovery.indazn.com/ca/v2/ca/image?id=1weziux6zy5mb16pev002ax1yu_image-head", path: "", watch: "https://matchora.st/embed/channel/1917694", source: "premium" },
+  { id: "premium-bein-sports-2", key: "bein-sports-2", name: "beIN Sports 2", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BeIN_Sports_logo_%28vertical_version%29.svg/500px-BeIN_Sports_logo_%28vertical_version%29.svg.png", path: "", watch: "https://matchora.st/embed/channel/1660411", source: "premium" },
+  { id: "premium-bein-sports-3", key: "bein-sports-3", name: "beIN Sports 3", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BeIN_Sports_logo_%28vertical_version%29.svg/500px-BeIN_Sports_logo_%28vertical_version%29.svg.png", path: "", watch: "https://matchora.st/embed/channel/1660409", source: "premium" },
+  { id: "premium-bein-sports-xtra", key: "bein-sports-xtra", name: "beIN SPORTS XTRA", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BeIN_Sports_logo_%28vertical_version%29.svg/500px-BeIN_Sports_logo_%28vertical_version%29.svg.png", path: "", watch: "https://daddylive.mov/", source: "premium" },
+  { id: "premium-bein-sports-xtra-en-espanol", key: "bein-sports-xtra-en-espanol", name: "beIN SPORTS XTRA en Espanol", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BeIN_Sports_logo_%28vertical_version%29.svg/500px-BeIN_Sports_logo_%28vertical_version%29.svg.png", path: "", watch: "https://daddylive.mov/", source: "premium" },
+  { id: "premium-cbs-sports-golazo-network", key: "cbs-sports-golazo-network", name: "CBS Sports Golazo Network", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/CBS_Eye_%28Didot%29.svg/500px-CBS_Eye_%28Didot%29.svg.png", path: "", watch: "https://tvnow247.top/embed/308/", source: "premium" },
+  { id: "premium-cbs-sports-hq", key: "cbs-sports-hq", name: "CBS Sports HQ", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/CBS_Eye_%28Didot%29.svg/500px-CBS_Eye_%28Didot%29.svg.png", path: "", watch: "https://daddylive.mov/", source: "premium" },
+  { id: "premium-nbc-sports-now", key: "nbc-sports-now", name: "NBC Sports NOW", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/NBC_Sports_Group_Logo.png/500px-NBC_Sports_Group_Logo.png", path: "", watch: "https://daddylive.mov/", source: "premium" },
+  { id: "premium-premier-sports-1", key: "premier-sports-1", name: "Premier Sports 1", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Premier_sports_logo_2018.svg/500px-Premier_sports_logo_2018.svg.png", path: "", watch: "https://matchora.st/embed/channel/1032487", source: "premium" },
+  { id: "premium-premier-sports-2", key: "premier-sports-2", name: "Premier Sports 2", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Premier_sports_logo_2018.svg/500px-Premier_sports_logo_2018.svg.png", path: "", watch: "https://matchora.st/embed/channel/1032486", source: "premium" },
+  { id: "premium-star-sports-1", key: "star-sports-1", name: "Star Sports 1", logo: "https://upload.wikimedia.org/wikipedia/commons/7/71/ESPN_Star_Sports_logo.png", path: "", watch: "https://matchora.st/embed/channel/282677", source: "premium" },
+  { id: "premium-star-sports-2", key: "star-sports-2", name: "Star Sports 2", logo: "https://upload.wikimedia.org/wikipedia/commons/7/71/ESPN_Star_Sports_logo.png", path: "", watch: "https://matchora.st/embed/channel/282673", source: "premium" },
+  { id: "premium-star-sports-select-1", key: "star-sports-select-1", name: "Star Sports Select 1", logo: "https://upload.wikimedia.org/wikipedia/commons/7/71/ESPN_Star_Sports_logo.png", path: "", watch: "https://matchora.st/embed/channel/282675", source: "premium" },
+  { id: "premium-star-sports-select-2", key: "star-sports-select-2", name: "Star Sports Select 2", logo: "https://upload.wikimedia.org/wikipedia/commons/7/71/ESPN_Star_Sports_logo.png", path: "", watch: "https://matchora.st/embed/channel/282676", source: "premium" },
+  { id: "premium-supersport-premier-league", key: "supersport-premier-league", name: "SuperSport Premier League", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/SuperSport_Albania.svg/500px-SuperSport_Albania.svg.png", path: "", watch: "https://matchora.st/embed/channel/833281", source: "premium" },
+  { id: "premium-supersport-football", key: "supersport-football", name: "SuperSport Football", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/SuperSport_Albania.svg/500px-SuperSport_Albania.svg.png", path: "", watch: "https://matchora.st/embed/channel/144417", source: "premium" },
+  { id: "premium-tsn-2", key: "tsn-2", name: "TSN 2", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/TSN_logo_%28original%29.svg/500px-TSN_logo_%28original%29.svg.png", path: "", watch: "https://matchora.st/embed/channel/177345", source: "premium" },
+  { id: "premium-sportsnet-one", key: "sportsnet-one", name: "Sportsnet ONE", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Logo_Sportsnet_2011.svg/500px-Logo_Sportsnet_2011.svg.png", path: "", watch: "https://matchora.st/embed/channel/1920740", source: "premium" },
+  { id: "premium-sportsnet-360", key: "sportsnet-360", name: "Sportsnet 360", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Logo_Sportsnet_2011.svg/500px-Logo_Sportsnet_2011.svg.png", path: "", watch: "https://matchora.st/embed/channel/1920742", source: "premium" },
+  { id: "premium-tnt-sports-5", key: "tnt-sports-5", name: "TNT Sports 5", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/TNT_Sports_2021_logo.svg/500px-TNT_Sports_2021_logo.svg.png", path: "", watch: "https://matchora.st/embed/channel/1004550", source: "premium" },
+];
+
+// NEW — free direct stream that actually plays (2026-11-11). The premium
+// source's whole backend is down right now (502 on every channel
+// tested), so this is the one live sports channel that works today.
+// It is a public, CORS-open HLS master playlist, verified 2026-11-11
+// 09:06 UTC: master 200, 1080p variant 200, video segment 200 (4 MB,
+// MPEG-TS). It carries a direct `url`, so playChannel() plays it in
+// the native <video> player via hls.js like the other direct channels.
+// "Speed Sport 1" contains "sport", so classify() puts it in Sports.
+const FREE_DIRECT_CHANNELS = [
+  { id: "free-speed-sport-1", name: "Speed Sport 1", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Speed_Channel.svg/500px-Speed_Channel.svg.png", url: "https://linear-599.frequency.stream/dist/stirr/599/hls/master/playlist.m3u8", source: "free" },
+];
+
+let allChannels = [];
+let activeCat = CATS[0];
+
+// Official YouTube live fallback (13 Dec 2026): the regular
+// channel source shut down permanently and its minted links
+// 403, so a regular tile with no direct/indie copy and no
+// official-live handle below has NO playable route. Such tiles
+// stay listed (the user approved a NetTV link-out on dead
+// tiles) but must be labelled Offline and must never mint,
+// prefetch, or count as a Server. A group is dead only when
+// every variant is dead: e.g. a dead regular Star Sports tile
+// grouped with its Premium variant still plays via Premium.
+const YT_LIVE_CHANNELS = {
+  "kantipur": "kantipurtvhd",
+  "ap1": "ap1hdtelevision",
+  "himalayatv": "himalayatvnepal",
+  "nepaltv": "nepaltelevision",
+  "primetimes": "PrimeTelevisionHD",
+  "image": "imagetvchannel",
+  "avenues": "avenueskhabar",
+  "mountaintv": "mountaintvofficial",
+  // Added 19 Dec 2026 offline hunt: official handles verified
+  // by oEmbed author_url on each channel's own videos (NTV News
+  // handle as listed in Nepal Television's own descriptions).
+  // Programme-live only — none was live at the 00:55 NPT probe,
+  // so these tiles stay honest Offline until their official
+  // live starts; the resolver + oEmbed author check below must
+  // still pass before anything plays under the tile's name.
+  "news24": "news24tvchannel",
+  "sagarmatha": "sagarmathatvnepal",
+  "janata": "janatatelevisionn",
+  "ntvnews": "ntvnewsnepal",
+  "ntvplus": "ntvplusnepal",
+  "galaxy4k": "galaxy4k",
+  "kantipurmax": "kantipurmaxhd",
+  "yohotv": "yohotv",
+  "businessplus": "businessplustelevision3224",
+  "global": "globaltvhd"
+};
+function ytLiveKey(name) {
+  return String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "").replace(/(hd|tv|television|channel)$/, "");
+}
+function isDeadRegular(entry) {
+  if (!entry || entry.source === "premium" || entry.source === "indie" || entry.source === "free") return false;
+  if (entry.url || entry.altUrl || (entry.altUrls && entry.altUrls.length)) return false;
+  return !YT_LIVE_CHANNELS[ytLiveKey(entry.name)];
+}
+function isDeadGroup(ch) {
+  const variants = (ch && ch.variants && ch.variants.length) ? ch.variants : [ch];
+  return variants.every(isDeadRegular);
+}
+// Verified official-live state (18 Dec 2026): having a handle is
+// NOT proof a channel is playable. AP1 HD showed an HD badge while
+// its official channel was not live, and the live resolver
+// returned other channels' videos for Avenues TV (an AP1 HD
+// programme, then a BBC Nepali re-upload), so Avenues played the
+// wrong channel under its own name. A resolver videoId is now
+// trusted only when YouTube's oEmbed author_url is that exact
+// handle; anything else is honest Offline, never embedded.
+// State per yt key: "live" | "offline" (absent = still checking).
+window._ytLiveState = window._ytLiveState || {};
+function ytOnlyKey(ch) {
+  // Key when every playable route in the group is the official
+  // live fallback (no Premium/indie/direct/alt copy to play).
+  const variants = (ch && ch.variants && ch.variants.length) ? ch.variants : [ch];
+  let key = "";
+  for (const v of variants) {
+    if (isDeadRegular(v)) continue;
+    const k = ytLiveKey(v.name);
+    if (v.source === "premium" || v.source === "indie" || v.source === "free" ||
+        v.url || v.altUrl || (v.altUrls && v.altUrls.length) || !YT_LIVE_CHANNELS[k]) return "";
+    key = k;
+  }
+  return key;
+}
+async function resolveYtLive(handle) {
+  const r = await fetchT("https://aayush-tv-minter.aayushjoshi592.workers.dev/api/stream?ytlive=" + encodeURIComponent(handle) + "&cb=" + Date.now(), 12000);
+  const d = await r.json();
+  if (!d || !d.live || !d.videoId) return { live: false };
+  // Author check: oEmbed sends CORS for this origin and names the
+  // owning channel. A mismatch (or an unverifiable answer) must
+  // never play under this tile's name.
+  const o = await fetchT("https://www.youtube.com/oembed?url=" +
+    encodeURIComponent("https://www.youtube.com/watch?v=" + d.videoId) + "&format=json", 12000);
+  const od = await o.json();
+  const author = String((od && od.author_url) || "").toLowerCase();
+  if (!author.endsWith("/@" + String(handle).toLowerCase())) return { live: false, mismatch: true };
+  return { live: true, videoId: d.videoId };
+}
+let _ytProbeAt = 0;
+function probeYtLiveStates() {
+  // Badge state must not go stale for the whole session: Avenues
+  // TV could sit on an Offline/Checking badge after its official
+  // live started (tap played it, badge disagreed). Re-probe when
+  // the last probe is >2min old; render as each answer lands.
+  if (!window._chLoaded || Date.now() - _ytProbeAt < 120000) return;
+  const keys = [...new Set(allChannels.map(ytOnlyKey).filter(Boolean))];
+  if (!keys.length) return;
+  _ytProbeAt = Date.now();
+  keys.forEach(async (k) => {
+    try {
+      const d = await resolveYtLive(YT_LIVE_CHANNELS[k]);
+      window._ytLiveState[k] = d.live ? "live" : "offline";
+    } catch (e) { window._ytLiveState[k] = "offline"; }
+    renderGrid();
+  });
+}
+let hls = null;
+let playToken = 0;
+
+const $ = (id) => document.getElementById(id);
+
+function cleanName(name) {
+  return String(name || "")
+    .replace(/Telivision/g, "Television")
+    .replace(/Indegenous/g, "Indigenous")
+    .replace(/Sahara Shamay/g, "Sahara Samaya");
+}
+function classify(name) {
+  const n = cleanName(name).toLowerCase().trim();
+  if (/france 24/.test(n)) return "📰 News";
+  if (/kantipur|national gold|indigenous television/.test(n)) return "🇳🇵 Nepali TV";
+  if (/disney international/.test(n)) return "🎭 Entertainment";
+  if (/^(wow|smile)$/.test(n) || /wwe/.test(n)) return "🎭 Entertainment";
+  const has = (...ws) => ws.some(w => n.includes(w));
+  if (has("sport", "espn", "ten 1", "ten 2", "ten 3", "ten 5", "1 sport", "setanta",
+    "dd sports", "ptv sports", "action sports", "a sports", "npl live")) return "🏏 Sports";
+  if (has("cbeebies", "baby tv", "nick", "cartoon", "pogo", "disney", "hungama",
+    "discovery kids", "lolly kids", "sonic")) return "🧸 Kids";
+  if (has("music", "mtv", "vh1", "9x", "mastii", "sangeet", "b4u music", "sony mix",
+    "zoom", "zing", "etc bollywood", "e 24", "ary musik", "insync", "bindass",
+    "m tunes", "i love")) return "🎵 Music";
+  if (has("discovery", "nat geo", "national geographic", "animal planet", "tlc",
+    "history tv", "bbc earth", "cgtn doc", "investigation", "kangba")) return "🌿 Discovery";
+  if (has("bhakti", "darshan", "deep tv", "dharma", "omkar", "satsang", "shadhna",
+    "aastha", "sanskar", "peace tv", "peace of mind", "madani", "daystar", "tbn",
+    "angel tv", "god tv", "ary qtv", "divya", "siddhababa")) return "🕉 Religious";
+  if (has("hbo", "cinemax", "cinema", " movies", "movie ", "max hd", "sony pix",
+    "pix ", "wb", "filmy", "lotus", "pictures", "gold", "cineplex", "manoranjan",
+    "house full", "utv movies", "dabangg", "bhojpuri cinema", "b4u", "sony max",
+    "zee bollywood", "zee classic", "zee action", "and pictures", "cinemaworld",
+    "star utsav movies", "star gold")) return "🎬 Movies";
+  if (has("news", "samachar", "tv today", "abc news", "cnn", "bbc news", "ndtv",
+    "aajtak", "republic", "ary news", "ptv world", "trt", "al jazeera", "france 24",
+    "dw-tv", "rt english", "times now", "cgtn", "voa", "earth news", "satya tathya",
+    "sarokar", "news x", "abp", "zee news", "india news", "india tv", "dd news",
+    "ntv news", "araniko", "rapti darpan", "capital tv", "global tv",
+    "business plus", "btv business", "zee business", "good times", "samaya",
+    "dd kishan")) return "📰 News";
+  if (has("nhk", "arirang", "tv 5 monde", "cuba", "tve", "kbs korea", "abc australia",
+    "xizang", "ua tv", "ary digital", "ary family", "ary zindagi", "hum sitaray",
+    "akash bangla", "fashion tv", "cinemachi", "wow ", "smile ", "go to luxe",
+    "gtv")) return "🌍 International";
+  if (has("colors", "zee tv", "zee anmol", "zee cafe", "star plus", "star bharat",
+    "star world", "star life", "star jalsha", "star utsav", "sony entertainment",
+    "sony sab", "sony pal", "and tv", "rishtey", "anjan", "hum masala", "sahara",
+    "dangal", "dd national", "dd bharati", "ptc punjabi", "disney international",
+    "comedy central", "axn", "and pictures hd")) return "🎭 Entertainment";
+  if (has("nepal", "kantipur", "ap1", "himalaya", "sagarmatha", "avenues",
+    "mountain tv", "galaxy 4k", "prime times", "janata", "makalu", "metv", "yoho",
+    "ntv", "image hd", "gandaki", "itv nepal", "trishuli", "nice television",
+    "bagmati", "everest tv", "mithila", "deuti", "kisan tv", "paryawaran", "rajya",
+    "kalika", "fewa", "kastamandap", "indigenous", "education tv", "krishi",
+    "newa", "bhadgaun", "channel 4 nepal", "tharu", "sajha tv", "team tv",
+    "moonlight", "namaste tv", "buddha", "bhairahawa", "tv 1 hd", "lumbini",
+    "tv birgunj", "janakpur", "zee nepal", "bhojpuri", "suryodaya", "aam nepali",
+    "gnnhd", "akash television", "a1 tv", "subhayatra", "saptarangi", "red tv",
+    "yes tv", "gorkha", "indreni", "prithivi", "m star", "bijaykilla", "janaki",
+    "tilotamma", "devdaha", "city one", "samata", "pokhara", "channel ace",
+    "arena", "birat", "appan", "my tv", "mukundasen", "national gold",
+    "jansanchar", "him shikhar", "space 4k", "himalaya premium", "bm hd",
+    "health television", "vidyalaya", "bodhi", "mega tv", "universal tv",
+    "life ok nepal", "nepal mandal", "nari", "sanghu", "buddha awaaz",
+    "news 24")) return "🇳🇵 Nepali TV";
+  return "📺 Other";
+}
+
+function renderCats() {
+  const pt = $("premium-top");
+  if (pt) pt.classList.toggle("active", activeCat === PREMIUM_CAT);
+  const countFor = (c) => c === CATS[0] ? allChannels.length
+    : c === PREMIUM_CAT && !allChannels.length ? PREMIUM_CHANNELS.length
+    : allChannels.filter(ch => (ch.cats || [ch.category]).includes(c)).length;
+  $("cats").innerHTML = CATS.map(c => {
+    const n = countFor(c);
+    return `<button data-cat="${c}" class="${c === activeCat ? "active" : ""}" aria-pressed="${c === activeCat}">${c}${n ? ` (${n})` : ""}</button>`;
+  }).join("");
+  document.querySelectorAll("#cats button").forEach(b =>
+    b.addEventListener("click", () => {
+      activeCat = b.dataset.cat; renderCats(); renderGrid();
+      if (activeCat === PREMIUM_CAT) warmPremiumTop();
+      // Opening the Premium section warms every Premium link at
+      // once: by the time a tile is tapped its answer is usually
+      // already cached, so the tap plays at once instead of
+      // waiting on the resolver (and its cold start). Failures
+      // are silent here — the tap retries.
+      // (No bulk warm-up here: with 160+ Premium channels, firing
+      // a resolver call for every tile at once would swamp the
+      // server. Each tile still warms its own link on hover/touch,
+      // via prefetchStream in renderGrid.)
+    }));
+}
+
+// Header Premium button (top right): opens the Premium section.
+// Tapping it again goes back to All Channels, so it behaves like
+// a filter toggle, not a one-way link.
+$("premium-top").addEventListener("click", () => {
+  activeCat = activeCat === PREMIUM_CAT ? CATS[0] : PREMIUM_CAT;
+  renderCats(); renderGrid();
+  // Opening Premium warms the 10 most-tapped channels, staggered
+  // so they don't all hit the resolver at once. resolvePremium
+  // caches the answer for 12h, so a tap on one of these later
+  // plays at once instead of waiting on the resolver round trip.
+  // (The per-tile hover/touch prefetch in renderGrid still covers
+  // the other 150+ channels.)
+  if (activeCat === PREMIUM_CAT) warmPremiumTop();
+});
+
+// The 10 Premium channels people tap most. Warming all 163 at once
+// would swamp the resolver; these 10 cover the bulk of taps.
+const PREMIUM_TOP = [
+  "premium-dazn-laliga", "premium-espn", "premium-bein-mena-1",
+  "premium-sky-sports-football", "premium-sky-pl",
+  "premium-bein-sports-mena-4", "premium-movistar-laliga",
+  "premium-sky-main-event", "premium-espn-2-latin-america",
+  "premium-dazn-1-es",
+];
+function warmPremiumTop() {
+  PREMIUM_TOP.forEach((id, i) => {
+    setTimeout(() => prefetchStream(id), i * 250);
+  });
+}
+
+// AUDIT-FIX 2026-12-05: escape helper (same as scoreboard/streams) + fetch timeout.
+function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+async function fetchT(url, ms) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms || 12000);
+  try {
+    const res = await fetch(url, { signal: ctl.signal });
+    // fetch() resolves at headers: keep the abort armed until the
+    // body read finishes, else a stalled body hangs forever.
+    ["json", "text", "arrayBuffer", "blob", "formData"].forEach((m) => {
+      if (typeof res[m] !== "function") return;
+      const orig = res[m].bind(res);
+      try { res[m] = () => orig().finally(() => clearTimeout(t)); } catch (e) {}
+    });
+    return res;
+  } catch (e) { clearTimeout(t); throw e; }
+}
+const SEARCH_ALIASES = { epl: "premierleague", ucl: "championsleague", laliga: "laliga", bein: "bein" };
+function normSearch(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+}
+function displayName(name) {
+  return String(name || "").replace(/\s*[\(\[](?:1080p|720p|576p|480p|360p|4k|uhd|fhd|hd|sd|geo-blocked)[\)\]]/gi, "").replace(/\s{2,}/g, " ").trim();
+}
+function renderGrid() {
+  const q = $("search").value.toLowerCase().trim();
+  const qNorm = normSearch(SEARCH_ALIASES[normSearch(q)] || q);
+  const qTokens = q.split(/\s+/).filter(Boolean).map(t => SEARCH_ALIASES[normSearch(t)] || t);
+  const list = allChannels.filter(ch => {
+    if (activeCat !== CATS[0] && !(ch.cats || [ch.category]).includes(activeCat)) return false;
+    if (!q) return true;
+    const hay = (ch.name + " " + (ch.cats || []).join(" ") + " " + (ch.variants || []).map(v => v.name).join(" ")).toLowerCase();
+    if (qNorm && normSearch(hay).includes(qNorm)) return true;
+    // Word-prefix match: "kant" finds Kantipur, but alias "epl"
+    // (-> premierleague) must not match inside "Cineplex".
+    const words = hay.split(/[^a-z0-9]+/).filter(Boolean);
+    return qTokens.every(t => { const nt = normSearch(t); return words.some(w => w.startsWith(t) || (nt && normSearch(w).startsWith(nt))); });
+  }).sort((a, b) => {
+    // Online/playable first, offline last — in All, every category
+    // and search results, so the first 80 shown are watchable.
+    // Official-live tiles still being probed sit in the middle;
+    // once their state lands renderGrid re-sorts them. Before all
+    // lists settle (_chLoaded) a tile may only LOOK dead because
+    // its backup copy has not merged yet, so keep the old order.
+    const tier = (ch) => {
+      if (!window._chLoaded) return 0;
+      if (isDeadGroup(ch)) return 2;
+      const k = ytOnlyKey(ch);
+      if (!k) return 0;
+      const s = window._ytLiveState[k];
+      return s === "live" ? 0 : s === "offline" ? 2 : 1;
+    };
+    const t = tier(a) - tier(b);
+    if (t) return t;
+    if (!q) return 0; // keep category/name order within a tier
+    const rank = (ch) => { const n = ch.name.toLowerCase(); return n === q ? 0 : n.startsWith(q) ? 1 : normSearch(n).startsWith(qNorm) ? 2 : (qNorm && normSearch(n).includes(qNorm)) ? 3 : 4; };
+    return rank(a) - rank(b) || a.name.localeCompare(b.name, undefined, { numeric: true });
+  });
+  const _sig = activeCat + "|" + q;
+  if (_sig !== window._chSig) { window._chSig = _sig; window._chShowCount = 80; }
+  // Lazy render in steps of 80: "show all" used to build every
+  // card + logo at once (487 cards / 482 imgs), freezing phones.
+  const _view = list.slice(0, window._chShowCount || 80);
+  // Count = grouped cards actually in list; note the render cap so
+  // the number never disagrees with what is on screen.
+  probeYtLiveStates();
+  const _offlineCount = window._chLoaded ? list.filter(ch => isDeadGroup(ch) || window._ytLiveState[ytOnlyKey(ch)] === "offline").length : 0;
+  if (!window._chLoaded) $("status").textContent = "Loading channels…";
+  else $("status").textContent = list.length ? `${list.length} ${activeCat === PREMIUM_CAT ? "Premium " : ""}channel${list.length === 1 ? "" : "s"}${_offlineCount ? ` · ${_offlineCount} offline` : ""}${_view.length < list.length ? ` · showing ${_view.length}` : ""}${window._chLoadNote ? " · " + window._chLoadNote : ""}`
+    : `No channels match${q ? ` "${q}"` : ""}${activeCat !== CATS[0] ? ` in ${activeCat}` : ""}.`;
+  if (!list.length && window._chLoaded) {
+    $("grid").innerHTML = `<div class="ch-empty">No channels here${q ? ` for "${esc(q)}"` : ""}${activeCat !== CATS[0] ? ` in ${esc(activeCat)}` : ""}.<br><button id="ch-clear-filter" type="button">Show all channels</button></div>`;
+    const _cf = document.getElementById("ch-clear-filter");
+    if (_cf) _cf.addEventListener("click", () => { $("search").value = ""; activeCat = CATS[0]; renderCats(); renderGrid(); $("search").focus(); });
+    return;
+  }
+  $("grid").innerHTML = _view.map(ch => {
+    // Card server count = player server buttons (variants + alt
+    // copies), so the badge never disagrees with the player.
+    const vcount = serverOptions(ch.id).length;
+    // Dead-source tiles are labelled, never sold as HD/servers.
+    // Only once both lists settled: before the indie merge a
+    // tile like Kantipur HD has no alt copy YET and is not dead.
+    const _ytKey = window._chLoaded ? ytOnlyKey(ch) : "";
+    const _ytState = _ytKey ? window._ytLiveState[_ytKey] : "";
+    const srcInfo = (window._chLoaded && isDeadGroup(ch)) ? ["Offline", "src-offline"]
+      : _ytKey ? (_ytState === "live" ? ["Live", "src-free"] : _ytState === "offline" ? ["Offline", "src-offline"] : ["Checking", "src-indie"])
+      : vcount > 1 ? [`${vcount} servers`, "src-multi"] : (ch.source === "premium" ? ["Premium", "src-premium"] : (/\bHD\b/i.test(ch.name) ? ["HD", "src-free"] : null));
+    // Channels without a logo (or whose logo fails to load) get a
+    // big initial-letter tile instead of an empty box, so every
+    // card looks finished.
+    const logoUrl = (ch.logo && !/TEST[_-]/i.test(ch.logo)) ? ch.logo : "";
+    const words = ch.name.replace(/[^A-Za-z0-9 ]/g, " ").split(" ").filter(Boolean);
+    const initials = !words.length ? "?" : (words.length === 1 ? words[0].slice(0, 2) : words[0][0] + words[1][0]).toUpperCase();
+    return `<div class="card" tabindex="0" role="button" aria-label="Play ${esc(ch.name)}" data-id="${esc(ch.id)}" data-name="${esc(ch.name)}">
+      <div class="logo-box"><div class="logo-fallback" ${logoUrl ? 'style="display:none"' : ""}>${initials}</div>${logoUrl ? `<img src="${esc(logoUrl)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.previousElementSibling.style.display='flex'">` : ""}</div>
+      <div class="name" title="${esc(displayName(ch.name))}">${esc(displayName(ch.name))}</div>
+      ${srcInfo ? `<div class="src ${srcInfo[1]}">${srcInfo[0]}</div>` : ""}
+    </div>`;
+  }).join("") + (list.length > _view.length ? `<button id="ch-show-all" type="button" style="grid-column:1/-1;margin:14px auto;padding:10px 22px;border-radius:10px;border:1px solid #232838;background:#12151d;color:#e8eaf0;cursor:pointer;font-size:14px">Show more channels (${list.length - _view.length} more)</button>` : "");
+  const _sa = document.getElementById("ch-show-all");
+  if (_sa) _sa.addEventListener("click", () => { window._chShowCount = (window._chShowCount || 80) + 80; renderGrid(); const nb = document.getElementById("ch-show-all"); if (nb) nb.focus(); });
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => playChannel(card.dataset.id, card.dataset.name));
+    card.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); playChannel(card.dataset.id, card.dataset.name); }
+    });
+    // Warm the link cache while the user is still deciding: a hover
+    // on desktop (or the touch before a tap on mobile) starts the
+    // resolver round trip early, so the click often finds the link
+    // already there. Failures are silent here — the click retries.
+    card.addEventListener("pointerenter", () => prefetchStream(card.dataset.id), { once: true });
+    card.addEventListener("pointerdown", () => prefetchStream(card.dataset.id), { once: true });
+    card.addEventListener("focus", () => prefetchStream(card.dataset.id), { once: true });
+  });
+}
+
+// Stream links stay valid for 24h, so cache them across sessions:
+// repeat clicks — even on later visits — skip the resolver round
+// trip. 12h TTL stays well inside the token's 24h validity.
+function cachedStream(id) {
+  try {
+    const raw = localStorage.getItem("stream:" + id);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed.url || Date.now() - parsed.t > 12 * 60 * 60 * 1000) return null;
+    return parsed.url;
+  } catch (e) { return null; }
+}
+function cacheStream(id, url) {
+  try { localStorage.setItem("stream:" + id, JSON.stringify({ url, t: Date.now() })); }
+  catch (e) { /* private mode: caching is only an optimisation */ }
+}
+function clearCachedStream(id) {
+  try { localStorage.removeItem("stream:" + id); } catch (e) {}
+}
+async function fetchStream(id) {
+  // GitHub Pages has no server to mint links, so the Nepal proxy
+  // does it (its /api/stream endpoint calls getlink.php from a
+  // Nepal network, which answers fine). Without a proxy there is
+  // no minter at all — fail fast with a plain message instead of
+  // calling a /api path that does not exist on Pages.
+  const base = MINTER_URL || NEPAL_PROXY_URL;
+  if (!base) throw new Error("No link minter configured (Nepal proxy not set)");
+  const res = await fetchT(`${base}/api/stream?id=${encodeURIComponent(id)}`, 12000);
+  const data = await res.json();
+  if (!res.ok || !data.url) throw new Error(data.error || "No stream URL");
+  return data.url;
+}
+
+// One in-flight resolver promise per channel, shared by the hover
+// prefetch and the click. Without this, a click during a prefetch
+// would fire a second identical /api/stream call.
+const streamInflight = new Map();
+function resolveStream(id) {
+  const hit = cachedStream(id);
+  if (hit) return Promise.resolve(hit);
+  if (streamInflight.has(id)) return streamInflight.get(id);
+  const p = fetchStream(id).then((url) => {
+    cacheStream(id, url);
+    return url;
+  }).finally(() => { streamInflight.delete(id); });
+  streamInflight.set(id, p);
+  return p;
+}
+function prefetchStream(id) {
+  const group = allChannels.find(c => c.id === id || (c.variants || []).some(v => String(v.id) === String(id))) || {};
+  const entry = (group.variants || []).find(v => String(v.id) === String(id)) || group;
+  // Dead regular tile: never mint on hover. If the group has a
+  // playable variant (Premium/indie/official-live), warm that
+  // one instead — it is what the tap will actually play.
+  if (isDeadRegular(entry)) {
+    const live = (group.variants || []).find(v => !isDeadRegular(v));
+    if (live && String(live.id) !== String(id)) prefetchStream(live.id);
+    return;
+  }
+  if (entry.source === "premium") { resolvePremium(id).catch(() => {}); return; }
+  if (entry.url) return; // independent source: already a direct link
+  // Alt-copy / official-live entries play without the shut-down
+  // source's mint, so there is nothing to prefetch for them.
+  if (entry.altUrl || (entry.altUrls && entry.altUrls.length)) return;
+  if (YT_LIVE_CHANNELS[ytLiveKey(entry.name)]) return;
+  if (!NEPAL_PROXY_URL && !MINTER_URL) return; // no minter: nothing to prefetch
+  // On an https page an http: techjail link cannot play anyway, so
+  // only prefetch when the page is http or the channel has an https
+  // alternate copy.
+  if (location.protocol === "https:" && !(entry.altUrl && entry.altUrl.startsWith("https:")) && !NEPAL_PROXY_URL) return;
+  resolveStream(id).catch(() => {});
+}
+
+// Premium resolver (2026-11-11): ask the server for a fresh signed
+// link for a premium channel — now an ordered list of sources, not
+// a single link (failover, 2026-11-11): BINTV native first, then
+// backup embeds, each checked live by the resolver. Signed links
+// expire after ~2 hours, so the answer is cached for 30 minutes
+// only — a repeat tap within that window skips the round trip, and
+// anything older is re-fetched.
+const premiumInflight = new Map();
+function cachedPremium(id) {
+  try {
+    const raw = localStorage.getItem("premium11:" + id);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    // Only a cached answer carrying a sources list is usable. The
+    // first version of this cache stored just a URL string, and
+    // those stale entries must be ignored, not shown — otherwise the
+    // player falls back to the watch page with no source switcher.
+    if (!parsed.sources || !parsed.sources.length) return null;
+    // Embed-only answers are never served from cache (23 Dec 2026):
+    // a tap during the Cloudflare-egress window cached an
+    // embed-first beIN answer under premium10 and every repeat tap
+    // for 30 min replayed the ad-shield embed without re-resolving
+    // the now-working native relay. Re-resolve instead.
+    if (!parsed.sources.some(x => x && x.kind === "hls" && x.url)) return null;
+    if (Date.now() - parsed.t > 30 * 60 * 1000) return null;
+    return parsed;
+  } catch (e) { return null; }
+}
+function cachePremium(id, resp) {
+  // Cache key "premium11:" — bumped 2026-12-23: premium10 could
+  // hold embed-only answers cached while native discovery was
+  // broken on the old resolver host; those replayed the ad-shield
+  // embed for 30 min. Embed-only answers are not cached at all.
+  if (!resp || !resp.sources || !resp.sources.some(x => x && x.kind === "hls" && x.url)) return;
+  try { localStorage.setItem("premium11:" + id, JSON.stringify({ ...resp, t: Date.now() })); }
+  catch (e) { /* private mode: caching is only an optimisation */ }
+}
+function clearCachedPremium(id) {
+  try { localStorage.removeItem("premium11:" + id); } catch (e) {}
+}
+async function fetchPremium(id) {
+  const entry = PREMIUM_CHANNELS.find(c => c.id === id);
+  if (!entry) throw new Error("Unknown premium channel");
+  const res = await fetchT(`${RESOLVER_URL}?ch=${encodeURIComponent(entry.key)}&cb=${Date.now()}`, 12000);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Resolver failed");
+  // Normalise: older responses carry only {url}; new ones carry the
+  // ordered {sources} list the player tries in order.
+  if (!data.sources && data.url) data.sources = [{ kind: "hls", url: data.url, source: data.source || "BINTV" }];
+  if (!data.sources) data.sources = [];
+  return data;
+}
+function resolvePremium(id) {
+  const hit = cachedPremium(id);
+  if (hit) return Promise.resolve(hit);
+  if (premiumInflight.has(id)) return premiumInflight.get(id);
+  const p = fetchPremium(id).then((resp) => {
+    cachePremium(id, resp);
+    return resp;
+  }).finally(() => { premiumInflight.delete(id); });
+  premiumInflight.set(id, p);
+  return p;
+}
+
+// Show a backup player page in the embedded iframe inside this
+// site, in place of the <video> player. Used when no native stream
+// could be found, and as the last step of the failover chain.
+// An embedded page cannot report back that its own stream is dead
+// (cross-origin), so when there is more than one backup, a "Try
+// next source" button is shown under the player: one tap moves to
+// the next backup, and after the last one, to the watch page.
+let premiumEmbeds = [];
+let premiumEmbedIndex = 0;
+let premiumHlsCount = 0; // native sources ahead of the embeds: they are Server 1..N
+let premiumWatchUrl = "";
+// Watch-page fallback hosts (22 Dec 2026): the entry's own watch
+// URL first, then the same ?src= on the other known hosts. Only
+// rotated to when the current host's iframe errors or does not
+// load within 8s — a working primary is never disturbed.
+let premiumWatchUrls = [];
+function watchCandidates(watch) {
+  const out = [];
+  try {
+    const u = new URL(watch);
+    for (const host of [u.hostname, "bintv-cc.pages.dev", "www.bintv.app", "bintvccs.pages.dev"]) {
+      const c = "https://" + host + u.pathname + u.search;
+      if (!out.includes(c)) out.push(c);
+    }
+  } catch (e) { if (watch) out.push(watch); }
+  return out;
+}
+// Set the embed iframe src with the right sandbox policy for the
+// host. Default: sandboxed (blocks popup/top-navigation ads).
+// matchora.st refuses to play inside any sandboxed iframe and
+// cdnlivetv.tv stays solid black under sandbox (sandbox detection,
+// tap-tested 2026-12-06), so their URLs load unsandboxed; every
+// other host gets the sandbox back.
+// The attribute must change BEFORE src is set, or the new document
+// loads under the old policy.
+// Ad shield state (reworked 6 Dec 2026 late, Eurosport tap):
+// the first-click-only shield was not enough — the embed ad
+// overlay fired on the SECOND click (the play click), opening
+// an ad tab, while the stream itself stayed busy with no
+// picture. Now the shield absorbs up to 3 clicks, re-arms once
+// after the first real embed click (post-play ad overlay), and
+// a busy watchdog auto-advances to the next source. A
+// cross-origin embed cannot signal "playing", so 3 absorbed
+// clicks + one re-arm is the honest limit; status text tells
+// the user to tap again each time. Direct player hosts
+// (YouTube/Vimeo/Twitch/Dailymotion) have no click hijack and
+// get no shield. No timed expiry while armed.
+let premiumShieldArmed = false;
+let premiumShieldClicks = 0;
+let premiumShieldRearmed = false;
+let premiumAwaitPlayClick = false;
+let premiumEmbedName = "";
+let premiumPlayGen = 0; // bumped on close/new channel: stale native fetches must not reopen
+let premiumEmbedTimer = null;
+let premiumEmbedGen = 0;
+function currentServerNumber() {
+  const cur = window._chCurrent;
+  if (cur && serverOptions(cur.id).length > 1) {
+    const opts = serverOptions(cur.id);
+    const i = opts.findIndex(o => o.kind === "alt" ? (cur.opts && cur.opts._altOnly === o.url) : (!(cur.opts && cur.opts._altOnly) && String(o.id) === String(cur.id)));
+    if (i >= 0) return i + 1;
+  }
+  if (premiumEmbeds.length || premiumWatchUrl) return premiumHlsCount + premiumEmbedIndex + 1;
+  return 1;
+}
+function premiumShieldStatus(text) {
+  const np = $("now-playing");
+  if (!np || !premiumEmbedName) return;
+  np.innerHTML = `<b>${esc(premiumEmbedName)}</b> <span style="color:#9aa1b2">● Server ${currentServerNumber()} — ${text}</span>`;
+}
+function armPremiumShield(clicksAlready) {
+  premiumShieldArmed = true;
+  premiumShieldClicks = clicksAlready || 0;
+  const sh = $("frame-shield");
+  if (sh) sh.style.display = "block";
+}
+function disarmPremiumShield() {
+  premiumShieldArmed = false;
+  premiumAwaitPlayClick = false;
+  const sh = $("frame-shield");
+  if (sh) sh.style.display = "none";
+}
+function clearPremiumEmbedTimer() {
+  premiumEmbedGen++;
+  if (premiumEmbedTimer) { clearTimeout(premiumEmbedTimer); premiumEmbedTimer = null; }
+}
+// Busy watchdog: if the user has been tapping the shield and
+// ~35s pass without ever reaching the embed play click, this
+// source is busy/dead (Matchora "channel is busy", CDNLiveTV
+// stream error) — auto-advance to the next source instead of
+// leaving a spinner. No taps = possibly watching autoplay
+// picture; a real play click (premiumShieldRearmed) = assume
+// playing. Cross-origin embeds cannot signal playback, so in
+// both cases never switch away unprompted — the Try next
+// source button stays for a busy-after-play embed. Last
+// source: reload it (busy capacity may have freed).
+function schedulePremiumBusyWatchdog(name, url) {
+  clearPremiumEmbedTimer();
+  const gen = premiumEmbedGen;
+  const idx = premiumEmbeds.findIndex(e => e.url === url);
+  // 18s after the embed is shown: if the user has been tapping
+  // (shield/play) and still has no picture, this embed is busy
+  // or dead — fail over instead of sitting on "player busy".
+  // No taps at all may mean autoplay picture, so never switch
+  // away unprompted then; manual Server buttons stay available.
+  // Failover order: next embed in this variant, then the watch
+  // page, then the next grouped Server variant, then honest
+  // OFFLINE + Retry. (Previously a play click exempted the
+  // embed forever, so a busy-after-play embed never failed over.)
+  premiumEmbedTimer = setTimeout(() => {
+    if (gen !== premiumEmbedGen || premiumEmbedName !== name) return;
+    const _v = $("player");
+    if (_v && _v.currentTime > 0 && !_v.paused && !$("frame-player").classList.contains("open")) return; // native mint is playing
+    if (premiumShieldClicks === 0) {
+      premiumShieldStatus("tap the player to start — if it stays busy/black, tap another Server");
+      return;
+    }
+    if (idx >= 0 && idx + 1 < premiumEmbeds.length) {
+      premiumEmbedIndex = idx + 1;
+      premiumShieldStatus("busy — trying next server…");
+      showPremiumEmbed(premiumEmbeds[premiumEmbedIndex].url, name);
+      return;
+    }
+    if (premiumWatchUrl && url !== premiumWatchUrl) {
+      premiumEmbedIndex = premiumEmbeds.length;
+      premiumShieldStatus("busy — trying next server…");
+      showPremiumEmbed(premiumWatchUrl, name);
+      return;
+    }
+    if (window._chTryNextVariant && window._chTryNextVariant()) return;
+    clearPremiumEmbedTimer();
+    disarmPremiumShield();
+    $("frame-player").classList.remove("open");
+    $("frame-player").src = "about:blank";
+    if (window._chCurrent) showAllFailed(window._chCurrent.id, name);
+    else showPremiumOffline(name);
+  }, 15000);
+}
+$("frame-shield").addEventListener("pointerdown", (ev) => {
+  ev.preventDefault();
+  ev.stopPropagation();
+  premiumShieldClicks++;
+  if (premiumShieldClicks < 3) {
+    premiumShieldStatus(`tap again (${premiumShieldClicks}/3, ad shield)`);
+    return; // stay armed: ad overlay may fire on click 2 or 3
+  }
+  disarmPremiumShield();
+  premiumAwaitPlayClick = true;
+  premiumShieldStatus("tap play to start");
+});
+// First real click into the embed (play/unmute): window blur
+// with the iframe as activeElement. Re-arm once shortly after
+// so a post-play ad overlay click is absorbed too.
+window.addEventListener("blur", () => {
+  if (!premiumAwaitPlayClick || premiumShieldRearmed) return;
+  if (document.activeElement !== $("frame-player")) return;
+  premiumAwaitPlayClick = false;
+  premiumShieldRearmed = true;
+  setTimeout(() => {
+    if (!$("frame-player").classList.contains("open")) return;
+    armPremiumShield(2); // one more absorbed click, then play/pause
+    premiumShieldStatus("tap again (ad shield)");
+  }, 1200);
+});
+function setFrameSrc(frame, url) {
+  let host = "";
+  try { host = new URL(url).hostname.toLowerCase(); } catch (e) {}
+  // Exact-host sandbox exceptions only (proven refusal, tap-tested
+  // 6 Dec 2026); every other embed host stays sandboxed without
+  // allow-popups/allow-top-navigation, so ad scripts cannot open
+  // tabs or hijack this page.
+  // DaddyLive channel embeds (domain rotates; /stream/stream-N.php
+  // shape is stable) get the same treatment: unsandboxed inner
+  // frame behind the wrapper shield, ad popups absorbed.
+  let _path = "";
+  try { _path = new URL(url).pathname; } catch (e) {}
+  if (host === "matchora.st" || host === "cdnlivetv.tv" || /^\/stream\/stream-\d+\.php$/.test(_path)) {
+    // Both detect ANY ancestor sandbox, so no sandbox attribute;
+    // load through the Vercel wrapper (fresh parent, inner shield)
+    // instead of direct, outer shield below still applies.
+    frame.removeAttribute("sandbox");
+    url = "https://aayush-tv-minter.aayushjoshi592.workers.dev/api/stream?pmwrap=" + encodeURIComponent(url);
+  } else frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
+  const safeDirect = /(^|\.)youtube(-nocookie)?\.com$/.test(host) || host === "player.vimeo.com" ||
+    host === "player.twitch.tv" || /(^|\.)dailymotion\.com$/.test(host);
+  premiumShieldRearmed = false;
+  premiumAwaitPlayClick = false;
+  if (safeDirect) { disarmPremiumShield(); premiumShieldClicks = 0; }
+  else armPremiumShield(0);
+  frame.src = url;
+}
+function showPremiumEmbed(url, name) {
+  premiumEmbedName = name;
+  const _eIdx = premiumEmbeds.findIndex(e => e.url === url);
+  if (_eIdx >= 0) premiumEmbedIndex = _eIdx;
+  else if (url === premiumWatchUrl) premiumEmbedIndex = premiumEmbeds.length;
+  const myGen = ++premiumPlayGen;
+  // Native-first for Matchora: mint signed HLS server-side; ready
+  // plays in our own player (zero ads), anything else falls
+  // through to the wrapped embed below.
+  const mm = String(url).match(/^https:\/\/matchora\.st\/embed\/channel\/(\d+)/);
+  if (mm && !showPremiumEmbed._nativeTried) {
+    showPremiumEmbed._nativeTried = url;
+    fetch("https://aayush-tv-minter.aayushjoshi592.workers.dev/api/stream?pmnative=" + mm[1], { cache: "no-store" })
+      .then(r => r.json()).then(d => {
+        if (myGen !== premiumPlayGen || premiumEmbedName !== name) return; // closed/switched while minting
+        if (d && d.ready && d.url) {
+          const video = $("player");
+          $("frame-player").classList.remove("open");
+          video.style.display = "";
+          disarmPremiumShield();
+          $("now-playing").innerHTML = `<b>${esc(name)}</b> <span style="color:#9aa1b2">● Server ${currentServerNumber()} — loading…</span>`;
+          let _mintDone = false;
+          const fail = () => { if (_mintDone || myGen !== premiumPlayGen) return; _mintDone = true; showPremiumEmbed(url, name); };
+          setTimeout(() => { if (myGen === premiumPlayGen && !(video.currentTime > 0)) fail(); }, 8000);
+          video.addEventListener("playing", () => { if (myGen === premiumPlayGen && video.currentTime > 0) { _mintDone = true; clearPremiumEmbedTimer(); $("now-playing").innerHTML = `Now playing: <b>${esc(name)}</b> <span style="color:#ff5252">● LIVE</span>`; } }, { once: true });
+          if (window.Hls && Hls.isSupported()) {
+            if (hls) { hls.destroy(); }
+            hls = new Hls({ maxBufferLength: 60 });
+            hls.loadSource(d.url); hls.attachMedia(video);
+            hls.on(Hls.Events.MANIFEST_PARSED, () => { if (myGen === premiumPlayGen) video.play().catch(() => {}); });
+            hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) fail(); });
+          } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+            video.src = d.url; video.onerror = fail; video.play().catch(() => {});
+          } else fail();
+        } else { showPremiumEmbed(url, name); }
+      }).catch(() => { if (myGen === premiumPlayGen && premiumEmbedName === name) showPremiumEmbed(url, name); });
+    $("now-playing").innerHTML = `<b>${esc(name)}</b> <span style="color:#9aa1b2">● Server ${currentServerNumber()} — loading…</span>`;
+    updateSourceSwitch(name);
+    schedulePremiumBusyWatchdog(name, url);
+    return;
+  }
+  showPremiumEmbed._nativeTried = null;
+  const video = $("player");
+  const frame = $("frame-player");
+  const sw = $("source-switch");
+  $("offline-note").style.display = "none";
+  video.style.display = "none";
+  frame.classList.add("open");
+  setFrameSrc(frame, url);
+  // Watch-host rotation: if this is a watch candidate and the
+  // iframe does not load in 8s (or errors), try the next host.
+  const _wIdx = premiumWatchUrls.indexOf(url);
+  if (_wIdx >= 0 && _wIdx + 1 < premiumWatchUrls.length) {
+    let _loaded = false;
+    frame.onload = () => { _loaded = true; };
+    frame.onerror = () => {
+      if (myGen !== premiumPlayGen || premiumEmbedName !== name) return;
+      premiumWatchUrl = premiumWatchUrls[_wIdx + 1];
+      showPremiumEmbed(premiumWatchUrl, name);
+    };
+    setTimeout(() => {
+      if (_loaded || myGen !== premiumPlayGen || premiumEmbedName !== name) return;
+      premiumWatchUrl = premiumWatchUrls[_wIdx + 1];
+      showPremiumEmbed(premiumWatchUrl, name);
+    }, 8000);
+  } else { frame.onload = null; frame.onerror = null; }
+  // Cross-origin embed cannot report playback, so do not claim LIVE.
+  $("now-playing").innerHTML = `<b>${esc(name)}</b> <span style="color:#9aa1b2">● Server ${currentServerNumber()} — tap play in the player</span>` +
+    (premiumShieldArmed ? ` <span style="color:#9aa1b2">— tap the player (ad shield), then tap play to start</span>` : "");
+  const idx = premiumEmbeds.findIndex(e => e.url === url);
+  premiumEmbedIndex = idx >= 0 ? idx : premiumEmbeds.length;
+  updateSourceSwitch(name);
+  schedulePremiumBusyWatchdog(name, url);
+}
+
+// A Premium channel with no working source at all (its source is
+// down and no backup plays): show a plain offline notice instead
+// of a dead player or the provider's watch page. The channel plays
+// again by itself the moment its source returns — a later tap
+// re-checks, so nothing here needs a tap.
+function showPremiumOffline(name) {
+  clearPremiumEmbedTimer();
+  disarmPremiumShield();
+  $("player").style.display = "none";
+  $("frame-player").classList.remove("open");
+  $("frame-player").src = "about:blank";
+  $("now-playing").innerHTML = `<b>${esc(name)}</b> <span style="color:#ff5252">● Server ${currentServerNumber()} OFFLINE</span>`;
+  const note = $("offline-note");
+  note.textContent = `${name} is offline right now — its source is down and no backup is playing. It will play here when the source returns.`;
+  note.style.display = "block";
+}
+function updateSourceSwitch(name) {
+  const sw = $("source-switch");
+  // Grouped channel: buttons are the card's Server options and
+  // must stay stable — premium embeds are sub-sources inside one
+  // variant, not a replacement button set (was 3 buttons -> 2).
+  if (window._chCurrent && serverOptions(window._chCurrent.id).length > 1) {
+    renderServerButtons(window._chCurrent.id, name, window._chCurrent.opts);
+    return;
+  }
+  const total = premiumHlsCount + premiumEmbeds.length + (premiumWatchUrl ? 1 : 0);
+  if (total < 2 && window._chCurrent) { renderServerButtons(window._chCurrent.id, name, window._chCurrent.opts); return; }
+  const idx = premiumHlsCount + premiumEmbedIndex;
+  sw.style.display = "block";
+  sw.innerHTML = `<span style="margin-right:6px">Server:</span>` +
+    Array.from({ length: total }, (_, i) =>
+      `<button data-server="${i}" aria-pressed="${i === idx}" style="padding:7px 13px;margin:2px;border-radius:14px;border:1px solid ${i === idx ? "#22c55e" : "#2a3040"};background:${i === idx ? "rgba(34,197,94,.18)" : "#151a26"};color:#e8eaf0;cursor:pointer;font-size:12.5px;font-weight:700">Server ${i + 1}</button>`).join("");
+  sw.querySelectorAll("[data-server]").forEach(b => b.addEventListener("click", () => {
+    const i = Number(b.dataset.server);
+    if (i < premiumHlsCount && window._chCurrent) { playChannel(window._chCurrent.id, name, { force: true, manual: true }); return; }
+    premiumEmbedIndex = i - premiumHlsCount;
+    showPremiumEmbed._nativeTried = null;
+    premiumEmbedName = name;
+    updateSourceSwitch(name); // pressed state moves immediately
+    premiumShieldStatus("loading…");
+    showPremiumEmbed(i - premiumHlsCount < premiumEmbeds.length ? premiumEmbeds[i - premiumHlsCount].url : premiumWatchUrl, name);
+  }));
+}
+
+// AUDIT-FIX 2026-12-05 (BUG-12): player close button.
+// Close and the shell's aayush:pause share this clear: previously
+// pause (and the hidden wrap after close) kept the old "Now
+// playing … LIVE" label, Server buttons and _chPlayingId, so the
+// same card could not be replayed and stale state resurfaced.
+function clearChannelPlayer() {
+  window._chPlayingId = "";
+  window._chCurrent = null;
+  window._chTryNextVariant = null;
+  playToken++; // invalidate any in-flight playChannel await (checked after each await below)
+  premiumPlayGen++; // invalidate any in-flight Premium native mint
+  premiumEmbedName = "";
+  premiumEmbedIndex = 0;
+  showPremiumEmbed._nativeTried = null;
+  premiumEmbeds = [];
+  premiumWatchUrl = "";
+  premiumHlsCount = 0;
+  const wrap = $("player-wrap"), video = $("player"), fr = $("frame-player");
+  if (hls) { hls.destroy(); hls = null; }
+  video.onerror = null;
+  try { video.pause(); } catch (e) {}
+  video.removeAttribute("src"); try { video.load(); } catch (e) {}
+  video.style.display = "";
+  fr.src = "about:blank"; fr.classList.remove("open");
+  clearPremiumEmbedTimer();
+  disarmPremiumShield();
+  $("now-playing").textContent = "";
+  const sw = $("source-switch"); sw.style.display = "none"; sw.innerHTML = "";
+  const note = $("offline-note"); note.style.display = "none"; note.textContent = "";
+  wrap.classList.remove("open");
+}
+$("player-close").addEventListener("click", clearChannelPlayer);
+
+// Server buttons + variant failover (v22): previously this block
+// sat inside prefetchStream referencing undefined opts/name and a
+// TDZ tryNextVariant, so every prefetch threw, buttons never
+// rendered, and playChannel's tryNextVariant() calls threw
+// ReferenceError — leaving "loading stream" forever with no
+// all-failed state. Now built in playChannel, always visible
+// when the channel has >1 server (variants and/or alt copies).
+function channelGroup(id) {
+  return allChannels.find(c => String(c.id) === String(id) || (c.variants || []).some(v => String(v.id) === String(id))) || {};
+}
+function serverOptions(id) {
+  const group = channelGroup(id);
+  const allVariants = (group.variants && group.variants.length) ? group.variants : [group];
+  // Dead regular variants are not Servers: counting/offering
+  // them sent taps into a dead mint before the playable
+  // Premium/indie variant was tried. Alt copies below are
+  // collected from every variant, dead or not.
+  const variants = allVariants.filter(v => v && v.id && !isDeadRegular(v));
+  const opts = variants.map(v => ({ kind: "variant", id: v.id, label: /\bHD\b/i.test(v.name || "") ? " · HD" : /\bSD\b/i.test(v.name || "") ? " · SD" : "" }));
+  const seen = new Set();
+  for (const v of allVariants) for (const u of [v.altUrl, ...(v.altUrls || [])]) {
+    if (u && !seen.has(u)) { seen.add(u); opts.push({ kind: "alt", id, url: u, label: "" }); }
+  }
+  return opts;
+}
+function renderServerButtons(id, name, playOpts) {
+  const sw = $("source-switch");
+  const opts = serverOptions(id);
+  if (opts.length < 2) { sw.style.display = "none"; sw.innerHTML = ""; return; }
+  sw.style.display = "block";
+  sw.innerHTML = `<span style="margin-right:6px">Server:</span>` + opts.map((o, i) => {
+    const active = o.kind === "alt" ? (playOpts && playOpts._altOnly === o.url) : (!(playOpts && playOpts._altOnly) && String(o.id) === String(id));
+    return `<button data-server-opt="${i}" aria-pressed="${active}" style="padding:7px 13px;margin:2px;min-height:42px;border-radius:14px;border:1px solid ${active ? "#22c55e" : "#2a3040"};background:${active ? "rgba(34,197,94,.18)" : "#151a26"};color:#e8eaf0;cursor:pointer;font-size:12.5px;font-weight:700">Server ${i + 1}${o.label}</button>`;
+  }).join("");
+  sw.querySelectorAll("[data-server-opt]").forEach(b => b.addEventListener("click", () => {
+    const o = opts[Number(b.dataset.serverOpt)];
+    // Manual pick sticks: failover stays inside this server
+    // (its alt copies / embeds); it must not silently bounce
+    // back to another Server the user did not choose.
+    if (o.kind === "alt") playChannel(id, name, { force: true, altTried: true, _altOnly: o.url, manual: true });
+    else playChannel(o.id, name, { force: true, manual: true });
+  }));
+}
+function showAllFailed(id, name) {
+  const video = $("player");
+  if (hls) { hls.destroy(); hls = null; }
+  video.style.display = "none";
+  try { video.pause(); } catch (_) {}
+  const note = $("offline-note");
+  note.innerHTML = `${esc(name)} isn't playing right now (all servers failed).` + (/kantipur/i.test(name) ? ' <a href="https://kantipurtv.com/live" target="_blank" rel="noopener" style="color:#22c55e;font-weight:700">Watch official 24/7 live \u2197</a> <a href="https://webtv.nettv.com.np/livetv" target="_blank" rel="noopener" style="color:#ff5252;font-weight:700">Watch on NetTV \u2197</a>' : "") + ` <button id="ch-retry" style="margin-left:8px;padding:8px 16px;min-height:42px;border-radius:12px;border:1px solid #22c55e;background:rgba(34,197,94,.18);color:#e8eaf0;cursor:pointer;font-weight:700">Retry</button>`;
+  note.style.display = "block";
+  const rb = document.getElementById("ch-retry");
+  if (rb) rb.addEventListener("click", () => playChannel(id, name, { force: true, manual: !!(window._chCurrent && window._chCurrent.opts && window._chCurrent.opts.manual), _altOnly: window._chCurrent && window._chCurrent.opts && window._chCurrent.opts._altOnly }));
+  $("now-playing").innerHTML = `<b>${esc(name)}</b> <span style="color:#ff5252">● Server ${currentServerNumber()} OFFLINE</span>`;
+  renderServerButtons(id, name, window._chCurrent && window._chCurrent.opts);
+}
+// Dead regular tile (source shut down, no indie/official-live
+// copy, no playable variant): honest offline state at once —
+// no dead mint, no 12s watchdog — with the NetTV link-out the
+// user approved for dead tiles. Retry re-runs playChannel, so
+// a tile tapped before the indie merge finished still plays
+// once its alt copy has arrived. No stream link is extracted
+// from the login-gated service; this only links out to it.
+function showDeadChannel(id, name) {
+  const video = $("player");
+  if (hls) { hls.destroy(); hls = null; }
+  video.style.display = "none";
+  try { video.pause(); } catch (_) {}
+  $("now-playing").innerHTML = `<b>${esc(name)}</b> <span style="color:#ff5252">● OFFLINE</span>`;
+  const note = $("offline-note");
+  note.innerHTML = esc(name) + ' is offline here — its source has shut down and no free copy plays in-site.' + (/kantipur/i.test(name) ? ' <a href="https://kantipurtv.com/live" target="_blank" rel="noopener" style="color:#22c55e;font-weight:700">Watch official 24/7 live \u2197</a>' : "") + ' <a href="https://webtv.nettv.com.np/livetv" target="_blank" rel="noopener" style="color:#ff5252;font-weight:700">Watch on NetTV \u2197</a> <button id="ch-retry" style="margin-left:8px;padding:8px 16px;min-height:42px;border-radius:12px;border:1px solid #22c55e;background:rgba(34,197,94,.18);color:#e8eaf0;cursor:pointer;font-weight:700">Retry</button>';
+  note.style.display = "block";
+  const rb = document.getElementById("ch-retry");
+  if (rb) rb.addEventListener("click", () => playChannel(id, name, { force: true }));
+  renderServerButtons(id, name, window._chCurrent && window._chCurrent.opts);
+}
+const _redirectCache = new Map();
+async function resolveRedirect(u) {
+  if (_redirectCache.has(u)) return _redirectCache.get(u);
+  let finalUrl = null;
+  try {
+    const r = await fetchT(MINTER_URL + "/api/stream?chresolve=" + encodeURIComponent(u), 8000);
+    const d = await r.json();
+    if (d && typeof d.url === "string" && d.url.startsWith("https://")) finalUrl = d.url;
+  } catch (e) { /* fall through: caller fails over to next server */ }
+  if (finalUrl) _redirectCache.set(u, finalUrl);
+  return finalUrl;
+}
+async function playChannel(id, name, opts) {
+  if (window._chPlayingId === String(id) && $("player-wrap").classList.contains("open") && !(opts && opts.force)) {
+    $("player-wrap").scrollIntoView({ behavior: "smooth", block: "start" }); return;
+  }
+  window._chPlayingId = String(id);
+  window._chCurrent = { id, name, opts };
+  const myPlay = ++playToken;
+  premiumPlayGen++;
+  premiumEmbedName = "";
+  const wrap = $("player-wrap"), video = $("player");
+  // Premium (iframe fallback) channels: clear any embedded watch page
+  // when a new channel is chosen, so a normal <video> channel never
+  // plays under it.
+  const frameEl = $("frame-player");
+  clearPremiumEmbedTimer();
+  disarmPremiumShield();
+  if (frameEl) { frameEl.classList.remove("open"); frameEl.src = "about:blank"; }
+  const _group = channelGroup(id);
+  const _triedIds = new Set((opts && opts.triedIds) || []);
+  _triedIds.add(String(id));
+  const tryNextVariant = () => {
+    if (opts && opts.manual) return false; // manual Server pick sticks
+    const nv = (_group.variants || []).find(v => !_triedIds.has(String(v.id)) && !isDeadRegular(v));
+    if (!nv) return false;
+    $("now-playing").innerHTML = `Server didn't start for <b>${esc(name)}</b> — trying next server…`;
+    playChannel(nv.id, nv.name, { triedIds: [..._triedIds], force: true });
+    return true;
+  };
+  window._chTryNextVariant = tryNextVariant;
+  renderServerButtons(id, name, opts);
+  const offEl = $("offline-note");
+  if (offEl) { offEl.style.display = "none"; offEl.textContent = ""; }
+  premiumEmbeds = [];
+  premiumWatchUrl = "";
+  premiumEmbedIndex = 0;
+  premiumHlsCount = 0;
+  video.style.display = "";
+  if (hls) { hls.destroy(); hls = null; }
+  // Blank the previous channel's picture while this one loads
+  // (onerror cleared first so clearing src cannot fail the old attempt).
+  video.onerror = null;
+  try { video.pause(); } catch (e) {}
+  video.removeAttribute("src"); try { video.load(); } catch (e) {}
+  wrap.classList.add("open");
+  $("now-playing").innerHTML = `<b>${esc(name)}</b> — fetching stream...`;
+  wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  try {
+    let url;
+    let altUrl = null;
+    // Premium failover chain (2026-11-11): the resolver returns an
+    // ordered list of sources — native links first, backup player
+    // pages after. The native ones play here, in order, through the
+    // candidate loop below; if every one fails, the loop falls
+    // through to the first backup page (premiumEmbed). When the
+    // resolver cannot be reached at all, the watch page is the
+    // only option.
+    let premiumHls = [];
+    let premiumEmbed = null;
+    let usedCachedStream = false;
+    const retryFreshOnce = () => {
+      if (usedCachedStream && !(opts && opts.freshRetry)) {
+        clearCachedStream(id);
+        playChannel(id, name, { ...(opts || {}), force: true, freshRetry: true }); // same click, fresh mint, same Server choice
+        return true;
+      }
+      return false;
+    };
+    // Official YouTube live fallback (13 Dec 2026): techjail service
+    // is dead (homepage says "dead", minted links 403), no free HLS
+    // exists for these Nepali channels; their official YouTube
+    // channels stream live programmes. Embed plays while live.
+    const YT_LIVE = YT_LIVE_CHANNELS;
+    const ytKey = ytLiveKey(name);
+    const ytFallback = () => {
+      if (myPlay !== playToken) return false;
+      const handle = YT_LIVE[ytKey];
+      if (!handle) return false;
+      // Resolve + author-verify the current live video (channel
+      // embed fails with multiple lives, and the resolver alone
+      // returned other channels' videos for Avenues TV). Only a
+      // verified own-channel live embeds; otherwise honest
+      // offline with Retry + the NetTV link-out.
+      resolveYtLive(handle)
+        .then(d => {
+          if (myPlay !== playToken) return;
+          window._ytLiveState[ytKey] = d.live ? "live" : "offline";
+          if (d.live && d.videoId) {
+            premiumEmbeds = [{ url: "https://www.youtube.com/embed/" + d.videoId + "?autoplay=1" }];
+            showPremiumEmbed(premiumEmbeds[0].url, name);
+          } else {
+            $("player").style.display = "none";
+            $("now-playing").innerHTML = `<b>${esc(name)}</b> <span style="color:#ff5252">● OFFLINE</span>`;
+            const note = $("offline-note");
+            // Kantipur HD (18 Dec 2026): official YouTube is
+            // programme-live only (last live ended 21:04 NPT that
+            // night, resolver + oEmbed author @KantipurTVHD
+            // verified; indie HLS copies 404). Its official site
+            // streams 24/7 free with no login, so offer that
+            // link-out beside NetTV when YouTube is not live.
+            const officialLive = ytKey === "kantipur"
+              ? ' <a href="https://kantipurtv.com/live" target="_blank" rel="noopener" style="color:#22c55e;font-weight:700">Watch official 24/7 live \u2197</a>'
+              : "";
+            note.innerHTML = 'No verified live stream from ' + esc(name) + '\'s official channel right now.' + officialLive + ' <a href="https://webtv.nettv.com.np/livetv" target="_blank" rel="noopener" style="color:#ff5252;font-weight:700">Watch on NetTV \u2197</a> <button id="ch-retry" style="margin-left:8px;padding:8px 16px;min-height:42px;border-radius:12px;border:1px solid #22c55e;background:rgba(34,197,94,.18);color:#e8eaf0;cursor:pointer;font-weight:700">Retry</button>';
+            note.style.display = "block";
+            const rb = document.getElementById("ch-retry");
+            if (rb) rb.addEventListener("click", () => playChannel(id, name, { force: true }));
+            renderServerButtons(id, name, opts);
+            renderGrid(); // badge settles to Offline/Live with the tap result
+          }
+        })
+        .catch(() => { if (myPlay === playToken) showAllFailed(id, name); });
+      return true;
+    };
+    window._chYtFallback = ytFallback; // mint-failure catch below uses it
+    const entry = (allChannels.flatMap(c => c.variants || [c]).find(c => String(c.id) === String(id))) || {};
+    // Dead regular entry (incl. an id no longer in the list):
+    // hand off to a playable grouped variant at once, else the
+    // honest offline/NetTV state. Never mint from the shut-down
+    // source first — that was the slow dead-tile tap and the
+    // broken home-tile handoff for grouped Premium channels.
+    if (isDeadRegular(entry) && !(opts && opts._altOnly)) {
+      if (tryNextVariant()) return;
+      if (YT_LIVE[ytKey] && ytFallback()) return; // Kantipur: official-live check + honest links, not dead-tile only
+      showDeadChannel(id, name);
+      return;
+    }
+    // Official-live-only entry: go straight to the official
+    // live check instead of minting a dead link first and only
+    // falling back after it fails/times out.
+    if (entry.source !== "premium" && !entry.url && !entry.altUrl &&
+        !(entry.altUrls && entry.altUrls.length) && YT_LIVE[ytKey] &&
+        !(_group.variants || []).some(v => String(v.id) !== String(id) && !isDeadRegular(v))) {
+      if (ytFallback()) return;
+    }
+    if (entry.source === "premium") {
+      let sources = null;
+      try {
+        let resp = await resolvePremium(id);
+        sources = resp && resp.sources ? resp.sources : null;
+        if ((!sources || !sources.length) && cachedPremium(id)) {
+          clearCachedPremium(id);
+          resp = await resolvePremium(id);
+          sources = resp && resp.sources ? resp.sources : null;
+        }
+      } catch (e) { sources = null; }
+      if (myPlay !== playToken) return; // closed or a newer channel won while resolving
+      if (!sources) {
+        premiumWatchUrls = watchCandidates(entry.watch);
+        premiumWatchUrl = premiumWatchUrls[0] || entry.watch;
+        showPremiumEmbed(premiumWatchUrl, name);
+        return;
+      }
+      const hlsSources = sources.filter(s => s.kind === "hls" && s.url);
+      const _seenEmbed = new Set();
+      const embedSources = sources.filter(s => {
+        if (s.kind !== "embed" || !s.url) return false;
+        const k = String(s.url).replace(/\/+$/, "");
+        if (_seenEmbed.has(k)) return false;
+        _seenEmbed.add(k); return true;
+      });
+      premiumEmbeds = embedSources;
+      premiumHlsCount = hlsSources.length;
+      premiumWatchUrls = watchCandidates(entry.watch);
+      premiumWatchUrl = premiumWatchUrls[0] || entry.watch;
+      premiumEmbed = embedSources[0] || { url: entry.watch };
+      if (hlsSources.length) {
+        premiumHls = hlsSources.map(s => s.url);
+        url = premiumHls[0];
+      } else if (embedSources.length) {
+        showPremiumEmbed(embedSources[0].url, name);
+        return;
+      } else {
+        // No source at all: the channel's source is down and no
+        // backup plays. Show the offline notice — not a dead player
+        // and not the provider's watch page. (The watch page stays
+        // as the last resort only when the resolver itself could
+        // not be reached, above.)
+        if (tryNextVariant()) return;
+        showPremiumOffline(name);
+        return;
+      }
+    } else if (opts && opts._altOnly) {
+      url = opts._altOnly;
+    } else if (entry.url) {
+      // Independent source: the link is already direct, no resolver
+      // round trip needed.
+      url = entry.url;
+    } else if (entry.altUrl || (entry.altUrls && entry.altUrls.length)) {
+      // Independent copy exists (e.g. Kantipur HD): play it
+      // directly, https copy first. Minting the shut-down
+      // source first only added a dead round trip before the
+      // candidate loop promoted this copy anyway. Remaining
+      // alt copies stay candidates.
+      const alts = [...new Set([entry.altUrl, ...(entry.altUrls || [])].filter(Boolean))];
+      url = alts.find(u => u.startsWith("https:")) || alts[0];
+      altUrl = alts.find(u => u !== url) || null;
+    } else {
+      altUrl = entry.altUrl || (entry.altUrls || [])[0] || null;
+      // Shared with the hover prefetch: if a prefetch is already in
+      // flight for this channel, this awaits it instead of firing a
+      // second identical resolver call.
+      usedCachedStream = !!cachedStream(id);
+      try {
+        url = await resolveStream(id);
+        if (myPlay !== playToken) return; // closed or a newer channel won while resolving
+      } catch (e) {
+        if (myPlay !== playToken) return;
+        // No minter (or minting failed): fall back to the independent
+        // copy when this channel has one, instead of failing outright.
+        // Techjail-only channels still fail with the original error.
+        if (!altUrl) throw e;
+        url = altUrl;
+        altUrl = null;
+      }
+    }
+    // Proven by worldwide testing: no proxy outside Nepal can reach
+    // these stream hosts, so on an https page an http: stream cannot
+    // play at all (the browser blocks direct http: streams as mixed
+    // content) — unless NEPAL_PROXY_URL points at a proxy running
+    // on a Nepal network, which can reach them and serves them back
+    // over https. Play the custom domain over plain http instead
+    // (GitHub Pages "Enforce HTTPS" stays OFF, so http serves
+    // normally) — but only with "Automatic HTTPS" switched off, or
+    // the browser upgrades it to https on its own.
+    if (myPlay !== playToken) return;
+    if (url.startsWith("http:") && location.protocol === "https:") {
+      if (altUrl && altUrl.startsWith("https:")) {
+        // The independent copy of this channel is https, so it plays
+        // on this page even though the techjail copy cannot.
+        const _minted = url;
+        url = altUrl;
+        altUrl = _minted; // retained as later Server candidate via proxy
+      } else if (!NEPAL_PROXY_URL) {
+        $("now-playing").innerHTML = "This channel's stream is only available over plain http, which your browser blocks on this secure page. Please try another channel."; // AUDIT-FIX 2026-12-05: removed instruction telling users to disable Automatic HTTPS / use the http site. Real fix: set NEPAL_PROXY_URL to an https proxy.
+        return;
+      }
+      // With NEPAL_PROXY_URL set, fall through: the candidate loop
+      // below sends this http: link through the Nepal proxy, since
+      // direct is blocked as mixed content on an https page.
+    }
+    $("now-playing").innerHTML = `<b>${esc(name)}</b> — loading stream...`;
+    if (hls) { hls.destroy(); hls = null; }
+    video.onerror = null;
+    // A hard time limit per attempt. Without it, a stalled route
+    // (notably the Netlify proxy, whose edge abort alone is 20s, plus
+    // hls.js retries on top) can spin for a minute before failing.
+    // A manifest that is going to load does so within seconds.
+    const ATTEMPT_TIMEOUT_MS = 12000;
+    let watchdog = null;
+    let liveAttempt = 0;
+    const clearWatchdog = () => { if (watchdog) { clearTimeout(watchdog); watchdog = null; } };
+    const showError = (msg) => { if (myPlay !== playToken) return; clearWatchdog();
+      if (tryNextVariant()) return;
+      showAllFailed(id, name);
+    };
+    // LIVE only once playback actually advances. A parsed manifest
+    // is not playback: the watchdog stays armed until the 'playing'
+    // event with currentTime > 0, so a stream that loads a playlist
+    // but never plays still fails over instead of sitting on LIVE.
+    const onPlaying = (attempt) => {
+      if (myPlay !== playToken) return;
+      if (attempt !== undefined && attempt !== liveAttempt) return;
+      if (!(video.currentTime > 0)) {
+        video.addEventListener("timeupdate", () => onPlaying(attempt), { once: true });
+        return;
+      }
+      clearWatchdog();
+      $("now-playing").innerHTML = `Now playing: <b>${esc(name)}</b> <span style="color:#ff5252">● LIVE</span>`;
+    };
+    // Premium native sources are HLS by kind, whatever the URL
+    // shape: the resolver hands them over as a playlist-relay URL
+    // (/api/resolve?pl=1&u=<base64>) with no ".m3u8" substring, so
+    // extension-sniffing sent beIN native into the direct-file
+    // branch, video.src failed on playlist text, and the tap fell
+    // through to the ad-shield embed (22 Dec 2026).
+    const isHlsUrl = (u) => premiumHls.includes(u) || String(u || "").toLowerCase().includes(".m3u8") || /^https:\/\/jmp2\.uk\//i.test(String(u || "")) || /[?&]pl=1&/.test(String(u || "")); // redirector/relay links resolve to an HLS manifest
+    if (!isHlsUrl(url) && altUrl && isHlsUrl(altUrl)) {
+      // Main copy is a direct file but the alternate is HLS: play
+      // the HLS copy through the candidate loop below instead.
+      url = altUrl; altUrl = null;
+    }
+    if (!isHlsUrl(url)) {
+      // Direct-file branch with fallbacks: main, then alternate,
+      // then Premium embed, then one fresh-mint retry.
+      const directQueue = [url];
+      if (altUrl && altUrl !== url && !(opts && opts.manual)) directQueue.push(altUrl);
+      let directIdx = 0;
+      const tryDirect = () => {
+        if (myPlay !== playToken) return;
+        if (directIdx >= directQueue.length) {
+          clearWatchdog();
+          if (entry.source === "premium") clearCachedPremium(id);
+          if (premiumEmbed) { showPremiumEmbed(premiumEmbed.url, name); return; }
+          if (retryFreshOnce()) return;
+          if (ytFallback()) return;
+          showError(`Could not play ${name}: stream did not respond.`);
+          return;
+        }
+        const u = directQueue[directIdx++];
+        // On an https page an http: link cannot play directly, so
+        // send it through the Nepal proxy when one is configured.
+        video.src = (location.protocol === "https:" && u.startsWith("http:") && NEPAL_PROXY_URL) ? proxiedFor(u) : u;
+        video.addEventListener("playing", () => onPlaying(), { once: true });
+        video.onerror = () => { if (myPlay === playToken) { clearWatchdog(); tryDirect(); } };
+        clearWatchdog();
+        watchdog = setTimeout(() => { if (myPlay === playToken) tryDirect(); }, ATTEMPT_TIMEOUT_MS);
+        video.play().catch(() => {});
+      };
+      tryDirect();
+      return;
+    }
+    // Candidates in play order. Premium: every native source the
+    // resolver returned, best first (the techjail link first, then
+    // the independent link when the same channel exists in both
+    // sources, for ordinary channels). Each candidate tries direct,
+    // then the proxy. Direct is skipped only when the page is https
+    // and the link is http (mixed content). Every attempt is still
+    // bounded by the watchdog, so a dead source costs seconds, not
+    // a minute. When every native candidate fails, a premium
+    // channel falls through to its first backup player page instead
+    // of failing outright.
+    const candidates = premiumHls.length
+      ? premiumHls.map(u => ({ url: u }))
+      : [{ url }];
+    // Manual Server pick sticks: alt copies are their own Server
+    // buttons, so they are candidates only on the automatic path.
+    if (!premiumHls.length && !(opts && opts.manual)) {
+      for (const u of (entry.altUrls || [])) {
+        if (u && u !== url && u !== altUrl) candidates.push({ url: u });
+      }
+    }
+    if (!premiumHls.length && altUrl && !(opts && opts.manual)) {
+      // https alternate first: minted http links 403 since 13 Dec 2026,
+      // the independent https copy is proven playing.
+      if (altUrl.startsWith("https:")) candidates.unshift({ url: altUrl });
+      else candidates.push({ url: altUrl });
+    }
+    const directAllowed = (u) => u.startsWith("https:") || location.protocol === "http:";
+    // Proxy route: the Nepal proxy only (GitHub Pages has no server
+    // proxy of its own). Callers only reach here when NEPAL_PROXY_URL
+    // is set — advance() skips proxy attempts without one. A
+    // function declaration so the non-m3u8 branch above can use it
+    // too.
+    function proxiedFor(u) {
+      return `${NEPAL_PROXY_URL}/raw?url=${encodeURIComponent(u)}`;
+    }
+    let candIndex = 0;
+    let candMode = null;
+    let attemptCount = 0;
+    const failAttempt = () => {
+      if (myPlay !== playToken) return;
+      liveAttempt++; // invalidate this attempt's playing/load listeners
+      clearWatchdog();
+      if (hls) { hls.destroy(); hls = null; }
+      advance();
+    };
+    const advance = () => {
+      // Pick the next (candidate, mode) pair, skipping proxy
+      // attempts when no Nepal proxy is configured (GitHub Pages
+      // has no server proxy of its own, so a proxy attempt would
+      // just call a path that does not exist).
+      for (;;) {
+        if (candMode === null) {
+          candMode = directAllowed(candidates[candIndex].url) ? "direct" : "proxy";
+        } else if (candMode === "direct") {
+          candMode = "proxy";
+        } else {
+          candIndex++;
+          candMode = null;
+          if (candIndex >= candidates.length) {
+            // Every native source failed. Premium: move on to the
+            // first backup player page (and drop the cached resolver
+            // answer, so the next tap re-checks the sources). Other
+            // channels: a cached link that fails everywhere is stale,
+            // drop it so the next click fetches a fresh one.
+            if (entry.source === "premium") {
+              clearCachedPremium(id);
+              if (premiumEmbed) { showPremiumEmbed(premiumEmbed.url, name); return; }
+            } else {
+              if (retryFreshOnce()) return;
+              clearCachedStream(id);
+              if (ytFallback()) return;
+            }
+            showError(`Could not play ${name}: all sources failed.`);
+            return;
+          }
+          continue;
+        }
+        if (candMode === "proxy" && !NEPAL_PROXY_URL) {
+          candIndex++;
+          candMode = null;
+          if (candIndex >= candidates.length) {
+            if (entry.source === "premium") {
+              clearCachedPremium(id);
+              if (premiumEmbed) { showPremiumEmbed(premiumEmbed.url, name); return; }
+            } else {
+              if (retryFreshOnce()) return;
+              clearCachedStream(id);
+              if (ytFallback()) return;
+            }
+            showError(`Could not play ${name}: all sources failed.`);
+            return;
+          }
+          continue;
+        }
+        break;
+      }
+      attemptCount++;
+      if (attemptCount > 1) {
+        $("now-playing").innerHTML = `That source didn't start for <b>${esc(name)}</b> — trying another source…`;
+      }
+      const cand = candidates[candIndex];
+      if (serverOptions(id).length > 1) {
+        const altOpt = serverOptions(id).find(o => o.kind === "alt" && o.url === cand.url);
+        renderServerButtons(id, name, altOpt ? { _altOnly: cand.url } : opts);
+      }
+      if (candMode === "direct" && /^https:\/\/jmp2\.uk\//i.test(cand.url)) {
+        // The redirector's 302 carries no CORS header, so hls.js
+        // cannot follow it in Chrome even though the final CDN
+        // manifest is CORS-open. Ask the minter for the final URL
+        // (tiny JSON, cached; video still plays direct from CDN).
+        const myTok = myPlay;
+        resolveRedirect(cand.url).then((finalUrl) => {
+          if (myTok !== playToken) return;
+          if (finalUrl) startHls(finalUrl); else failAttempt();
+        });
+        return;
+      }
+      startHls(candMode === "proxy" ? proxiedFor(cand.url) : cand.url);
+    };
+    const startHls = (src) => {
+      const myAttempt = ++liveAttempt;
+      clearWatchdog();
+      watchdog = setTimeout(() => { if (myAttempt === liveAttempt) failAttempt(); }, ATTEMPT_TIMEOUT_MS);
+      const begin = () => {
+        if (myAttempt !== liveAttempt || myPlay !== playToken) return;
+        if (window.Hls && Hls.isSupported()) {
+          video.onerror = null;
+          // One quick retry only; the watchdog is the real bound.
+          // Larger forward buffer: brief bandwidth dips stall less.
+          const myHls = new Hls({ manifestLoadingMaxRetry: 1, manifestLoadingRetryDelay: 500, levelLoadingMaxRetry: 1, fragLoadingMaxRetry: 1, maxBufferLength: 60 });
+          hls = myHls;
+          myHls.loadSource(src);
+          myHls.attachMedia(video);
+          video.addEventListener("playing", () => onPlaying(myAttempt), { once: true });
+          // Manifest parsed only means the playlist arrived: start
+          // playback, but keep the watchdog armed and the label on
+          // "loading" until onPlaying confirms real playback.
+          myHls.on(Hls.Events.MANIFEST_PARSED, () => {
+            if (myAttempt !== liveAttempt || myPlay !== playToken) return;
+            video.play().catch(() => {});
+          });
+          myHls.on(Hls.Events.ERROR, (_, data) => {
+            if (!data.fatal || myAttempt !== liveAttempt) return;
+            failAttempt();
+          });
+        } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+          video.src = src;
+          video.addEventListener("playing", () => onPlaying(myAttempt), { once: true });
+          video.onerror = () => { if (myAttempt === liveAttempt) failAttempt(); };
+          video.play().catch(() => {});
+        } else {
+          showError("This browser cannot play HLS streams.");
+        }
+      };
+      // hls.js is deferred: a tap before it executes waits for load
+      // (watchdog above still bounds the attempt) instead of falsely
+      // reporting no HLS support. Native-HLS browsers need not wait.
+      if (!window.Hls && document.readyState !== "complete" && !video.canPlayType("application/vnd.apple.mpegurl")) {
+        window.addEventListener("load", begin, { once: true });
+      } else {
+        begin();
+      }
+    };
+    advance();
+  } catch (e) {
+    if (myPlay !== playToken) return;
+    // Mint/resolver failure: official-live + next Server variant
+    // before giving up (previously unreachable on mint failure).
+    try {
+      const entry2 = allChannels.flatMap(c => c.variants || [c]).find(c => String(c.id) === String(id)) || {};
+      const alt = entry2.altUrl || (entry2.altUrls || [])[0];
+      if (alt && !(opts && opts.altTried)) {
+        playChannel(id, name, { ...(opts || {}), force: true, altTried: true, _altOnly: alt });
+        return;
+      }
+    } catch (_) {}
+    if (window._chYtFallback && window._chYtFallback()) return;
+    if (window._chTryNextVariant && window._chTryNextVariant()) return;
+    showAllFailed(id, name);
+  }
+}
+
+async function init() {
+  renderCats();
+  // Match channels across sources by name, ignoring quality tags
+  // ("(1080p)", "[Geo-blocked]", trailing "HD") that differ
+  // between the two lists for the same channel.
+  const norm = (s) => {
+    let n = s.toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g, "");
+    n = n.replace(/(\d)([a-z])/g, "$1 $2").replace(/\b(1080p|720p|576p|480p|360p|4k|uhd|fhd|hd|sd)\b/g, " ");
+    n = n.replace(/[^a-z0-9]/g, "");
+    let prev;
+    do {
+      prev = n;
+      n = n.replace(/(1080p|720p|576p|480p|360p|4k|uhd|fhd|hd|sd)$/, "");
+    } while (n !== prev);
+    return n;
+  };
+  // Progressive rendering: the grid must not wait for the slower
+  // source. Techjail renders as soon as it arrives; the indie list
+  // merges in when it arrives (badges and fallback links appear).
+  // Either source may fail without taking the grid down.
+  let techList = null;
+  let indieList = null;
+  let extraList = null;
+  let failed = 0;
+  const mergeAndRender = () => {
+    const merged = [];
+    const byNorm = new Map();
+    if (techList) {
+      for (const ch of techList) {
+        const entry = { ...ch };
+        merged.push(entry);
+        if (!byNorm.has(norm(ch.name))) byNorm.set(norm(ch.name), entry);
+      }
+    }
+    if (indieList) {
+      // Indie URLs proven dead 11 Dec 2026 (404/403/dropped from
+      // server egress): never attach as alt (8s watchdog poison)
+      // and never create indie-only tiles that cannot play.
+      // Kantipur TV indie copies added 18 Dec 2026: both
+      // high_quality_85840165 manifests now 404 (they played
+      // 13 Dec), so Kantipur HD was sold as "3 servers" and every
+      // tap failed. Dead-listing the exact dead path makes the
+      // tile honest Offline; a new working playlist URL for
+      // Kantipur attaches again by itself.
+      const DEAD_INDIE = ["streaming.tvnepal.com:19360/", "truestreamz.com/broadcaster/INDIGENOUS", "ktvmax2025/", "103.148.210.190:8000/", "ktvhdsg.ekantipur.com:8443/high_quality_85840165/"];
+      for (const ch of indieList) {
+        if (DEAD_INDIE.some(d => String(ch.url || "").includes(d))) continue;
+        // Alias: indie "Kantipur TV" is techjail "Kantipur HD" (13 Dec 2026:
+        // minted techjail links 403, indie https copy played then;
+        // that copy 404s since 18 Dec and is dead-listed above).
+        const ALIAS = { kantipurtv: "kantipur" };
+        const hit = byNorm.get(ALIAS[norm(ch.name)] || norm(ch.name));
+        if (hit) { hit.altUrls = hit.altUrls || (hit.altUrl ? [hit.altUrl] : []); if (!hit.altUrls.includes(ch.url)) hit.altUrls.push(ch.url); hit.altUrl = hit.altUrls[0]; }
+        else { const entry = { ...ch, source: "indie" }; merged.push(entry); if (!byNorm.has(norm(ch.name))) byNorm.set(norm(ch.name), entry); }
+      }
+    }
+    if (extraList) {
+      // Extra direct sources (22 Dec 2026): health-checked IN+NP
+      // playlist + FAST India playlist, fetched in the browser
+      // (CORS-open) and filtered in fetchExtraLists. A copy of a
+      // known channel attaches as another Server (altUrls, capped
+      // so buttons stay sane); a new channel becomes its own tile.
+      // Dead regular tiles that gain a copy here are alive again
+      // automatically (isDeadRegular honours altUrls).
+      const DEAD_EXTRA = ["streaming.tvnepal.com:19360/", "truestreamz.com/broadcaster/INDIGENOUS", "ktvmax2025/", "103.148.210.190:8000/", "ktvhdsg.ekantipur.com:8443/high_quality_85840165/"];
+      for (const ch of extraList) {
+        if (DEAD_EXTRA.some(d => String(ch.url || "").includes(d))) continue;
+        const hit = byNorm.get(norm(ch.name) === "kantipurtv" ? "kantipur" : norm(ch.name));
+        if (hit) {
+          hit.altUrls = hit.altUrls || (hit.altUrl ? [hit.altUrl] : []);
+          if (!hit.altUrls.includes(ch.url) && hit.altUrls.length < 4) hit.altUrls.push(ch.url);
+          hit.altUrl = hit.altUrls[0];
+        } else {
+          const byName = classify(ch.name);
+          const entry = { id: ch.id, name: ch.name, logo: ch.logo, url: ch.url, source: "indie",
+            category: byName === "🇳🇵 Nepali TV" ? byName : (groupCategory(ch.group) || undefined) };
+          merged.push(entry);
+          if (!byNorm.has(norm(ch.name))) byNorm.set(norm(ch.name), entry);
+        }
+      }
+    }
+    // NEW SECTION — Premium (2026-11-11): append the premium channels
+    // after the existing sources are merged, so they appear in the grid
+    // without changing how any existing channel is loaded. Their
+    // category is set here (not by classify), so they land in Premium
+    // whatever their name contains. Premium entries are ALWAYS added,
+    // even when a channel of the same name already exists in the
+    // techjail/indie lists — the Premium tile is a different source
+    // (resolver + failover), and skipping it on a name match silently
+    // dropped beIN Sports 2, beIN Sports 3 and Star Sports Select 2
+    // (11 Nov 2026: the section showed 157 tiles instead of 163).
+    for (const ch of PREMIUM_CHANNELS) {
+      merged.push({ ...ch, category: "⭐ Premium" });
+      if (!byNorm.has(norm(ch.name))) byNorm.set(norm(ch.name), ch);
+    }
+    // NEW — free direct channel (2026-11-11): same append, same dedupe.
+    for (const ch of FREE_DIRECT_CHANNELS) {
+      if (!byNorm.has(norm(ch.name))) { merged.push({ ...ch }); byNorm.set(norm(ch.name), ch); }
+    }
+    if (!merged.length) {
+      if (techList !== null && indieList !== null && extraList !== null) {
+        $("status").textContent = "No channels from any source.";
+      }
+      return;
+    }
+    // A channel that already carries a category (the Premium section
+    // sets it when appending) keeps it; the rest are classified by name.
+// Channel names arrive with typos from the source lists
+// ("Telivision", "Indegenous", "Shamay"). Fix them once at load
+// so search, cards and the player all show the correct name,
+// even if a future cache refresh re-introduces the typos.
+    allChannels = merged.map(ch => ({ ...ch, name: cleanName(ch.name), category: ch.category || classify(ch.name) }))
+      .filter(ch => !/^test\d*$/i.test((ch.name || "").trim())); // AUDIT-FIX 2026-12-05 (BUG-12): drop test entries
+    // Dedupe exact duplicates only (first wins): same id, same direct
+    // url, or same full name within the same category. The name key
+    // keeps numbers and suffixes ("beIN Sports 2" != "beIN Sports 3",
+    // "Star Sports 1" != "Star Sports 1 HD", "Sky Sports+" !=
+    // "Sky Sports"), and scoping by category keeps a Premium tile
+    // whose name also exists in the techjail/indie lists — the old
+    // name-only key dropped 6 Premium tiles (163 -> 157).
+    {
+      const _seenIds = new Set(), _seenUrls = new Set(), _seenNames = new Set();
+      allChannels = allChannels.filter(ch => {
+        const nameKey = (ch.category || "") + "|" + String(ch.name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9+]/g, "");
+        if (ch.id && _seenIds.has(String(ch.id))) return false;
+        if (ch.url && _seenUrls.has(ch.url)) return false;
+        if (_seenNames.has(nameKey)) return false;
+        if (ch.id) _seenIds.add(String(ch.id));
+        if (ch.url) _seenUrls.add(ch.url);
+        _seenNames.add(nameKey);
+        return true;
+      });
+    }
+    // Group HD/SD twins + cross-source same-name tiles into one
+    // card with Server options (variants). Premium sports also
+    // appear under Sports. Preferred variant: HD first, then
+    // regular, then Premium (fallback server), then indie.
+    {
+      const groups = new Map();
+      const score = (ch) => (/\bHD\b/i.test(ch.name) ? 0 : 2) + (ch.source === "premium" ? 1 : 0);
+      for (const ch of allChannels) {
+        const key = norm(ch.name) || String(ch.id);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(ch);
+      }
+      allChannels = [...groups.values()].map(variants => {
+        variants.sort((a, b) => score(a) - score(b));
+        const main = { ...variants[0], variants };
+        const cats = new Set();
+        for (const v of variants) {
+          cats.add(v.category);
+          if (v.source === "premium") cats.add(classify(v.name));
+        }
+        main.cats = [...cats];
+        if (/^npl live$/i.test(main.name.trim())) main.logo = "";
+        return main;
+      });
+      const prio = ["🇳🇵 Nepali TV", "🏏 Sports", "⭐ Premium", "📰 News", "🎭 Entertainment", "🎬 Movies", "🧸 Kids", "🎵 Music", "🌿 Discovery", "🕉 Religious", "🌍 International", "📺 Other"];
+      allChannels.sort((a, b) =>
+        (prio.indexOf(a.category) - prio.indexOf(b.category)) ||
+        displayName(a.name).localeCompare(displayName(b.name), undefined, { numeric: true }));
+    }
+    window._chLoaded = (techList !== null || window._chTechFailed) && (indieList !== null || window._chIndieFailed) && (extraList !== null || window._chExtraFailed);
+    renderCats(); // refresh chip counts now channels are loaded
+    renderGrid();
+    probeYtLiveStates(); // settle Live/Offline badges for official-live tiles
+  };
+  // GitHub Pages has no server, so both lists come without one:
+  // techjail from the static snapshot in this folder (captured
+  // 2026-10-26, 349 channels — refresh it by re-scraping the source
+  // page and pushing the new file), indie from the iptv-org
+  // playlist fetched directly in the browser (it sends open CORS
+  // headers) and parsed here with the same rules the old server
+  // function used.
+  const fetchTechList = async () => {
+    const r = await fetchT("channels-cache.json?v=3", 12000);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d = await r.json();
+    if (!d || !Array.isArray(d.channels)) throw new Error("Bad channel list");
+    return d.channels;
+  };
+  const parsePlaylist = (text, prefix) => {
+    const lines = text.split(/\r?\n/);
+    const channels = [];
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line.startsWith("#EXTINF:")) continue;
+      const logoMatch = line.match(/tvg-logo="([^"]*)"/);
+      const groupMatch = line.match(/group-title="([^"]*)"/);
+      const name = line.slice(line.lastIndexOf(",") + 1).trim();
+      let url = null;
+      let needsHeaders = false;
+      for (let j = i + 1; j < lines.length; j++) {
+        const next = lines[j].trim();
+        if (!next) continue;
+        if (next.startsWith("#EXTINF:")) break; // next entry: this one has no URL — never steal the next channel's
+        if (next.startsWith("#")) { // entry directives before the URL
+          if (/^#EXTVLCOPT:.*(http-referrer|http-user-agent)/i.test(next) || /^#EXTHTTP/i.test(next)) needsHeaders = true;
+          continue;
+        }
+        url = next;
+        break;
+      }
+      if (name && url) {
+        channels.push({
+          id: `${prefix || "indie"}-${channels.length}`,
+          name,
+          logo: logoMatch ? logoMatch[1] : "",
+          group: groupMatch ? groupMatch[1] : "",
+          needsHeaders,
+          url,
+        });
+      }
+    }
+    return channels;
+  };
+  // Playlist group-title -> site category (null = classify by name).
+  const groupCategory = (g) => {
+    const t = String(g || "").toLowerCase();
+    if (/news|business/.test(t)) return "📰 News";
+    if (/movie|cinema/.test(t)) return "🎬 Movies";
+    if (/music/.test(t)) return "🎵 Music";
+    if (/sport/.test(t)) return "🏏 Sports";
+    if (/kids|children/.test(t)) return "🧸 Kids";
+    if (/relig|devotion/.test(t)) return "🕉 Religious";
+    if (/documentary|infotainment|discovery/.test(t)) return "🌿 Discovery";
+    if (/entertainment|lifestyle/.test(t)) return "🎭 Entertainment";
+    return null;
+  };
+  // Extra-source entries must play direct in the browser: https
+  // only (mixed content), no raw-IP hosts, no referrer/UA-gated
+  // entries (browsers cannot set those headers), no DASH/TS files
+  // hls.js cannot use, no geo-blocked labels.
+  const usableExtra = (ch) => {
+    const u = String(ch.url || "");
+    if (!u.startsWith("https://")) return false;
+    if (/^https:\/\/(\d+\.\d+\.\d+\.\d+|\[)/.test(u)) return false;
+    if (ch.needsHeaders) return false;
+    if (/\.(mpd|ts)(\?|$)/i.test(u)) return false;
+    if (/geo[- ]?blocked/i.test(ch.name || "")) return false;
+    return true;
+  };
+  const fetchExtraLists = async () => {
+    const sources = [
+      ["https://iptv-nexus-xtream.bulutworks.workers.dev/m3u?country=in,np&online=1", "ch2"],
+      ["https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/samsungtvplus_in.m3u", "ch3"],
+    ];
+    const settled = await Promise.allSettled(sources.map(async ([url, prefix]) => {
+      const r = await fetchT(url, 15000);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return parsePlaylist(await r.text(), prefix).filter(usableExtra)
+        .map(ch => ({ ...ch, logo: String(ch.logo || "").startsWith("https://") ? ch.logo : "" }));
+    }));
+    const lists = settled.filter(x => x.status === "fulfilled").map(x => x.value);
+    if (!lists.length) throw new Error("Extra playlists failed");
+    if (lists.length < sources.length) window._chLoadNote = "some channels failed to load";
+    return lists.flat();
+  };
+  const fetchIndieList = async () => {
+    const r = await fetchT("https://iptv-org.github.io/iptv/countries/np.m3u", 12000);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const channels = parsePlaylist(await r.text());
+    if (!channels.length) throw new Error("Playlist parsed to zero channels");
+    return channels;
+  };
+  const onFail = () => {
+    window._chLoadNote = "some channels failed to load";
+    if (++failed === 3) {
+      techList = techList || []; indieList = indieList || []; extraList = extraList || [];
+      window._chLoaded = true;
+      mergeAndRender(); // static Premium/free tiles must still show
+    }
+  };
+  mergeAndRender(); // Premium/free tiles render immediately, lists merge in when they arrive
+  fetchTechList().then(
+    (list) => { techList = list; mergeAndRender(); },
+    () => { window._chTechFailed = true; onFail(); mergeAndRender(); });
+  fetchIndieList().then(
+    (list) => { indieList = list; mergeAndRender(); },
+    () => { window._chIndieFailed = true; onFail(); mergeAndRender(); });
+  fetchExtraLists().then(
+    (list) => { extraList = list; mergeAndRender(); },
+    () => { window._chExtraFailed = true; onFail(); mergeAndRender(); });
+}
+
+let _searchDeb = null;
+$("search").addEventListener("input", () => { clearTimeout(_searchDeb); _searchDeb = setTimeout(renderGrid, 120); });
+$("search").addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && e.target.value) { e.target.value = ""; e.target.dispatchEvent(new Event("input", { bubbles: true })); }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("player-wrap").classList.contains("open") && document.activeElement !== $("search")) $("player-close").click();
+});
+window.addEventListener("message", (e) => {
+  if (e.origin !== location.origin || !e.data) return;
+  if (e.data.type === "aayush:pause") {
+    clearChannelPlayer();
+    try { if (document.pictureInPictureElement) document.exitPictureInPicture(); } catch (_) {}
+  }
+  if (e.data.type === "aayush:reset-plain") {
+    if ($("player-wrap").classList.contains("open")) $("player-close").click();
+    $("search").value = ""; activeCat = CATS[0]; renderCats(); renderGrid(); window.scrollTo(0, 0);
+  }
+});
+init();
+</script>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'), nav=document.querySelector('nav.main-nav'), overlay=document.getElementById('navOverlay'), closeBtn=document.querySelector('.nav-close');
+  if(!btn||!nav) return;
+  function setOpen(open){
+    nav.classList.toggle('open',open);
+    if(overlay) overlay.classList.toggle('show',open);
+    document.body.classList.toggle('nav-open',open);
+    btn.setAttribute('aria-expanded', open?'true':'false');
+  }
+  btn.addEventListener('click',function(){ setOpen(!nav.classList.contains('open')); });
+  if(closeBtn) closeBtn.addEventListener('click',function(){ setOpen(false); });
+  if(overlay) overlay.addEventListener('click',function(){ setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setOpen(false); });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setOpen(false); }); });
+})();
+</script>
+
+<script id="site-redesign-js">
+(function(){
+  document.addEventListener('DOMContentLoaded', function(){
+    var rs = document.getElementById('rail-search');
+    if(rs) rs.addEventListener('click', function(e){ e.preventDefault(); var s=document.getElementById('search')||document.getElementById('searchGames'); if(s){ s.focus(); s.scrollIntoView({behavior:'smooth', block:'center'}); } });
+  });
+})();
+</script>
+
+<script>
+/* Rail 3-dot menu (2 Dec 2026): tap to expand the side panel with labels. */
+(function(){var rail=document.querySelector('.side-rail'),btn=document.querySelector('.rail-fab');if(!rail||!btn)return;var dots=btn.querySelector('.rail-dots');function syncA11y(){var hidden=window.innerWidth<=640&&!rail.classList.contains('expanded');try{rail.inert=hidden;}catch(e){}rail.setAttribute('aria-hidden',hidden?'true':'false');}function set(open){rail.classList.toggle('expanded',open);syncA11y();btn.setAttribute('aria-expanded',open?'true':'false');btn.setAttribute('aria-label',open?'Close menu':'Expand menu');if(dots)dots.textContent=open?'\u2715':'\u22EE';}btn.addEventListener('click',function(e){e.stopPropagation();set(!rail.classList.contains('expanded'));});rail.querySelectorAll('a.rail-item').forEach(function(a){a.addEventListener('click',function(){set(false);});});document.addEventListener('click',function(e){if(rail.classList.contains('expanded')&&!rail.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});window.addEventListener('resize',syncA11y);syncA11y();})();
+</script>
+
+<script>
+(function(){var i=document.getElementById('search');if(!i)return;var b=document.createElement('button');b.type='button';b.className='search-clear';b.setAttribute('aria-label','Clear search');b.textContent='\u00d7';i.parentNode.appendChild(b);function sync(){b.classList.toggle('show',!!i.value)}i.addEventListener('input',sync);b.addEventListener('click',function(){i.value='';sync();i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()});sync()})();
+</script>
+<script>
+/* Perf pass 16 Dec 2026: pause CSS animations while the tab is
+   hidden (see html.perf-hidden in the perf style block). */
+(function(){function s(){document.documentElement.classList.toggle("perf-hidden",document.hidden);}document.addEventListener("visibilitychange",s,{passive:true});s();})();
+</script>
+<script src="deeplink.js?v=34" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d7a0b4226e745fab89606bb180bae6d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
