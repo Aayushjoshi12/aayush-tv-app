@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:aayush_tv/api.dart';
+import 'package:aayush_tv/channels.dart';
 
 void main() {
   test('Title.fromMeta parses catalog meta', () {
@@ -26,5 +27,11 @@ void main() {
     });
     expect(sources.length, 1);
     expect(sources.first['kind'], 'cdnlivetv');
+  });
+
+  test('channel classify + display name', () {
+    expect(classifyChannel('ABP News'), '📰 News');
+    expect(classifyChannel('beIN Sports'), '🏏 Sports');
+    expect(displayChannelName('Nepal 1 (576p)'), 'Nepal 1');
   });
 }

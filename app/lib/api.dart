@@ -351,31 +351,6 @@ class WatchApi {
   }
 }
 
-class Channel {
-  final String id, name;
-  final String? logo;
-  Channel(this.id, this.name, this.logo);
-}
-
-class ChannelsApi {
-  static Future<List<Channel>> list() async {
-    final d = await Api.getJson('${Api.site}/channels-cache.json?v=2');
-    return ((d['channels'] as List?) ?? [])
-        .map((e) => Channel('${(e as Map)['id']}', '${e['name']}',
-            e['logo']?.toString()))
-        .toList();
-  }
-
-  static Future<PlaySource?> play(Channel c) async {
-    final d = await Api.getJson('${Api.minter}/api/stream?id=${c.id}');
-    if (d['url'] != null) {
-      return PlaySource(d['url'].toString(),
-          headers: {'User-Agent': Api.browserUa});
-    }
-    return null;
-  }
-}
-
 class SportsApi {
   static Future<List<Map>> featured() async {
     try {
@@ -390,11 +365,20 @@ class SportsApi {
     }
   }
 
+  static const _worker = 'https://aayush-tv-minter.aayushjoshi592.workers.dev';
+
   static Future<List<Map>> matches() async {
-    final d = await Api.getJson(
-        '${Api.minter}/api/sources?list=1&limit=600',
-        timeout: const Duration(seconds: 30));
-    return ((d['matches'] as List?) ?? []).cast<Map>();
+    // Azure egress sometimes returns an empty list; the Worker
+    // copy of the same backend serves the full list then.
+    for (final base in [Api.minter, _worker]) {
+      try {
+        final d = await Api.getJson('$base/api/sources?list=1&limit=600',
+            timeout: const Duration(seconds: 30));
+        final ms = ((d['matches'] as List?) ?? []).cast<Map>();
+        if (ms.isNotEmpty) return ms;
+      } catch (_) {}
+    }
+    return [];
   }
 
   static const _nativeKinds = {
@@ -422,9 +406,16 @@ class SportsApi {
       return PlaySource('${Api.vm}/fb-api/playlist?id=${Api.q(ref)}',
           headers: {'User-Agent': Api.browserUa});
     }
-    final d = await Api.getJson(
-        '${Api.minter}/api/sources?resolve=1&kind=$kind&ref=${Api.q(ref)}',
-        timeout: const Duration(seconds: 30));
+    Map? d;
+    for (final base in [Api.minter, _worker]) {
+      try {
+        d = await Api.getJson(
+            '$base/api/sources?resolve=1&kind=$kind&ref=${Api.q(ref)}',
+            timeout: const Duration(seconds: 30));
+        if (d?['url'] != null) break;
+      } catch (_) {}
+    }
+    if (d == null) return null;
     if ((d['kind'] == 'hls' || d['kind'] == 'dash') && d['url'] != null) {
       return PlaySource(d['url'].toString(),
           headers: {'User-Agent': Api.browserUa});

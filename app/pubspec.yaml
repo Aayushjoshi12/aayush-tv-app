@@ -1,7 +1,7 @@
 name: aayush_tv
 description: Aayush TV — Live TV, Movies & Shows. Proper native app (no WebView).
 publish_to: "none"
-version: 2.0.0+5
+version: 2.1.0+6
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
@@ -23,3 +23,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/premium_channels.json

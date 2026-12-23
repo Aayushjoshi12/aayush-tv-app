@@ -3,6 +3,7 @@ import 'package:flutter/material.dart' hide Title;
 import 'package:media_kit/media_kit.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'api.dart';
+import 'channels.dart';
 import 'player.dart';
 
 const bg = Color(0xFF050508);
@@ -510,31 +511,119 @@ class ChannelsPage extends StatefulWidget {
 }
 
 class _ChannelsPageState extends State<ChannelsPage> {
-  late final Future<List<Channel>> _channels = ChannelsApi.list();
+  List<ChannelGroup>? _all;
+  String? _error;
   String _query = '';
+  String _cat = channelCats[0];
+  int _show = 80;
 
-  Future<void> _play(Channel c) async {
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
     try {
-      final s = await ChannelsApi.play(c);
+      final list = await ChannelsApi.list();
       if (!mounted) return;
-      if (s == null) throw Exception('no stream');
-      await Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => PlayerScreen(title: c.name, sources: [s])));
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text('${c.name} is not playable right now.')));
+      setState(() {
+        _all = list;
+        _error = null;
+      });
+      // Settle official-live tiles (Checking -> Live/Offline),
+      // then online-first re-sort applies.
+      for (final g in list.where((g) => g.ytKey.isNotEmpty)) {
+        ChannelsApi.probeYt(g).then((_) {
+          if (mounted) setState(() {});
+        });
       }
+    } catch (_) {
+      if (mounted) setState(() => _error = 'Channels failed to load.');
     }
+  }
+
+  Future<void> _play(ChannelGroup g) async {
+    if (g.offline) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('${displayChannelName(g.name)} is offline right now.')));
+      return;
+    }
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const Center(child: CircularProgressIndicator()),
+    );
+    final sources = await ChannelsApi.play(g);
+    if (!mounted) return;
+    Navigator.of(context).pop();
+    if (sources.isEmpty) {
+      // Official-live only: open the verified live video externally.
+      if (g.ytVideoId != null) {
+        await launchUrl(
+            Uri.parse('https://www.youtube.com/watch?v=${g.ytVideoId}'),
+            mode: LaunchMode.externalApplication);
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content:
+              Text('${displayChannelName(g.name)} is not playable right now.')));
+      return;
+    }
+    await Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => PlayerScreen(
+            title: displayChannelName(g.name), sources: sources)));
+  }
+
+  List<ChannelGroup> get _filtered {
+    final q = _query.trim().toLowerCase();
+    final qNorm = q.replaceAll(RegExp(r'[^a-z0-9]'), '');
+    final list = (_all ?? []).where((g) {
+      if (_cat != channelCats[0] && !g.cats.contains(_cat)) return false;
+      if (q.isEmpty) return true;
+      final hay =
+          '${g.name} ${g.cats.join(' ')} ${g.variants.map((v) => v.name).join(' ')}'
+              .toLowerCase();
+      return hay.contains(q) ||
+          (qNorm.isNotEmpty &&
+              hay.replaceAll(RegExp(r'[^a-z0-9]'), '').contains(qNorm));
+    }).toList();
+    // Online first, checking middle, offline last — All, every
+    // category and search (same as site).
+    list.sort((a, b) {
+      final t = a.tier - b.tier;
+      if (t != 0) return t;
+      if (q.isEmpty) return 0;
+      int rank(ChannelGroup g) {
+        final n = g.name.toLowerCase();
+        return n == q
+            ? 0
+            : n.startsWith(q)
+                ? 1
+                : n.replaceAll(RegExp(r'[^a-z0-9]'), '').startsWith(qNorm)
+                    ? 2
+                    : 3;
+      }
+
+      final r = rank(a) - rank(b);
+      return r != 0 ? r : a.name.compareTo(b.name);
+    });
+    return list;
   }
 
   @override
   Widget build(BuildContext context) {
+    final all = _all;
+    final list = _filtered;
+    final offline = list.where((g) => g.offline).length;
     return Column(children: [
       Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
         child: TextField(
-          onChanged: (v) => setState(() => _query = v.toLowerCase()),
+          onChanged: (v) => setState(() {
+            _query = v;
+            _show = 80;
+          }),
           decoration: InputDecoration(
             hintText: 'Search channels…',
             prefixIcon: const Icon(Icons.search),
@@ -546,59 +635,119 @@ class _ChannelsPageState extends State<ChannelsPage> {
           ),
         ),
       ),
-      Expanded(
-        child: FutureBuilder<List<Channel>>(
-          future: _channels,
-          builder: (context, snap) {
-            if (snap.connectionState != ConnectionState.done) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            final items = (snap.data ?? [])
-                .where((c) => c.name.toLowerCase().contains(_query))
-                .toList();
-            if (items.isEmpty) {
-              return const Center(child: Text('No channels found'));
-            }
-            return GridView.builder(
-              padding: const EdgeInsets.all(16),
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 170,
-                mainAxisExtent: 130,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
+      SizedBox(
+        height: 44,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          children: [
+            for (final c in channelCats)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ChoiceChip(
+                  label: Text(all == null
+                      ? c
+                      : '$c (${c == channelCats[0] ? all.length : all.where((g) => g.cats.contains(c)).length})'),
+                  selected: _cat == c,
+                  onSelected: (_) => setState(() {
+                    _cat = c;
+                    _show = 80;
+                  }),
+                ),
               ),
-              itemCount: items.length,
-              itemBuilder: (_, i) {
-                final c = items[i];
-                return InkWell(
-                  onTap: () => _play(c),
-                  borderRadius: BorderRadius.circular(12),
-                  child: Container(
-                    decoration: BoxDecoration(
-                        color: surface,
-                        borderRadius: BorderRadius.circular(12)),
-                    padding: const EdgeInsets.all(10),
-                    child: Column(children: [
-                      Expanded(
-                        child: c.logo == null
-                            ? const Icon(Icons.live_tv, size: 36)
-                            : Image.network(c.logo!,
-                                fit: BoxFit.contain,
-                                errorBuilder: (_, __, ___) =>
-                                    const Icon(Icons.live_tv, size: 36)),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(c.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 13)),
-                    ]),
-                  ),
-                );
-              },
-            );
-          },
+          ],
         ),
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            all == null
+                ? (_error ?? 'Loading channels…')
+                : '${list.length} channels${offline > 0 ? ' · $offline offline' : ''}',
+            style: const TextStyle(color: Colors.white54, fontSize: 12),
+          ),
+        ),
+      ),
+      Expanded(
+        child: all == null
+            ? Center(
+                child: _error == null
+                    ? const CircularProgressIndicator()
+                    : TextButton(onPressed: _load, child: const Text('Retry')))
+            : list.isEmpty
+                ? const Center(child: Text('No channels found'))
+                : GridView.builder(
+                    padding: const EdgeInsets.all(16),
+                    gridDelegate:
+                        const SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: 170,
+                      mainAxisExtent: 140,
+                      crossAxisSpacing: 12,
+                      mainAxisSpacing: 12,
+                    ),
+                    itemCount:
+                        list.length > _show ? _show + 1 : list.length,
+                    itemBuilder: (_, i) {
+                      if (i >= _show) {
+                        return InkWell(
+                          onTap: () => setState(() => _show += 160),
+                          borderRadius: BorderRadius.circular(12),
+                          child: Container(
+                            decoration: BoxDecoration(
+                                color: surface,
+                                borderRadius: BorderRadius.circular(12)),
+                            alignment: Alignment.center,
+                            child: Text(
+                                'Show more\n(${list.length - _show} more)',
+                                textAlign: TextAlign.center),
+                          ),
+                        );
+                      }
+                      final g = list[i];
+                      return InkWell(
+                        onTap: () => _play(g),
+                        borderRadius: BorderRadius.circular(12),
+                        child: Container(
+                          decoration: BoxDecoration(
+                              color: surface,
+                              borderRadius: BorderRadius.circular(12)),
+                          padding: const EdgeInsets.all(10),
+                          child: Column(children: [
+                            Expanded(
+                              child: g.logo.isEmpty
+                                  ? const Icon(Icons.live_tv, size: 36)
+                                  : Image.network(g.logo,
+                                      fit: BoxFit.contain,
+                                      errorBuilder: (_, __, ___) =>
+                                          const Icon(Icons.live_tv,
+                                              size: 36)),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(displayChannelName(g.name),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(fontSize: 13)),
+                            Text(
+                              g.offline
+                                  ? 'Offline'
+                                  : g.tier == 1
+                                      ? 'Checking'
+                                      : g.variants.length > 1
+                                          ? '${g.variants.length} servers'
+                                          : 'Live',
+                              style: TextStyle(
+                                  fontSize: 11,
+                                  color: g.offline
+                                      ? const Color(0xFFFF8A8A)
+                                      : Colors.white54),
+                            ),
+                          ]),
+                        ),
+                      );
+                    },
+                  ),
       ),
     ]);
   }
