@@ -3734,24 +3734,24 @@ async function raceNativePlayers(wrap, tmdb) {
           const racer = { id: s.id, iframe: null, video, hls: null, blobUrl: null };
           racers.push(racer);
           video.addEventListener("playing", () => { if (alive() && !winner) win(racer); }, { once: true });
-          video.addEventListener("error", () => { if (alive() && !winner) embedFallback(s.id, got.embed); }, { once: true });
+          video.addEventListener("error", () => { if (alive() && !winner) embedFallback(s.id, hollyFallbackEmbedUrl() || got.embed); }, { once: true });
           // Cold playlist can take 13-20s (23 Dec): after 6s let
           // the embed leg race too instead of Server 8 sitting
           // silent until the race clock kills it. Native can
           // still win if it starts playing first.
-          if (got.embed) setTimeout(() => { if (alive() && !winner) embedFallback(s.id, got.embed); }, 6000);
+          setTimeout(() => { if (alive() && !winner) embedFallback(s.id, hollyFallbackEmbedUrl() || got.embed); }, 10000);
           await waitForHls(4000);
       if (window.Hls && Hls.isSupported()) {
-            const hls = new Hls({ manifestLoadingMaxRetry: 1, manifestLoadingRetryDelay: 500, levelLoadingMaxRetry: 1, fragLoadingMaxRetry: 1, maxBufferLength: 12, maxMaxBufferLength: 20, maxBufferSize: 20 * 1000 * 1000 });
+            const hls = new Hls({ ...HOLLY_HLS_CONFIG, maxBufferLength: 12, maxMaxBufferLength: 20, maxBufferSize: 20 * 1000 * 1000 });
             racer.hls = hls; hls.loadSource(got.hls); hls.attachMedia(video);
             hls.on(Hls.Events.MANIFEST_PARSED, () => { video.play().catch(() => {}); });
-            hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal && alive() && !winner) embedFallback(s.id, got.embed); });
+            hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal && alive() && !winner) embedFallback(s.id, hollyFallbackEmbedUrl() || got.embed); });
           } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
             video.src = got.hls; video.play().catch(() => {});
-          } else embedFallback(s.id, got.embed);
+          } else embedFallback(s.id, hollyFallbackEmbedUrl() || got.embed);
           return;
         }
-        const url = got.embed;
+        const url = hollyFallbackEmbedUrl() || got.embed;
         if (!url) { fail(s.id); return; }
         if (!(await hollyEmbedOk(url))) { if (alive() && !winner) fail(s.id); return; }
         if (!alive() || winner) return;
@@ -4367,7 +4367,7 @@ async function renderAstraPlayer(wrap, tmdb) {
   }, { once: true });
   await waitForHls(4000);
       if (window.Hls && Hls.isSupported()) {
-    watchHls = new Hls({ manifestLoadingMaxRetry: 1, manifestLoadingRetryDelay: 500, levelLoadingMaxRetry: 1, fragLoadingMaxRetry: 1, maxBufferLength: 60 });
+    watchHls = new Hls(HOLLY_HLS_CONFIG);
     watchHls.loadSource(watchBlobUrl);
     watchHls.attachMedia(video);
     watchHls.on(Hls.Events.MANIFEST_PARSED, () => { video.play().catch(() => {}); });
@@ -5560,6 +5560,22 @@ async function fetchHolly(signal) {
   return d.embed ? { kind: "embed", embed: d.embed, hls: "" } : null;
 }
 async function fetchHollyEmbed() { const g = await fetchHolly(); return g ? (g.hls || g.embed) : ""; }
+// Server 8 fallback embed (23 Dec 2026): the old catalogue embed
+// player sits on a white loading screen in Chrome (>22s, verified
+// Interstellar/Dark Knight) — its segment host intermittently
+// 503s and its player never recovers. Replacement embed behind
+// the same Server 8 label, keyed by TMDB id; series use tv path.
+function hollyFallbackEmbedUrl() {
+  if (!currentWatchTmdb || exactOnlyNow()) return ""; // CAM/exact-only: verified catalogue copy only, never an unverified embed
+  return currentIsSeries
+    ? "https://vidsrc.me/embed/tv/" + currentWatchTmdb + "/" + (currentWatchSeason || 1) + "/" + (currentWatchEpisode || 1)
+    : "https://vidsrc.me/embed/movie/" + currentWatchTmdb;
+}
+// Server 8 native HLS config: segment host intermittently 503s
+// (verified 23 Dec: segments 3/4/5/8/20 503 then 206 on retry).
+// One retry (old config) = black player, then the broken embed.
+// Retry fragments hard with backoff; a retry almost always lands.
+const HOLLY_HLS_CONFIG = { manifestLoadingMaxRetry: 4, manifestLoadingRetryDelay: 800, levelLoadingMaxRetry: 4, levelLoadingRetryDelay: 800, fragLoadingMaxRetry: 8, fragLoadingRetryDelay: 800, fragLoadingMaxRetryTimeout: 60000, maxBufferLength: 30, maxMaxBufferLength: 60 };
 // Is the catalogue embed URL really a player page? Our worker
 // answers 502 text/plain when its upstream blocks it; an iframe
 // load event cannot tell that from a player. CORS is *, so check.
@@ -5591,7 +5607,7 @@ async function renderHollyPlayer(wrap, manualPick) {
     video.muted = true; video.title = "Watch " + currentTitle;
     wrap.appendChild(video);
     loadWatchSubtitles(video); attachSkipButtons(video);
-    watchWatchdog = setTimeout(() => { onErr(); }, 12000); // 23 Dec: cold playlist 13-20s looked dead — swap to embed at 12s (pre-warm usually makes HLS fast)
+    watchWatchdog = setTimeout(() => { onErr(); }, 35000); // 23 Dec: segment 503 retries need time; 12s swapped to the white-loading embed before native could recover
     video.addEventListener("playing", () => { if (watchWatchdog) { clearTimeout(watchWatchdog); watchWatchdog = null; } }, { once: true });
     let hollyFellBack = false;
     const onErr = () => {
@@ -5600,9 +5616,10 @@ async function renderHollyPlayer(wrap, manualPick) {
       // 17 Dec: segments not on the usual CDN pattern, playlist
       // 502) — fall back to the Server 8 embed player once
       // instead of dead-ending, manual pick included.
-      if (!hollyFellBack && got.embed && video.isConnected) {
+      const fbEmbed = hollyFallbackEmbedUrl() || got.embed;
+      if (!hollyFellBack && fbEmbed && video.isConnected) {
         hollyFellBack = true;
-        hollyEmbedOk(got.embed).then((ok) => {
+        hollyEmbedOk(fbEmbed).then((ok) => {
           if (myGen !== watchRenderGen || !video.isConnected) return;
           if (!ok) {
             if (manualPick) wrap.appendChild(el("div", "watch-note", exactOnlyNow()
@@ -5615,7 +5632,7 @@ async function renderHollyPlayer(wrap, manualPick) {
           const f = document.createElement("iframe");
           f.allow = "fullscreen *; autoplay; encrypted-media; picture-in-picture";
           f.allowFullscreen = true;
-          f.src = got.embed;
+          f.src = fbEmbed;
           f.title = "Watch " + currentTitle;
           video.replaceWith(f);
         });
@@ -5630,7 +5647,15 @@ async function renderHollyPlayer(wrap, manualPick) {
       watchHls = new Hls({ manifestLoadingMaxRetry: 1, manifestLoadingRetryDelay: 500, levelLoadingMaxRetry: 1, fragLoadingMaxRetry: 1, maxBufferLength: 60 });
       watchHls.loadSource(got.hls); watchHls.attachMedia(video);
       watchHls.on(Hls.Events.MANIFEST_PARSED, () => { if (watchHls.levels && watchHls.levels.length > 1) watchHls.nextLevel = watchHls.levels.length - 1; video.play().catch(() => {}); });
-      watchHls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) onErr(); });
+      watchHls.on(Hls.Events.ERROR, (_, data) => {
+        if (!data.fatal) return;
+        // Recover in place first: network 503s clear on retry,
+        // media gaps clear on recoverMediaError. Only a second
+        // fatal swaps to the fallback embed.
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR && !video._hollyNetRecovered) { video._hollyNetRecovered = true; try { watchHls.startLoad(); return; } catch {} }
+        if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !video._hollyMediaRecovered) { video._hollyMediaRecovered = true; try { watchHls.recoverMediaError(); return; } catch {} }
+        onErr();
+      });
     } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
       video.src = got.hls;
       video.addEventListener("error", onErr, { once: true });
@@ -5638,7 +5663,8 @@ async function renderHollyPlayer(wrap, manualPick) {
     } else onErr();
     return;
   }
-  if (!(await hollyEmbedOk(got.embed))) {
+  const embedUrl = hollyFallbackEmbedUrl() || got.embed;
+  if (!(await hollyEmbedOk(embedUrl))) {
     if (myGen !== watchRenderGen) return;
     if (manualPick) wrap.appendChild(el("div", "watch-note", exactOnlyNow()
       ? "No verified copy of this title could play right now — the other servers are unavailable for it rather than play a different film."
@@ -5650,7 +5676,7 @@ async function renderHollyPlayer(wrap, manualPick) {
   const f = document.createElement("iframe");
   f.allow = "fullscreen *; autoplay; encrypted-media; picture-in-picture";
   f.allowFullscreen = true;
-  f.src = got.embed;
+  f.src = embedUrl;
   f.title = "Watch " + currentTitle;
   wrap.appendChild(f);
 }
