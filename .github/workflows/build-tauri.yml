@@ -151,14 +151,14 @@ jobs:
           ) | Set-Content mpv-dl/MPV-VERSION.txt
           Get-Content mpv-dl/MPV-VERSION.txt
 
-   - name: Verify bundled mpv runs
+      - name: Verify bundled mpv runs
         continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = "Continue"
           foreach ($exe in @("mpv-extract/mpv.com", "mpv-extract/mpv.exe")) {
             if (Test-Path $exe) {
-            try { & $exe --version | Select-Object -First 3; Write-Host "$exe exit=$LASTEXITCODE" }
+              try { & $exe --version | Select-Object -First 3; Write-Host "$exe exit=$LASTEXITCODE" }
               catch { Write-Host "warning: $exe --version failed: $_" }
             }
           }
