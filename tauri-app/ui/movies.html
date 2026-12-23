@@ -677,7 +677,7 @@ html,body{overflow-x:clip!important;max-width:100%}#main{max-width:100%;overflow
 .player-sub{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.78);margin-top:2px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .player-stage[data-state="playing"] .player-top{opacity:0}
 .player-stage[data-state="playing"].show-top .player-top{opacity:1}
-.player-skeleton{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(720px 360px at 50% 38%,#1a1a2e,#0a0a12 72%);text-align:center;padding:20px}
+.player-skeleton{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(720px 360px at 50% 38%,#1a1a2e,#0a0a12 72%);text-align:center;padding:20px}
 @keyframes playerShimmer{to{background-position:-220% 0}}
 .player-stage[data-state="playing"] .player-skeleton,.player-stage[data-state="error"] .player-skeleton{display:none}
 .player-spinner{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#ff3b3b;animation:race-spin .75s linear infinite}
@@ -3062,6 +3062,58 @@ function startPlayerElapsed() {
 function stopPlayerElapsed() {
   if (playerElapsedTimer) { clearInterval(playerElapsedTimer); playerElapsedTimer = null; }
 }
+/* Non-black picture gate (23 Dec retest): Dark Knight Server 8
+   presented real frames that were pure black (videoWidth>0,
+   readyState>=3, time advancing, rVFC firing) — every old check
+   passed, skeleton dropped, sound played over black, picture
+   arrived seconds later. Sample actual pixels: only a frame
+   with real bright content counts as picture. Canvas tainted
+   (no CORS) -> 'unknown' -> delay fallback instead. */
+const _atvFrameCanvas = document.createElement("canvas");
+_atvFrameCanvas.width = 32; _atvFrameCanvas.height = 18;
+function atvFrameState(v) {
+  if (!v || v.videoWidth < 2 || v.videoHeight < 2 || v.readyState < 2) return "unknown";
+  try {
+    const ctx = _atvFrameCanvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(v, 0, 0, 32, 18);
+    const d = ctx.getImageData(0, 0, 32, 18).data;
+    let bright = 0, sum = 0, n = 0;
+    for (let i = 0; i < d.length; i += 16) { // every 4th pixel
+      const lum = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+      sum += lum; n++;
+      if (lum > 42) bright++;
+    }
+    return (bright / n > 0.004 || sum / n > 7) ? "picture" : "black";
+  } catch { return "unknown"; } // tainted canvas: cannot verify pixels
+}
+function atvPictureReady(v) {
+  if (!v || !(v.videoWidth > 0 && v.readyState >= 3 && !v.paused)) return false;
+  const now = Date.now();
+  if (!v._atvPlaySince) { v._atvPlaySince = now; v._atvPlayT = v.currentTime; }
+  const st = atvFrameState(v);
+  v._atvFrameState = st;
+  if (st === "picture") {
+    v._atvPicHits = (v._atvPicHits || 0) + 1;
+    return v._atvPicHits >= 2 && v.currentTime >= v._atvPlayT + 0.1;
+  }
+  v._atvPicHits = 0;
+  if (st === "unknown") {
+    // No pixel access: hold skeleton+mute for 3s of advancing
+    // playback after first frames, then reveal (delay fallback).
+    return now - v._atvPlaySince > 3000 && v.currentTime >= v._atvPlayT + 2.5;
+  }
+  return false; // verified black frame: skeleton + mute hold
+}
+function atvRevealVideo(v) {
+  if (v) {
+    v.style.opacity = "1";
+    v.muted = false; // unmute ONLY after verified picture
+    if (!v.volume) v.volume = 1;
+    const p = v.play && v.play();
+    if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
+  }
+  playerPlaying();
+}
 function playerPlaying() {
   const st = playerStageEl();
   if (st) st.dataset.state = "playing";
@@ -3169,9 +3221,14 @@ function buildPlayerShell(wrap) {
     const v = media.querySelector("video");
     const f = [...media.querySelectorAll("iframe")].find(vis);
     // Sound-first bug (23 Dec): 'playing' can fire while only the
-    // audio clock runs and no video frame has been presented.
-    // Skeleton stays until picture exists: videoWidth + readyState>=3.
-    if (v && vis(v) && !v.paused && v.videoWidth > 0 && v.readyState >= 3) playerPlaying();
+    // audio clock runs, and presented frames can be pure black
+    // (Server 8 retest). Skeleton (z9, above video) stays and the
+    // video stays muted until atvPictureReady verifies non-black
+    // pixels (or the no-CORS delay fallback passes).
+    if (v && vis(v) && !v.paused && v.videoWidth > 0 && v.readyState >= 3) {
+      if (atvPictureReady(v)) atvRevealVideo(v);
+      else { v.muted = true; setTimeout(maybePlaying, 200); }
+    }
     else if (f) {
       // Embed black-winner fix (23 Dec): iframe 'load' is only the
       // player page, its video buffers black/spinner for seconds
@@ -3615,16 +3672,21 @@ async function raceNativePlayers(wrap, tmdb) {
     const finish = () => { if (done) return; done = true; racer.settled = true; if (alive() && !winner) win(racer); };
     const check = () => {
       if (done || racer.destroyed || !alive() || winner) return;
-      const picture = video.videoWidth > 0 && video.readyState >= 3 && !video.paused;
+      // Black frames are not picture (23 Dec retest: Server 8 won
+      // on black frames, sound first). Require non-black pixels.
+      const picture = atvPictureReady(video);
       if (picture) {
         if (t0 < 0) t0 = video.currentTime;
         const advanced = video.currentTime >= t0 + 0.1;
         // rVFC presented frames when available; if the browser
         // never fires it for an opacity-0 element, advancing
-        // currentTime + readyState>=3 for 1.5s is the fallback.
+        // currentTime + verified picture for 1.5s is the fallback.
         if (advanced && (frames >= 2 || (playingAt && Date.now() - playingAt > 1500))) { finish(); return; }
       }
-      if (playingAt && Date.now() - playingAt > 4000) { done = true; if (alive() && !winner) onStall(); return; }
+      // Verified-black stream gets 12s for picture to arrive
+      // (Server 8 black intro), other stalls fail at 4s as before.
+      const stallMs = video._atvFrameState === "black" ? 12000 : 4000;
+      if (playingAt && Date.now() - playingAt > stallMs) { done = true; if (alive() && !winner) onStall(); return; }
       setTimeout(check, 100);
     };
     if (typeof video.requestVideoFrameCallback === "function") {
@@ -3797,7 +3859,7 @@ async function raceNativePlayers(wrap, tmdb) {
         if (got.kind === "hls" && got.hls) {
           const video = document.createElement("video");
           video.controls = true; video.playsInline = true; video.preload = "metadata";
-          video.muted = true; video.title = "Watch " + currentTitle;
+          video.muted = true; video.crossOrigin = "anonymous"; video.title = "Watch " + currentTitle; // CORS mode: canvas pixel check must not taint
           hideRacer(video);
           wrap.appendChild(video);
           const racer = { id: s.id, iframe: null, video, hls: null, blobUrl: null };
@@ -4002,8 +4064,8 @@ async function raceNativePlayers(wrap, tmdb) {
     currentWatchSource = racer.id;
     // The winner takes the visible spot: the status list goes
     // away, the video shows, its button goes active.
-    showRacer(racer.video); // picture already verified; audio (muted) is in sync with it
-    playerPlaying();
+    showRacer(racer.video); // non-black picture verified by armNativeWin
+    atvRevealVideo(racer.video); // unmute only now, with picture
     // Winner stays in place (no DOM move); its race-sized buffer
     // cap is lifted back to the normal single-player size.
     if (racer.hls && racer.hls.config) {
@@ -5689,7 +5751,7 @@ async function renderHollyPlayer(wrap, manualPick) {
   if (got.kind === "hls" && got.hls) {
     const video = document.createElement("video");
     video.controls = true; video.playsInline = true; video.preload = "metadata";
-    video.muted = true; video.title = "Watch " + currentTitle;
+    video.muted = true; video.crossOrigin = "anonymous"; video.title = "Watch " + currentTitle; // CORS mode: canvas pixel check must not taint
     video.style.opacity = "0"; // skeleton stays until picture, not sound
     wrap.appendChild(video);
     loadWatchSubtitles(video); attachSkipButtons(video);
@@ -5698,19 +5760,17 @@ async function renderHollyPlayer(wrap, manualPick) {
     // still black spinner at 0:00. Reveal only on presented
     // picture (videoWidth + readyState>=3 + time advancing),
     // muted until then; no picture in 25s -> fallback/next.
-    let picT0 = -1;
     const picCheck = () => {
       if (myGen !== watchRenderGen || !video.isConnected) return;
-      const picture = video.videoWidth > 0 && video.readyState >= 3 && !video.paused;
-      if (picture) {
-        if (picT0 < 0) picT0 = video.currentTime;
-        if (video.currentTime >= picT0 + 0.1) {
-          if (watchWatchdog) { clearTimeout(watchWatchdog); watchWatchdog = null; }
-          video.style.opacity = "1";
-          playerPlaying();
-          return;
-        }
+      // Non-black pixels required (23 Dec retest: black frames
+      // passed videoWidth/readyState/time checks, skeleton
+      // dropped over black, and it stayed muted after picture).
+      if (atvPictureReady(video)) {
+        if (watchWatchdog) { clearTimeout(watchWatchdog); watchWatchdog = null; }
+        atvRevealVideo(video); // opacity 1 + unmute, only with picture
+        return;
       }
+      video.muted = true;
       setTimeout(picCheck, 200);
     };
     video.addEventListener("playing", picCheck);
