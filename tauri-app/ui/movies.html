@@ -2192,7 +2192,7 @@ const WATCH_SOURCES = [
   // in the user's browser instead. Order kept ahead of NetMirror.
   { id: "aura", label: "Server 5", base: "https://embedwave.cc/embed", suffix: "?autoplay=true" }, // 7 Dec 2026: Aura/vidgod.site is gone (DNS-dead since 21 Nov, service never came back) — Server 5 points at EmbedWave (same /movie|tv/ URL shape; its player is the nxsha player, same family as Servers 1-2). NOTE: this fix (f99e998) was accidentally reverted by the Server 8 removal built on a stale file copy (24cd92e) and is restored here — the revert, not EmbedWave, caused the "Server 5 down again" reports that evening.
   { id: "astra", label: "Server 6", astra: true, native: true },
-  { id: "filix", label: "Server 7", filix: true, base: "https://nhdapi.com", suffix: "?autoPlay=true" }, // NATIVE 4 Dec 2026 (was dead since 21 Nov, embed back 3 Dec) — plays via the VM filix-resolver; the embed stays as the fallback when the resolver has no working copy
+  { id: "filix", label: "Server 7", filix: true, base: "https://vidsrc.me/embed", suffix: "" }, // 23 Dec: old embed took 20-60s sequential fallback; this embed page loads ~2s, // NATIVE 4 Dec 2026 (was dead since 21 Nov, embed back 3 Dec) — plays via the VM filix-resolver; the embed stays as the fallback when the resolver has no working copy
   { id: "holly", label: "Server 8", holly: true }, // 17 Dec 2026: embed resolved server-side by title+year (?holly=); races first-come-first-serve like the other embeds, manual tap plays only it. Movies only.
   // Server 8 (NetMirror) REMOVED 7 Dec 2026 at the user's
   // request: net52 is serving its throttle slate for every title,
@@ -2233,7 +2233,8 @@ function watchCacheSet(key, tmdb) {
 
 let watchPrefetch = null; // {key, promise}
 let watchNmPrefetch = null; // {key, promise} — NetMirror id lookup
-let watchNativePrefetch = null; // {key, skyflix/nova/cinesrc/filix: Promise<text>, filixAt} — native manifests prefetched with the detail panel (24 Nov 2026; filix added 4 Dec 2026)
+let watchNativePrefetch = null;
+let watchHollyPrefetch = null; // {key, at, promise<got+manifestText>} Server 8 prefetched at detail open (23 Dec speed fix) // {key, skyflix/nova/cinesrc/filix: Promise<text>, filixAt} — native manifests prefetched with the detail panel (24 Nov 2026; filix added 4 Dec 2026)
 // Start the TMDB lookup as soon as a title is tapped (see
 // openMoviesMod): Watch then opens on the first source at once
 // instead of waiting ~1-2s for the Cinemeta round-trips. The
@@ -2274,6 +2275,15 @@ function prefetchWatch() {
     : resolveTmdbId(title, year, isSeries).catch(() => null) };
   watchPrefetch = pf;
   watchNmPrefetch = null; // NetMirror removed: no lookup to prefetch
+  // Server 8 speed (23 Dec): resolve + fetch its manifest NOW, at
+  // detail open, and KEEP both. Measured: resolve ~2.8s, manifest
+  // 8-22s cold (sometimes ~1.1s cached), first segment ~1.3s.
+  // The old pre-warm fetched the manifest and threw it away, then
+  // Watch re-resolved and hls.js re-fetched the manifest — often
+  // hitting the slow path again. Title+year are known already, so
+  // this does not wait for the TMDB lookup either.
+  watchHollyPrefetch = { key: hollyKey(title, year, isSeries, season, episode), at: Date.now(),
+    promise: hollyResolve(title, year, isSeries, season, episode).catch(() => null) };
   loadPlayerLibs(); // hls.js/mp4box warm while the user reads the panel
   // Race prefetch (24 Nov 2026): once the TMDB id is known, start
   // the probes AND fetch the native manifests (Nexus + Astra +
@@ -2289,18 +2299,7 @@ function prefetchWatch() {
     if (gen !== watchPrefetchGen || title !== currentTitle) return; // a newer title owns the prefetches now
     startWatchProbes(tmdb);
     const type = isSeries ? "tv" : "movie";
-    // Server 8 pre-warm (23 Dec): its HLS playlist probe takes
-    // 13-20s cold, ~1.5s cached — longer than the whole race, so
-    // Server 8 looked dead. Warm it while the detail panel is open.
-    (async () => {
-      try {
-        const qs = "?holly=" + encodeURIComponent(baseTitle(title)) +
-          (isSeries ? "&season=" + (season || 1) + "&episode=" + (episode || 1)
-                    : "&year=" + encodeURIComponent(year || ""));
-        const d = await getJSON(HOLLY_WORKER + qs).catch(() => null);
-        if (d && d.ok && d.hls) await fetchT(d.hls, 30000).then((r) => r.text()).catch(() => "");
-      } catch { /* warm-up only */ }
-    })();
+    // Server 8 prefetch started above at detail open (kept, not discarded).
     watchNativePrefetch = {
       key: watchProbeKey(tmdb),
       at: Date.now(), // every native prefetch expires after 90s (see nativePrefetchFresh)
@@ -2321,10 +2320,17 @@ function prefetchWatch() {
       filixAt: Date.now(),
       filix: (async () => {
         try {
-          const r = await fetch(FILIX_RESOLVER + "/filix?tmdb=" + tmdb + "&type=" + type + "&se=" + season + "&ep=" + episode);
+          const r = await fetchT(FILIX_RESOLVER + "/filix?tmdb=" + tmdb + "&type=" + type + "&se=" + season + "&ep=" + episode, 8000);
           return await r.text();
         } catch { return ""; }
       })(),
+      // Server 7 speed (23 Dec): its resolver answered noSource on
+      // every title tested (3.2-4.2s wasted) and the manual tap
+      // then fell to a 20-60s embed. Prefetch a fast alternate
+      // native copy (next-best copy from the Server 6 source list,
+      // manifest ~1-1.6s, segment ~1-1.5s, CORS *) in parallel and
+      // race it against the Server 7 resolver — first playable wins.
+      filixAlt: fetchAstraAltManifest(tmdb).catch(() => ""),
     };
   }).catch(() => {});
 }
@@ -3542,21 +3548,22 @@ async function raceResolve(id, tmdb, gen, signal) {
     return null;
   }
   if (id === "filix") {
-    let text = "";
     const fetchFilix = async () => {
       try {
-        const r = await fetchT(FILIX_RESOLVER + "/filix?tmdb=" + tmdb + "&type=" + type + "&se=" + currentWatchSeason + "&ep=" + currentWatchEpisode, 10000, signal);
+        const r = await fetchT(FILIX_RESOLVER + "/filix?tmdb=" + tmdb + "&type=" + type + "&se=" + currentWatchSeason + "&ep=" + currentWatchEpisode, 8000, signal);
         return await r.text();
       } catch { return ""; }
     };
-    if (nativePrefetchFresh(tmdb) && watchNativePrefetch.filix) {
-      text = (await watchNativePrefetch.filix) || ""; // prefetched with the detail panel, under 90s old
-    }
-    // Retry: a stale/failed/empty prefetch must not poison the race — fetch fresh.
-    if (!text.startsWith("#EXTM3U")) {
-      let mp4 = false;
-      try { const d = JSON.parse(text); mp4 = !!(d && d.kind === "mp4" && d.url); } catch { /* not JSON */ }
-      if (!mp4) text = await fetchFilix();
+    // Race resolver vs alternate native copy, first playable wins:
+    // waiting for a noSource answer before trying anything else
+    // was the Server 7 slowness (23 Dec measurements).
+    const fresh = nativePrefetchFresh(tmdb);
+    let text = await firstPlayableText([
+      fresh && watchNativePrefetch.filix ? watchNativePrefetch.filix : fetchFilix(),
+      fresh && watchNativePrefetch.filixAlt ? watchNativePrefetch.filixAlt : fetchAstraAltManifest(tmdb, signal),
+    ]);
+    if (!text) { // both prefetches empty/stale: one fresh parallel try
+      text = await firstPlayableText([fetchFilix(), fetchAstraAltManifest(tmdb, signal)]);
     }
     if (stale()) return null;
     if (text.startsWith("#EXTM3U")) return { kind: "hls", text };
@@ -3857,6 +3864,10 @@ async function raceNativePlayers(wrap, tmdb) {
       embedRaceIds.push(s.id);
       (async () => {
         const ctl = new AbortController(); aborters.push(ctl);
+        // Embed leg joins at 8s from race start even while the
+        // native manifest is still generating (19-24s fresh,
+        // measured 23 Dec) — reveal stays skeleton-gated.
+        setTimeout(() => { const fb = hollyFallbackEmbedUrl(); if (alive() && !winner && fb) embedFallback(s.id, fb); }, 8000);
         const got = await fetchHolly(ctl.signal).catch(() => null);
         if (!alive() || winner) return;
         if (!got) { fail(s.id); return; }
@@ -3874,11 +3885,15 @@ async function raceNativePlayers(wrap, tmdb) {
           // the embed leg race too instead of Server 8 sitting
           // silent until the race clock kills it. Native can
           // still win if it starts playing first.
-          setTimeout(() => { if (alive() && !winner) embedFallback(s.id, hollyFallbackEmbedUrl() || got.embed); }, 20000); // embed leg must not win black+unmuted while native black intro is still gated
+          setTimeout(() => { if (alive() && !winner) embedFallback(s.id, hollyFallbackEmbedUrl() || got.embed); }, 8000); // embed reveal is skeleton-gated load+10s, so no black+unmuted; 20s left Server 8 silent (23 Dec speed)
           await waitForHls(4000);
       if (window.Hls && Hls.isSupported()) {
             const hls = new Hls({ ...HOLLY_HLS_CONFIG, maxBufferLength: 12, maxMaxBufferLength: 20, maxBufferSize: 20 * 1000 * 1000 });
-            racer.hls = hls; hls.loadSource(got.hls); hls.attachMedia(video);
+            racer.hls = hls;
+            // Play the prefetched manifest text: re-fetching it was
+            // the 8-22s Server 8 delay (23 Dec).
+            racer.blobUrl = hollyManifestBlobUrl(got);
+            hls.loadSource(racer.blobUrl || got.hls); hls.attachMedia(video);
             hls.on(Hls.Events.MANIFEST_PARSED, () => { video.play().catch(() => {}); });
             hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal && alive() && !winner) embedFallback(s.id, hollyFallbackEmbedUrl() || got.embed); });
           } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
@@ -4463,8 +4478,72 @@ async function fetchCinesrcManifest(tmdb, signal) {
   } catch { return ""; }
 }
 
+// Shared Server 6/7 source list: one resolve (~2.5-6s) serves
+// both instead of each server resolving the same list again.
+let astraSourcesCache = null; // {key, at, promise}
+function fetchAstraSourcesCached(tmdb, signal) {
+  const key = tmdb + "|" + currentWatchSeason + "|" + currentWatchEpisode + "|" + currentIsSeries;
+  if (astraSourcesCache && astraSourcesCache.key === key && Date.now() - astraSourcesCache.at < 90000) return astraSourcesCache.promise;
+  const promise = fetchAstraSources(tmdb, signal).catch(() => null);
+  astraSourcesCache = { key, at: Date.now(), promise };
+  return promise;
+}
+// Alternate native copy for Server 7: next-best distinct copy from
+// the same source list Server 6 picks from, candidates raced in
+// parallel (manifests measured ~1-1.6s each).
+async function fetchAstraAltManifest(tmdb, signal) {
+  const sources = await fetchAstraSourcesCached(tmdb, signal);
+  if (!sources || !sources.length) return "";
+  const best = pickAstraSource(sources, tmdb);
+  const rest = sources.filter((x) => x && x.url && (!best || x.url !== best.url));
+  const cands = [];
+  const pool = rest.slice();
+  while (pool.length && cands.length < 3) {
+    const pick = pickAstraSource(pool, tmdb);
+    if (!pick) break;
+    cands.push(pick);
+    const i = pool.findIndex((x) => x.url === pick.url);
+    if (i >= 0) pool.splice(i, 1); else break;
+  }
+  if (!cands.length) return "";
+  return firstPlayableText(cands.map(async (c) => {
+    try {
+      const r = await fetchT(c.url, 6000, signal);
+      const text = await r.text();
+      return text.startsWith("#EXTM3U") ? absolutizeManifest(text, c.url) : "";
+    } catch { return ""; }
+  }));
+}
+function absolutizeManifest(text, base) {
+  return String(text || "").split("\n").map((line) => {
+    const t = line.trim();
+    if (!t || t.startsWith("#")) {
+      return line.replace(/URI="([^"]+)"/g, (m, u) => {
+        try { return 'URI="' + new URL(u, base).href + '"'; } catch { return m; }
+      });
+    }
+    try { return new URL(t, base).href; } catch { return line; }
+  }).join("\n");
+}
+// First promise that yields a playable answer (#EXTM3U or mp4 JSON);
+// resolves "" only when every leg has failed.
+function firstPlayableText(promises) {
+  return new Promise((resolve) => {
+    let left = promises.length, done = false;
+    if (!left) { resolve(""); return; }
+    promises.forEach((pr) => Promise.resolve(pr).catch(() => "").then((text) => {
+      if (done) return;
+      let playable = typeof text === "string" && text.startsWith("#EXTM3U");
+      if (!playable && typeof text === "string") {
+        try { const d = JSON.parse(text); playable = !!(d && d.kind === "mp4" && d.url); } catch { /* not playable */ }
+      }
+      if (playable) { done = true; resolve(text); return; }
+      if (--left === 0) resolve("");
+    }));
+  });
+}
 async function fetchAstraManifest(tmdb, signal) {
-  const sources = await fetchAstraSources(tmdb, signal);
+  const sources = await fetchAstraSourcesCached(tmdb, signal);
   if (!sources || !sources.length) return "";
   // Try candidates in pick order until one manifest actually
   // loads — the single best pick 403s on some titles while the
@@ -5695,20 +5774,52 @@ function cleanEmbed(f){
 }
 // Server 8 (17 Dec 2026): embed resolved by title+year through
 // the minter (?holly=). Movies only — series have no copy here.
-async function fetchHolly(signal) {
-  const qs = "?holly=" + encodeURIComponent(baseTitle(currentTitle)) +
-    (currentIsSeries ? "&season=" + (currentWatchSeason || 1) + "&episode=" + (currentWatchEpisode || 1)
-                     : "&year=" + encodeURIComponent(currentYear || ""));
+function hollyKey(title, year, isSeries, season, episode) {
+  return baseTitle(title) + "|" + (year || "") + "|" + (isSeries ? (season || 1) + "x" + (episode || 1) : "movie");
+}
+// Resolve Server 8 AND fetch its manifest text in the same leg.
+// Measured 23 Dec: resolve ~2.8s, manifest 8-22s cold / ~1.1s
+// cached, first segment ~1.3s. Keeping the manifest text and
+// playing it as a blob removes the second (often slow) manifest
+// fetch hls.js used to make at Watch time.
+async function hollyResolve(title, year, isSeries, season, episode, signal) {
+  const qs = "?holly=" + encodeURIComponent(baseTitle(title)) +
+    (isSeries ? "&season=" + (season || 1) + "&episode=" + (episode || 1)
+                     : "&year=" + encodeURIComponent(year || ""));
   let d = null;
   for (const base of [HOLLY_WORKER, MOVIE_RESOLVER_FALLBACK, MOVIE_RESOLVER]) {
     d = await getJSON(base + qs, signal).catch(() => null);
     if (d && d.ok && (d.hls || d.embed)) break;
   }
   const gotTitle = d && d.title ? String(d.title).replace(/\s*\(\d{4}\)\s*$/, "").replace(/\s+Season\s+\d+\s*$/i, "") : "";
-  if (!d || !d.ok || !titleMatches(gotTitle, currentTitle)) return null;
-  if (isCamItem({ quality: d.quality })) { window._currentCamCopy = true; window._currentExactOnly = true; }
-  if (d.kind === "hls" && d.hls) return { kind: "hls", hls: d.hls, embed: d.embed || "" };
+  if (!d || !d.ok || !titleMatches(gotTitle, title)) return null;
+  if (title === currentTitle && isCamItem({ quality: d.quality })) { window._currentCamCopy = true; window._currentExactOnly = true; }
+  if (d.kind === "hls" && d.hls) {
+    let manifestText = "";
+    try {
+      const r = await fetchT(d.hls, 30000, signal);
+      const t = await r.text();
+      if (t.startsWith("#EXTM3U")) manifestText = absolutizeManifest(t, d.hls);
+    } catch { /* hls.js will fetch the URL itself as before */ }
+    return { kind: "hls", hls: d.hls, embed: d.embed || "", manifestText };
+  }
   return d.embed ? { kind: "embed", embed: d.embed, hls: "" } : null;
+}
+function hollyManifestBlobUrl(got) {
+  if (!got || !got.manifestText) return null;
+  try { return URL.createObjectURL(new Blob([got.manifestText], { type: "application/vnd.apple.mpegurl" })); }
+  catch { return null; }
+}
+async function fetchHolly(signal) {
+  const key = hollyKey(currentTitle, currentYear, currentIsSeries, currentWatchSeason, currentWatchEpisode);
+  // Detail-panel prefetch (resolve + manifest already done while
+  // the user read the panel) — Watch starts at the first segment.
+  if (watchHollyPrefetch && watchHollyPrefetch.key === key && Date.now() - watchHollyPrefetch.at < 240000) {
+    const got = await watchHollyPrefetch.promise.catch(() => null);
+    if (got) return got;
+    watchHollyPrefetch = null; // failed prefetch: resolve fresh below
+  }
+  return hollyResolve(currentTitle, currentYear, currentIsSeries, currentWatchSeason, currentWatchEpisode, signal);
 }
 async function fetchHollyEmbed() { const g = await fetchHolly(); return g ? (g.hls || g.embed) : ""; }
 // Server 8 fallback embed (23 Dec 2026): the old catalogue embed
@@ -5726,7 +5837,7 @@ function hollyFallbackEmbedUrl() {
 // (verified 23 Dec: segments 3/4/5/8/20 503 then 206 on retry).
 // One retry (old config) = black player, then the broken embed.
 // Retry fragments hard with backoff; a retry almost always lands.
-const HOLLY_HLS_CONFIG = { manifestLoadingMaxRetry: 4, manifestLoadingRetryDelay: 800, levelLoadingMaxRetry: 4, levelLoadingRetryDelay: 800, fragLoadingMaxRetry: 8, fragLoadingRetryDelay: 800, fragLoadingMaxRetryTimeout: 60000, maxBufferLength: 30, maxMaxBufferLength: 60 };
+const HOLLY_HLS_CONFIG = { manifestLoadingMaxRetry: 4, manifestLoadingRetryDelay: 400, levelLoadingMaxRetry: 4, levelLoadingRetryDelay: 400, fragLoadingMaxRetry: 8, fragLoadingRetryDelay: 400, fragLoadingMaxRetryTimeout: 60000, maxBufferLength: 30, maxMaxBufferLength: 60 };
 // Is the catalogue embed URL really a player page? Our worker
 // answers 502 text/plain when its upstream blocks it; an iframe
 // load event cannot tell that from a player. CORS is *, so check.
@@ -5742,8 +5853,22 @@ async function renderHollyPlayer(wrap, manualPick) {
   const myGen = watchRenderGen;
   const loading = el("div", "watch-loading-note"); setPlayerStatus("Opening " + raceLabel("holly") + "…");
   wrap.appendChild(loading);
-  const got = await fetchHolly().catch(() => null);
+  // Manual Server 8 speed (23 Dec): manifest generation measured
+  // 19-24s on fresh titles. If the prefetched native copy is not
+  // ready within 7s of the tap, show the fast fallback embed
+  // instead of a spinner for 20s+ (native prefetch keeps running;
+  // a later tap gets it instantly). Exact-only titles never swap.
+  let got = await Promise.race([
+    fetchHolly().catch(() => null),
+    new Promise((r) => setTimeout(() => r("__slow__"), 7000)),
+  ]);
   if (myGen !== watchRenderGen) return;
+  if (got === "__slow__") {
+    const fb = hollyFallbackEmbedUrl();
+    if (fb && !exactOnlyNow()) got = { kind: "embed", embed: fb, hls: "" };
+    else got = await fetchHolly().catch(() => null); // exact-only: wait for verified copy
+    if (myGen !== watchRenderGen) return;
+  }
   if (loading.parentNode) loading.parentNode.removeChild(loading);
   if (!got) {
     if (manualPick) wrap.appendChild(el("div", "watch-note", exactOnlyNow()
@@ -5819,7 +5944,8 @@ async function renderHollyPlayer(wrap, manualPick) {
     await waitForHls(4000);
       if (window.Hls && Hls.isSupported()) {
       watchHls = new Hls({ ...HOLLY_HLS_CONFIG }); // manual tap gets the same 503-retry config as the race (was retry:1 = black)
-      watchHls.loadSource(got.hls); watchHls.attachMedia(video);
+      watchBlobUrl = hollyManifestBlobUrl(got); // prefetched manifest: no slow re-fetch
+      watchHls.loadSource(watchBlobUrl || got.hls); watchHls.attachMedia(video);
       watchHls.on(Hls.Events.MANIFEST_PARSED, () => { if (watchHls.levels && watchHls.levels.length > 1) watchHls.nextLevel = watchHls.levels.length - 1; video.play().catch(() => {}); });
       watchHls.on(Hls.Events.ERROR, (_, data) => {
         if (!data.fatal) return;
@@ -5878,20 +6004,19 @@ async function renderFilixPlayer(wrap, tmdb, manualPick) {
   const fetchFilix = async () => {
     const url = FILIX_RESOLVER + "/filix?tmdb=" + tmdb + "&type=" + type + "&se=" + currentWatchSeason + "&ep=" + currentWatchEpisode;
     try {
-      const r = await fetch(url);
+      const r = await fetchT(url, 8000);
       return await r.text();
     } catch { return ""; }
   };
-  if (nativePrefetchFresh(tmdb) && watchNativePrefetch.filix) {
-    text = (await watchNativePrefetch.filix) || "";
-  }
-  // Retry: a stale/failed/empty prefetch must not drop straight to
-  // the slow embed — resolve fresh once first.
-  if (!text.startsWith("#EXTM3U")) {
-    let mp4 = false;
-    try { const d = JSON.parse(text); mp4 = !!(d && d.kind === "mp4" && d.url); } catch { /* not JSON */ }
-    if (!mp4) text = await fetchFilix();
-  }
+  // Race resolver vs alternate native copy (23 Dec): resolver
+  // noSource took 3-4s, then the old embed 20-60s. First playable
+  // native copy wins; embed is last resort only.
+  const freshPf = nativePrefetchFresh(tmdb);
+  text = await firstPlayableText([
+    freshPf && watchNativePrefetch.filix ? watchNativePrefetch.filix : fetchFilix(),
+    freshPf && watchNativePrefetch.filixAlt ? watchNativePrefetch.filixAlt : fetchAstraAltManifest(tmdb),
+  ]);
+  if (!text) text = await firstPlayableText([fetchFilix(), fetchAstraAltManifest(tmdb)]);
   let mp4Url = "";
   if (!text.startsWith("#EXTM3U")) {
     try {
